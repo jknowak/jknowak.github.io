@@ -1,5 +1,15 @@
 [
   {
+    "slug": "how-i-became-a-full-time-doomer",
+    "title": "How I Became a Full-Time Doomer*",
+    "subtitle": "Why I quit my IT job and found one I actually love",
+    "url": "https://epsilonaligned.substack.com/p/how-i-became-a-full-time-doomer",
+    "date": "2026-11-30",
+    "image": "https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff7bccff7-0ea1-4ef4-bf5b-909de89af5d5_2400x1260.jpeg",
+    "label": "Epsilon Aligned",
+    "hue": "indigo"
+  },
+  {
     "slug": "separate-shoulds-and-cans",
     "title": "Separate “Shoulds” and “Cans”",
     "subtitle": "Let’s agree IF we should pause AI, before we dismiss the HOW",
@@ -48,15 +58,5 @@
     "image": "https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F16b623d2-4cf6-418d-9c24-13b600c686b3_2400x1260.jpeg",
     "label": "Effective giving",
     "hue": "sash"
-  },
-  {
-    "slug": "lets-start-eventmaxxing",
-    "title": "Let's Start Eventmaxxing",
-    "subtitle": "Why Not Organize a PowerPoint Night?",
-    "url": "https://epsilonaligned.substack.com/p/lets-start-eventmaxxing",
-    "date": "2026-01-25",
-    "image": "https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5823ac5b-2a59-400d-8a78-3de257fc5c0a_2400x1260.jpeg",
-    "label": "Community",
-    "hue": "straw"
   }
 ]
