@@ -1,0 +1,52 @@
+# Talks, panels and workshops, newest first.
+# when: shown as-is. role: optional (Panel, Workshop, Fireside chat...). lang: "PL" for Polish-language talks.
+- when: 9 Nov 2026
+  title: Jak Polska może wspierać bezpieczny rozwój AI?
+  event: AI Future CEE, Poznań
+  lang: PL
+- when: 24 Oct 2026
+  title: Are existential risks a real problem right now?
+  event: Warsaw AI Safety Day
+  role: Fireside chat with Chris Szulc
+- when: 19 Oct 2026
+  title: The OpenAI–Hugging Face incident
+  event: SKN Efektywny Altruizm UW, Warsaw
+  lang: PL
+- when: 6–7 Oct 2026
+  title: Intro to AI safety
+  event: AI Safety Poland meetups, Gdańsk and Poznań
+- when: 11 Sep 2026
+  title: Intro to AI safety
+  event: AI Safety Poland meetup, Wrocław
+- when: Sep 2026
+  title: How to navigate your career to work on x-risks
+  event: EA Summit Warsaw
+  role: Panel with Zuzanna from MAIP
+- when: 29 Jun 2026
+  title: Fellowships in AI safety
+  event: AI Safety Poland meetup, Kraków
+- when: May 2026
+  title: Risk management is boring – we need AI to do it
+  event: EA Tech London
+  role: Lightning talk
+- when: 19 Apr 2026
+  title: Managing AI risk
+  event: WuchtEA #4, Pracownia Ładne Rzeczy, Poznań
+- when: Mar 2026
+  title: Intro to effective altruism
+  event: EA Poznań meetup
+- when: 21 Feb 2026
+  title: Intro to AI and building trustworthy workflows in n8n
+  event: AI agents training, Poznań
+  role: Workshop
+- when: 25 Sep 2025
+  title: Why you should care about AI safety
+  event: Meet &amp; Learn, DS Stream
+- when: "2024"
+  title: AI agents
+  event: ML4Good bootcamp
+  role: Teaching
+- when: "2024"
+  title: Red-teaming LLMs
+  event: ML4Good bootcamp
+  role: Teaching
