@@ -42,11 +42,11 @@
 - when: 25 Sep 2025
   title: Why you should care about AI safety
   event: Meet &amp; Learn, DS Stream
-- when: "2024"
+- when: Jul 2024
   title: AI agents
-  event: ML4Good bootcamp
+  event: ML4Good bootcamp, France
   role: Teaching
-- when: "2024"
+- when: Jul 2024
   title: Red-teaming LLMs
-  event: ML4Good bootcamp
+  event: ML4Good bootcamp, France
   role: Teaching
