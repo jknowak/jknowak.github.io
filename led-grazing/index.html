@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grazing Light: LED wall grazing, luminance gradients and asymmetric optics</title>
+<meta name="description" content="An interactive visual essay on why recessed LED strips paint a hot stripe at the base of a wall, and how asymmetric wall-washer optics flatten it.">
+<style>
+:root{
+  --paper:#f6f4ef; --ink:#1c1b19; --muted:#6b675f; --rule:#dcd7cc; --accent:#b8752a;
+  --canvas:#0f1012; --cpanel:#17181b;
+  --serif:"Iowan Old Style","Charter","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:19px/1.62 var(--serif)}
+main{padding:0 max(18px,env(safe-area-inset-left)) 80px max(18px,env(safe-area-inset-right))}
+.prose{max-width:660px;margin:0 auto}
+.wide{max-width:1000px;margin:28px auto 34px}
+header.hero{max-width:660px;margin:0 auto;padding:72px 0 18px}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font-weight:500;font-size:clamp(38px,7vw,58px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 18px}
+.dek{font-size:21px;color:var(--muted);margin:0}
+h2{font-weight:500;font-size:30px;line-height:1.15;margin:64px 0 6px}
+h2 .n{font:600 13px/1 var(--sans);letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:10px}
+p{margin:0 0 1em}
+em{font-style:italic}
+.math{font-family:var(--serif);font-style:italic;white-space:nowrap;background:#ece8df;border-radius:4px;padding:1px 6px}
+.eq{display:block;text-align:center;font-style:italic;font-size:21px;margin:18px 0 22px;letter-spacing:.01em}
+.note{font-size:15.5px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--rule);margin:64px auto;max-width:660px}
+
+/* figure */
+figure{margin:0}
+.fig{background:var(--canvas);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -24px rgba(0,0,0,.45)}
+.fig canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 26px;padding:16px 20px 18px;background:var(--cpanel);color:#d9d4ca;font:14px/1.3 var(--sans)}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;color:#a9a397}
+.ctl output{font:600 14px var(--mono);color:#f3dcb5}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#3a3b40;border-radius:3px}
+input[type=range]::-moz-range-track{height:3px;background:#3a3b40;border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#f3dcb5;margin-top:-7.5px;border:3px solid #17181b;box-shadow:0 0 0 1px #f3dcb5}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#f3dcb5;border:3px solid #17181b}
+.readout{display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 20px 14px;border-top:1px solid #26272b;background:var(--cpanel);font:13px/1.35 var(--sans);color:#a9a397}
+.readout b{font:600 13px var(--mono);color:#f3dcb5}
+.readout .good{color:#9fd49a}.readout .bad{color:#f08a6c}
+figcaption{font:14px/1.45 var(--sans);color:var(--muted);max-width:660px;margin:12px auto 0}
+.toggle{font:13px/1 var(--sans);display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:#a9a397;user-select:none}
+.toggle input{accent-color:#f3dcb5;width:16px;height:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:14px 16px 0;background:var(--cpanel)}
+.seg button{font:500 13px/1 var(--sans);color:#bdb7ab;background:#232428;border:1px solid #303136;border-radius:999px;padding:9px 13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#f3dcb5;color:#1b1a17;border-color:#f3dcb5}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 4px;background:var(--cpanel)}
+.pill{font:12px/1 var(--sans);background:#232428;border:1px solid #303136;border-radius:999px;padding:7px 11px;color:#a9a397}
+.pill b{color:#f3dcb5;font-weight:600;margin-left:4px}
+.blurb{padding:8px 20px 16px;background:var(--cpanel);color:#cfc9be;font:15px/1.5 var(--sans)}
+.blurb strong{color:#f3dcb5;font-weight:600}
+footer{max-width:660px;margin:70px auto 0;font:14px/1.55 var(--sans);color:var(--muted)}
+footer a,.prose a{color:var(--accent)}
+@media (max-width:600px){
+  body{font-size:17.5px}
+  header.hero{padding-top:44px}
+  .wide{margin-left:-6px;margin-right:-6px}
+  .fig{border-radius:10px}
+  .controls{padding:14px 16px 16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="kicker">An interactive explainer</div>
+  <h1>Grazing light</h1>
+  <p class="dek">Why a hidden LED strip at the foot of a wall paints a hot stripe at the bottom and leaves the top in the dark, and how asymmetric wall-washer optics turn that falloff inside out.</p>
+</header>
+
+<section class="prose">
+  <p>Architects love a recessed linear LED in the floor or ceiling next to a wall. The light source disappears, the wall glows. Then the fixture goes in, and the wall doesn't glow evenly at all: a blazing band near the strip, fading to almost nothing a metre up. None of that is a defect. It's geometry, and once you can see the geometry the fix becomes obvious.</p>
+  <p>Everything below is a 2D cross-section through a long strip. Drag the sliders, and hover (or touch) along the wall to read off numbers at any height.</p>
+
+  <h2><span class="n">1 &middot; The grazing problem</span>Why a recessed strip makes a harsh gradient</h2>
+  <p><strong>The cassette.</strong> The LED sits at the bottom of a narrow channel, about 2&nbsp;cm wide and 1 to 2&nbsp;cm deep. The channel lips are baffles: they hide the LED from your eye, and they also cut the beam. Any ray tipped toward the wall more steeply than the cutoff angle <span class="math">&alpha;<sub>c</sub> = atan(w / 2r)</span> hits the lip, which is why the very base of the wall sits in a hard shadow.</p>
+  <p><strong>Grazing incidence.</strong> Light that clears the lip arrives almost parallel to the wall. Lambert's cosine law says a surface collects light in proportion to the cosine of the angle between the ray and the surface normal. Two metres up a wall lit from 5&nbsp;cm away, that angle is 88.6°, and the cosine is 0.025.</p>
+  <p><strong>Line-source falloff.</strong> A long strip behaves like a line, so intensity spreads over a cylinder and drops as 1/<i>s</i> with slant distance <i>s</i>, not 1/<i>s</i>². Multiply the three effects and the irradiance at height <i>y</i> on a wall at setback <i>d</i> is</p>
+  <span class="eq">E(y) &prop; I(&phi;) &middot; d / (d² + y²)</span>
+  <p>where <i>I</i>(&phi;) is the LED's own (Lambertian, <i>I</i>&nbsp;=&nbsp;cos&nbsp;&phi;) intensity in that direction. The <i>d</i>/(<i>d</i>²+<i>y</i>²) term is brutal: once <i>y</i> is a few times <i>d</i>, it falls like 1/<i>y</i>².</p>
+</section>
+
+<figure class="wide">
+  <div class="fig">
+    <canvas id="c1" aria-label="Cross-section of a recessed LED cassette lighting a 2 m wall, with traced rays and a luminance graph"></canvas>
+    <div class="controls">
+      <div class="ctl"><label for="s1d">Distance from wall <output id="s1d-v"></output></label><input id="s1d" type="range" min="2" max="30" step="0.5" value="5"></div>
+      <div class="ctl"><label for="s1t">Cassette tilt toward wall <output id="s1t-v"></output></label><input id="s1t" type="range" min="0" max="45" step="1" value="15"></div>
+      <div class="ctl"><label for="s1r">Recess depth <output id="s1r-v"></output></label><input id="s1r" type="range" min="0.5" max="3" step="0.1" value="1.5"></div>
+    </div>
+    <div class="readout" id="r1"></div>
+  </div>
+  <figcaption>31 rays at equal 5.8° steps from the LED. Notice how they pile up in the first few centimetres of wall and spread to tens of centimetres apart near the top. Red rays die on the baffle. Toggle a log axis to see how far down the top of the wall really is.</figcaption>
+</figure>
+
+<section class="prose">
+  <p>Play with the sliders and two things stand out. Tilting the cassette toward the wall barely helps: it moves the peak of the LED's cosine lobe, but the <i>d</i>/(<i>d</i>²+<i>y</i>²) geometry doesn't care where the LED points. And a deeper recess raises the shadow line without touching the gradient above it. Only distance changes the shape, because it's the ratio <i>y</i>/<i>d</i> that sets everything.</p>
+  <p>At 5&nbsp;cm, the top of the wall gets a few tenths of a percent of what the bright band gets. Your eye compresses that somewhat (perceived brightness is closer to a cube root), but no amount of adaptation hides a 300:1 gradient.</p>
+
+  <h2><span class="n">2 &middot; The optical fix</span>Inverting the falloff with an asymmetric beam</h2>
+  <p>Switch to the elevation angle &theta; at which the fixture sees a point on the wall, measured up from horizontal, so <span class="math">tan &theta; = y / d</span>. The slant distance is <i>d</i>/cos&nbsp;&theta; and the cosine factor at the wall is cos&nbsp;&theta;, so</p>
+  <span class="eq">E(&theta;) &prop; I(&theta;) &middot; cos²&theta; / d</span>
+  <p>To make <i>E</i> constant, the fixture has to emit <span class="math">I(&theta;) &prop; sec²&theta;</span>: weak toward the base, ever stronger toward steep angles that reach the top, and then nothing at all past the top edge, so no light lands on the ceiling or in someone's eyes. A lopsided kick with a sharp cutoff.</p>
+  <p>The catch is how lopsided. The intensity at the top edge has to exceed the intensity at the base by <span class="math">sec²&theta;<sub>top</sub> = 1 + (H/d)²</span>. For a 2&nbsp;m wall from 5&nbsp;cm, that's <b>1,601 : 1</b>. Conservation of étendue says a source of finite size, behind an optic only a centimetre or two across, can't be squeezed into an arbitrarily concentrated beam. Real asymmetric optics top out at a few tens to one. The model below caps the achievable ratio at 25:1.</p>
+  <p>Move the fixture back to a setback of 1:3 to 1:4 (about 40 to 65&nbsp;cm for a 2&nbsp;m wall) and the requirement drops to 26:1 at 40&nbsp;cm, 17:1 at 50&nbsp;cm, 10:1 at 65&nbsp;cm. Now the optic can deliver it, and the wall gets washed instead of grazed.</p>
+</section>
+
+<figure class="wide">
+  <div class="fig">
+    <canvas id="c2" aria-label="Comparison of a bare Lambertian LED and an asymmetric wall-washer optic lighting a 2 m wall"></canvas>
+    <div class="controls">
+      <div class="ctl"><label for="s2d">Distance from wall <output id="s2d-v"></output></label><input id="s2d" type="range" min="5" max="70" step="1" value="35"></div>
+      <div class="ctl"><label for="s2k">Beam asymmetry (kick strength) <output id="s2k-v"></output></label><input id="s2k" type="range" min="0" max="100" step="1" value="85"></div>
+    </div>
+    <div class="readout" id="r2"></div>
+  </div>
+  <figcaption>Both sources emit the same total flux. Rays are flux-weighted: each carries an equal share of the light, so where they bunch, the beam is intense. The polar lobe at the emitter shows the intensity distribution (dashed: bare LED, solid: optic). The wall shows both results side by side: bare on the left strip, optic on the right.</figcaption>
+</figure>
+
+<section class="prose">
+  <p>Three things to try. At 5&nbsp;cm, crank the kick to 100%: the optic hits its étendue ceiling and the top of the wall still drops off a cliff. At 35&nbsp;cm it's close but not quite. Past about 45&nbsp;cm, the uniformity readout climbs toward 90% and beyond. Also watch "light on wall": the bare LED throws most of its flux past the top edge or back into the room, while the cutoff keeps nearly everything on the wall.</p>
+
+  <h2><span class="n">3 &middot; Hardware</span>Four real-world optic shapes</h2>
+  <p>So how does a piece of plastic or metal, living inside a channel 1 to 3&nbsp;cm across, produce that lopsided kick? Three physical tricks, combined in different proportions. <strong>Refraction</strong> bends rays at an air/plastic boundary by Snell's law (PMMA acrylic, <i>n</i>&nbsp;=&nbsp;1.49). <strong>Total internal reflection</strong> turns any ray that meets the inside of a PMMA surface beyond 42.2° into a perfect, coating-free mirror. And plain <strong>specular reflection</strong> off polished aluminium does the rest.</p>
+  <p>Each shape below was actually designed, surface by surface, to send rays toward the wall, and is then honestly ray-traced. Where a ray goes wrong, it's the physics, not the drawing. The wall is to the left.</p>
+</section>
+
+<figure class="wide">
+  <div class="fig">
+    <div class="seg" id="seg3" role="group" aria-label="Optic shape"></div>
+    <canvas id="c3" aria-label="Ray-traced cross-section of the selected wall-washer optic"></canvas>
+    <div class="pills" id="pills3"></div>
+    <div class="blurb" id="blurb3"></div>
+    <div class="readout" id="r3"></div>
+  </div>
+  <figcaption>Hover over the optic, housing or shield to see what each surface does. The far-field plot sums 1,440 traced rays; the dashed lobe is the bare LED. For reference, the top edge of a 2&nbsp;m wall sits about 14° off vertical at a 1:4 setback.</figcaption>
+</figure>
+
+<section class="prose">
+  <p>The design trade-off reads straight off the pills. The deeper and more three-dimensional the optic, the more surfaces you have to sculpt with, and the closer you get to the ideal sec²&theta; kick and a clean cutoff. The flatter and cheaper it is, the more light leaks sideways or gets trapped. None of them beat étendue, though, which is why the specification sheet of every serious wall-washer starts with a recommended setback, not a lumen number.</p>
+  <p><strong>Rule of thumb:</strong> to graze texture (stone, brick, plaster with relief), keep the strip close and accept the gradient, it's what makes shadows rake across the surface. To wash a wall evenly, move the fixture out to between a quarter and a third of the wall height and use an asymmetric optic.</p>
+</section>
+
+<footer>
+  <p><b>Model notes.</b> 2D cross-sections of an infinitely long strip (so 1/<i>s</i> line-source falloff). Lambertian LED, matte wall (so luminance is proportional to irradiance), no inter-reflections, no Fresnel surface losses, point-like emitter. The 25:1 étendue ceiling in section 2 is a modelling assumption, not a law. The section 3 optics are designed by marching freeform surfaces with Snell's law and the reflection law, then traced independently; they are illustrations, not production designs.</p>
+  <p><a href="/">&larr; jknowak.pl</a></p>
+</footer>
+</main>
+
+<script>
+/* ===== Optics core: pure math, no DOM ===== */
+const DEG = Math.PI / 180;
+const N_PMMA = 1.49;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// psi: angle from vertical, positive toward the wall (-x)
+const dirFromPsi = p => [-Math.sin(p), Math.cos(p)];
+const psiFromDir = d => Math.atan2(-d[0], d[1]);
+const nrm = v => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+
+function refractVec(d, n, n1, n2) {
+  let c = -dot(d, n), N = n;
+  if (c < 0) { N = [-n[0], -n[1]]; c = -c; }
+  const eta = n1 / n2, k = 1 - eta * eta * (1 - c * c);
+  if (k < 0) return null; // total internal reflection
+  const s = eta * c - Math.sqrt(k);
+  return nrm([eta * d[0] + s * N[0], eta * d[1] + s * N[1]]);
+}
+function reflectVec(d, n) { const k = 2 * dot(d, n); return [d[0] - k * n[0], d[1] - k * n[1]]; }
+function lineInt(p, u, q, v) {
+  const den = u[0] * v[1] - u[1] * v[0];
+  if (Math.abs(den) < 1e-12) return null;
+  const w = [q[0] - p[0], q[1] - p[1]];
+  return { t: (w[0] * v[1] - w[1] * v[0]) / den, s: (w[0] * u[1] - w[1] * u[0]) / den };
+}
+
+/* ---------- Section 1: recessed cassette, line source ---------- */
+// x = distance from wall (cm), y = height (cm). LED at (D, -r), cassette width W.
+function s1Irradiance(y, D, tiltDeg, r, W) {
+  const a = Math.atan2(D, y + r);           // ray angle from vertical, toward wall
+  if (r * Math.tan(a) > W / 2) return 0;    // clipped by the wall-side baffle lip
+  const phi = a - tiltDeg * DEG;            // angle off the LED normal
+  if (Math.abs(phi) >= Math.PI / 2) return 0;
+  const d2 = D * D + (y + r) * (y + r);
+  return Math.cos(phi) * D / d2;            // I(phi) * cos(inc) / d  (line source)
+}
+
+/* ---------- Section 2: Lambertian vs asymmetric optic ---------- */
+const S2_RMAX = 25; // practical etendue-limited peak/base intensity ratio
+function s2Model(D, k, H) {
+  const psiTop = Math.atan2(D, H), sig = 1.2 * DEG;
+  const bare = p => Math.max(0, Math.cos(p));
+  const opt = p => {
+    const s2 = Math.sin(p) ** 2;
+    let v = p > 0 ? Math.min(1 / Math.max(s2, 1e-9), S2_RMAX) : 0;
+    if (p < psiTop) { const base = Math.min(1 / Math.sin(psiTop) ** 2, S2_RMAX); v = base * Math.exp(-(((psiTop - p) / sig) ** 2)); }
+    return v;
+  };
+  const flux = f => { let s = 0; const n = 1800; for (let i = 0; i < n; i++) { const p = -Math.PI / 2 + (i + 0.5) * Math.PI / n; s += f(p); } return s * Math.PI / n; };
+  const Fb = flux(bare), Fo = flux(opt);
+  const Ib = p => bare(p) / Fb;
+  const Im = p => (1 - k) * bare(p) / Fb + k * opt(p) / Fo;
+  const E = (I, y) => { const p = Math.atan2(D, y); return I(p) * Math.sin(p) ** 2 / D; };
+  const onWall = I => { let s = 0; const n = 900; for (let i = 0; i < n; i++) { const p = psiTop + (i + 0.5) * (Math.PI / 2 - psiTop) / n; s += I(p); } return s * (Math.PI / 2 - psiTop) / n; };
+  return { psiTop, Ib, Im, Eb: y => E(Ib, y), Em: y => E(Im, y), wallB: onWall(Ib), wallM: onWall(Im), need: 1 + (H / D) ** 2 };
+}
+
+/* ---------- Section 3: 2D ray tracer + optic designs ---------- */
+function polyEdges(pts, part, out) {
+  // pts CCW; outward normal of edge a->b is (dy, -dx)
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    const n = nrm([b[1] - a[1], -(b[0] - a[0])]);
+    out.push({ a, b, n, type: 'pmma', part: typeof part === 'function' ? part(i) : part });
+  }
+}
+function seg(a, b, type, part) { return { a, b, n: nrm([b[1] - a[1], -(b[0] - a[0])]), type, part }; }
+
+function trace(o, d, segs, maxB = 14) {
+  let p = o, n = 1, pts = [o], fate = 'escaped', inside = false;
+  for (let b = 0; b < maxB; b++) {
+    let best = null, bt = Infinity;
+    for (const s of segs) {
+      const v = [s.b[0] - s.a[0], s.b[1] - s.a[1]];
+      const r = lineInt(p, d, s.a, v);
+      if (!r || r.t < 1e-6 || r.s < 0 || r.s > 1) continue;
+      if (r.t < bt) { bt = r.t; best = s; }
+    }
+    if (!best) break;
+    p = [p[0] + d[0] * bt, p[1] + d[1] * bt];
+    pts.push(p);
+    if (best.type === 'absorb') { fate = 'absorbed'; return { pts, d, fate, part: best.part }; }
+    if (best.type === 'mirror') { d = nrm(reflectVec(d, best.n)); continue; }
+    const entering = dot(d, best.n) < 0;
+    const n1 = entering ? 1 : N_PMMA, n2 = entering ? N_PMMA : 1;
+    const t = refractVec(d, best.n, n1, n2);
+    if (t) { d = t; inside = entering; } else { d = nrm(reflectVec(d, best.n)); }
+  }
+  return { pts, d, fate: inside ? 'trapped' : fate };
+}
+
+// Freeform refracting lens (air -> PMMA), marched from psi=0 outward until |x| = c
+function designLens(h0, c, side, targetIn) {
+  const pts = [[0, h0]];
+  let P = [0, h0], psi = 0, step = 0.4 * DEG * side;
+  for (let i = 0; i < 400; i++) {
+    const d0 = dirFromPsi(psi), d1 = dirFromPsi(targetIn(psi));
+    const n = nrm([d0[0] - N_PMMA * d1[0], d0[1] - N_PMMA * d1[1]]);
+    const tan = [-n[1], n[0]];
+    psi += step;
+    const r = lineInt(P, tan, [0, 0], dirFromPsi(psi));
+    if (!r) break;
+    const Q = [P[0] + tan[0] * r.t, P[1] + tan[1] * r.t];
+    if (Math.abs(Q[0]) >= c) { const X = Math.sign(Q[0]) * c, f = (X - P[0]) / (Q[0] - P[0]); pts.push([X, P[1] + f * (Q[1] - P[1])]); return { pts, psiEnd: psi }; }
+    P = Q; pts.push(P);
+  }
+  return { pts, psiEnd: psi };
+}
+// TIR wall: rays through vertical cavity wall x = side*c, reflected to targetOut (in air, after flat top exit)
+function designTIR(c, side, y0, y1, t0, targetOut) {
+  const psiFor = y => side * -Math.atan2(c, y); // ray hits cavity wall at height y
+  const inside = psi => { const d0 = dirFromPsi(psi); const Q = [side * c, c / Math.abs(d0[0]) * d0[1]]; const d1 = refractVec(d0, [side, 0], 1, N_PMMA); return { Q, d1 }; };
+  const want = psi => dirFromPsi(Math.asin(Math.sin(targetOut(psi)) / N_PMMA));
+  const nSteps = 60, pts = [];
+  let psi = psiFor(y0), { Q, d1 } = inside(psi);
+  let P = [Q[0] + d1[0] * t0, Q[1] + d1[1] * t0]; pts.push(P);
+  const psiEnd = psiFor(y1);
+  for (let i = 1; i <= nSteps; i++) {
+    const n = nrm([d1[0] - want(psi)[0], d1[1] - want(psi)[1]]);
+    const tan = [-n[1], n[0]];
+    psi = psiFor(y0) + (psiEnd - psiFor(y0)) * i / nSteps;
+    ({ Q, d1 } = inside(psi));
+    const r = lineInt(P, tan, Q, d1);
+    if (!r) break;
+    P = [P[0] + tan[0] * r.t, P[1] + tan[1] * r.t]; pts.push(P);
+  }
+  return pts;
+}
+// Freeform mirror marched over emission angles
+function designMirror(psiA, psiB, r0, targetOut, nSteps = 80) {
+  let psi = psiA, P = dirFromPsi(psi).map(v => v * r0);
+  const pts = [P];
+  for (let i = 1; i <= nSteps; i++) {
+    const din = dirFromPsi(psi), dout = dirFromPsi(targetOut(psi));
+    const n = nrm([din[0] - dout[0], din[1] - dout[1]]);
+    const tan = [-n[1], n[0]];
+    psi = psiA + (psiB - psiA) * i / nSteps;
+    const r = lineInt(P, tan, [0, 0], dirFromPsi(psi));
+    if (!r) break;
+    P = [P[0] + tan[0] * r.t, P[1] + tan[1] * r.t]; pts.push(P);
+  }
+  return pts;
+}
+// clip a designed wall at yt, or extrapolate its last segment up to yt
+function wallTo(arr, yt) {
+  const o = [];
+  for (const p of arr) { if (p[1] > yt) break; o.push(p); }
+  const a = o[o.length - 2], b = o[o.length - 1];
+  if (b[1] < yt - 1e-6) { const f = (yt - b[1]) / (b[1] - a[1]); o.push([b[0] + f * (b[0] - a[0]), yt]); }
+  return o;
+}
+function housing(segs, yTop, shieldTo, yLeft = yTop) {
+  const L = -11.6, R = 11.6, B = -2.4;
+  segs.push(seg([L, yLeft], [L, B], 'absorb', 'housing'));
+  segs.push(seg([L, B], [R, B], 'absorb', 'housing'));
+  segs.push(seg([R, B], [R, yTop], 'absorb', 'housing'));
+  segs.push(seg([R, yTop], [shieldTo, yTop], 'absorb', 'shield'));
+  segs.push(seg([shieldTo, yTop], [shieldTo, yTop - 0.6], 'absorb', 'shield'));
+}
+
+function buildOptics() {
+  const lin = (a, b, A, B) => x => A + (B - A) * clamp((x - a) / (b - a), 0, 1);
+  const shapes = [];
+
+  /* 1. Extruded asymmetric TIR "wave" strip: one TIR wing (away side) + freeform lens + refracting skirt */
+  {
+    const c = 1.6, yb = 0.3, yt = 8.2, segs = [];
+    const inFlat = po => Math.asin(Math.sin(po) / N_PMMA);
+    const tgtL = p => inFlat(lin(-40 * DEG, 40 * DEG, 10 * DEG, 34 * DEG)(p));
+    const R = designLens(2.0, c, -1, tgtL), Lf = designLens(2.0, c, 1, tgtL);
+    const yR = R.pts[R.pts.length - 1][1], yL = Lf.pts[Lf.pts.length - 1][1];
+    const wing = designTIR(c, 1, yb + 0.05, yR, 1.1, lin(-80 * DEG, -40 * DEG, 8 * DEG, 18 * DEG));
+    // clip wing at top face
+    const w = wallTo(wing, yt);
+    const lens = [...Lf.pts].reverse().concat(R.pts.slice(1)); // left -> right
+    const poly = [[-4.0, yb], [-c, yb], ...lens, [c, yb], [w[0][0], yb], ...w, [-5.4, yt]];
+    const parts = ['base', 'cavity', ...lens.slice(0, -1).map(() => 'lens'), 'cavity', 'base', 'base', ...w.slice(0, -1).map(() => 'wing'), 'exit', 'skirt'];
+    polyEdges(poly, i => parts[i] || 'wing', segs);
+    housing(segs, yt + 0.4, 6.8, 2.2);
+    shapes.push({ name: 'Extruded Asymmetric TIR "Wave" Strip', short: 'TIR wave strip', ledPsi: 0, segs, poly: [poly],
+      pills: [['Profile depth', '8–12 mm'], ['Cutoff sharpness', 'High'], ['2-axis control', 'No (1-axis extrusion)'], ['Best for', 'Slim continuous coves, 1:4 setback']],
+      blurb: 'One extruded PMMA profile does everything: a freeform entry lens sends the core of the beam up-wall, a single TIR wing on the far side folds the sideways light back toward the wall, and a sloped skirt throws the remainder low. Nothing on the wall side, so the beam is lopsided by construction.' });
+  }
+
+  /* 2. Sawtooth / linear Fresnel prism strip: flat entry, facet angles solved per tooth */
+  {
+    const yb = 4.6, yt = 5.8, p = 1.6, segs = [];
+    const teeth = [];
+    for (let x0 = -9.6; x0 < 9.6 - 1e-6; x0 += p) {
+      const xc = x0 + p / 2;
+      const psi0 = Math.atan2(-xc, yb), psiIn = Math.asin(Math.sin(psi0) / N_PMMA);
+      const tgt = (10 + 30 * ((9.6 - xc) / 19.2) ** 2) * DEG; // most teeth aim high on the wall
+      let lo = -70 * DEG, hi = 70 * DEG, sol = null;
+      for (let it = 0; it < 60; it++) {
+        const m = (lo + hi) / 2, s = N_PMMA * Math.sin(psiIn - m);
+        const out = Math.abs(s) < 1 ? m + Math.asin(s) : (s > 0 ? 9 : -9);
+        if (out > tgt) lo = m; else hi = m; sol = m;
+      }
+      const h = Math.tan(sol) * p; // facet rise left->right is tan(psi_n)*dx (normal = dirFromPsi(psi_n))
+      // dirFromPsi(n) = (-sin, cos) -> tangent (cos, sin): dy/dx = tan(psi_n)
+      const yL = yt + Math.max(0, -h), yR = yL + h;
+      teeth.push([[x0, yL], [x0 + p, yR]]);
+    }
+    const top = []; teeth.forEach(t => top.push(t[0], t[1]));
+    const topR = [...top].reverse();
+    const poly = [[-9.6, yb], [9.6, yb], ...topR];
+    const parts = ['entry', 'edge'];
+    for (let i = 0; i < topR.length - 1; i++) {
+      const a = topR[i], b = topR[i + 1];
+      parts.push(Math.abs(a[0] - b[0]) < 1e-6 ? 'riser' : 'facet');
+    }
+    parts.push('edge');
+    polyEdges(poly, i => parts[i], segs);
+    housing(segs, Math.max(...top.map(q => q[1])) + 0.3, 7.5, yt + 0.1);
+    shapes.push({ name: 'Sawtooth / Linear Fresnel Prism Strip', short: 'Fresnel prism', ledPsi: 0, segs, poly: [poly],
+      pills: [['Profile depth', '3–6 mm'], ['Cutoff sharpness', 'Medium'], ['2-axis control', 'No'], ['Best for', 'Ultra-shallow channels, low cost']],
+      blurb: 'A thin cover plate whose top is cut into micro-prisms. Each facet is tilted for the ray arriving at its position, so the whole plate acts like a wedge that varies across its width. Cheap and flat, but the vertical risers scatter a share of the light and the outer rays escape TIR-trapped or sideways, so the cutoff is softer.' });
+  }
+
+  /* 3. Molded 3D asymmetric TIR cup: lens + two TIR walls, both steering toward the wall */
+  {
+    const c = 1.7, yb = 0.3, yt = 10.6, segs = [];
+    const inFlat = po => Math.asin(Math.sin(po) / N_PMMA);
+    const tgtL = p => inFlat(lin(-42 * DEG, 42 * DEG, 11 * DEG, 24 * DEG)(p));
+    const R = designLens(2.4, c, -1, tgtL), Lf = designLens(2.4, c, 1, tgtL);
+    const yR = R.pts[R.pts.length - 1][1], yL = Lf.pts[Lf.pts.length - 1][1];
+    const wr = designTIR(c, 1, yb + 0.05, yR, 0.9, lin(-80 * DEG, -40 * DEG, 9 * DEG, 14 * DEG));
+    const wl = designTIR(c, -1, yb + 0.05, yL, 0.9, lin(40 * DEG, 80 * DEG, 30 * DEG, 20 * DEG));
+    const wR = wallTo(wr, yt), wL = wallTo(wl, yt);
+    const lens = [...Lf.pts].reverse().concat(R.pts.slice(1));
+    const lastR = wR[wR.length - 1], lastL = wL[wL.length - 1];
+    const leftUp = [...wL]; // bottom -> top, going CCW means we traverse it top -> bottom at the end
+    const poly = [[wL[0][0], yb], [-c, yb], ...lens, [c, yb], [wR[0][0], yb], ...wR, ...[...leftUp].reverse()];
+    const parts = ['base', 'cavity', ...lens.slice(0, -1).map(() => 'lens'), 'cavity', 'base', 'base', ...wR.slice(0, -1).map(() => 'tirR'), 'exit', ...wL.slice(0, -1).map(() => 'tirL'), 'base'];
+    polyEdges(poly, i => parts[i] || 'tirL', segs);
+    housing(segs, yt + 0.4, Math.min(10.4, lastR[0] + 0.4), 4);
+    shapes.push({ name: 'Molded 3D Asymmetric TIR Cup', short: 'TIR cup', ledPsi: 0, segs, poly: [poly],
+      pills: [['Profile depth', '10–15 mm'], ['Cutoff sharpness', 'Very high'], ['2-axis control', 'Yes (one cup per LED)'], ['Best for', 'Premium washers, tall walls']],
+      blurb: 'A discrete molded collimator per LED. Every ray meets exactly one designed surface: the central lens or one of the two TIR walls, all solved to land toward the wall. In 3D the cup also shapes the beam along the strip, which is why it gives the cleanest cutoff and the evenest wash, at the cost of depth and tooling.' });
+  }
+
+  /* 4. Asymmetric reflector "scoop": LED tilted into a freeform mirror */
+  {
+    const segs = [], ledPsi = -60 * DEG;
+    const m = designMirror(-150 * DEG, -20 * DEG, 2.1, lin(-150 * DEG, -20 * DEG, 46 * DEG, 11 * DEG), 90);
+    for (let i = 0; i < m.length - 1; i++) segs.push(seg(m[i], m[i + 1], 'mirror', 'mirror'));
+    const top = m[m.length - 1];
+    housing(segs, top[1] + 0.2, top[0] + 0.15, 3.5);
+    shapes.push({ name: 'Asymmetric Parabolic Reflector "Scoop"', short: 'Reflector scoop', ledPsi, segs, mirror: m, poly: [],
+      pills: [['Profile depth', '15–30 mm'], ['Cutoff sharpness', 'High (with shield)'], ['2-axis control', 'Partial (faceted)'], ['Best for', 'High flux, wide channels']],
+      blurb: 'No lens at all. The LED faces away from the wall into a specular aluminium scoop; each patch of the curve is a local parabola aimed at a different height, so the reflected fan lands from mid-wall up to the top edge. Direct light spills over the lip toward the base. Efficient and heat-tolerant, but it needs the deepest channel.' });
+  }
+  return shapes;
+}
+const PART_INFO = {
+  lens: ['Freeform entry lens', 'Refracting surface above the LED. Each point is tilted so the ray arriving there bends into its assigned up-wall angle (Snell, n = 1.49).'],
+  cavity: ['Cavity side wall', 'Vertical entry face. Wide-angle rays refract in here, bending toward horizontal, on their way to a TIR surface.'],
+  wing: ['TIR wing', 'Rays meet this face beyond the 42.2° critical angle of PMMA, so it reflects 100% with no coating and folds away-side light back toward the wall.'],
+  tirR: ['Far TIR wall', 'Taller wall on the side away from the wall. Total internal reflection redirects its rays into a steep kick toward the top of the wall.'],
+  tirL: ['Near TIR wall', 'Shorter wall on the wall side. Reflects its rays up so they reach mid-height instead of pooling at the base.'],
+  exit: ['Refracting exit face', 'Flat top. Rays leave PMMA here and spread by Snell\'s law; the designed surfaces below account for this final bend.'],
+  skirt: ['Refracting skirt', 'Sloped wall-side face. Light refracts out at a low angle and fills the lower wall.'],
+  base: ['Base flange', 'Mounting flat; ideally carries no light.'],
+  entry: ['Flat entry face', 'Light refracts in and is compressed to within ±42° inside the plate.'],
+  facet: ['Prism facet', 'Tilted refracting face, angle solved per tooth for the ray that arrives there. Together the facets act like a variable wedge.'],
+  riser: ['Prism riser', 'Draft face between teeth. Rays that hit it scatter or get trapped: the main loss in Fresnel optics.'],
+  edge: ['Plate edge', 'Light trapped by TIR inside the plate leaks out here.'],
+  mirror: ['Specular scoop', 'Polished aluminium (~92% reflective). Each segment is a local parabola aimed at a slightly different wall height.'],
+  housing: ['Channel housing', 'Matte black extrusion. Whatever hits it is lost: this is the baffle from Section 1.'],
+  shield: ['Glare shield', 'Black lip on the far side. Clips stray light heading up and away from the wall so nobody looks into the source.'],
+};
+
+
+/* ===== App ===== */
+const $ = s => document.querySelector(s);
+const WARM = [255, 220, 166];
+function lum(v) { v = clamp(v, 0, 1); const g = Math.pow(v, 1 / 2.2); return `rgb(${Math.round(10 + (WARM[0] - 10) * g)},${Math.round(10 + (WARM[1] - 10) * g)},${Math.round(12 + (WARM[2] - 12) * g)})`; }
+const pct = v => v >= 99.95 ? '100' : v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v >= 0.01 ? v.toFixed(2) : v > 0 ? '<0.01' : '0';
+const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+
+function setupCanvas(canvas, heightFn, draw) {
+  const ctx = canvas.getContext('2d');
+  const st = { ctx, w: 0, h: 0, dpr: 1, hover: null };
+  let pending = false;
+  st.req = () => { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; ctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0); draw(st); }); } };
+  function resize() {
+    const w = canvas.parentElement.clientWidth, h = heightFn(w), dpr = Math.min(window.devicePixelRatio || 1, 3);
+    if (w === st.w && h === st.h && dpr === st.dpr) return;
+    canvas.style.height = h + 'px';
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    Object.assign(st, { w, h, dpr }); st.req();
+  }
+  new ResizeObserver(resize).observe(canvas.parentElement);
+  window.addEventListener('resize', resize);
+  const set = e => { const r = canvas.getBoundingClientRect(); st.hover = { x: e.clientX - r.left, y: e.clientY - r.top }; st.req(); };
+  canvas.addEventListener('pointermove', set);
+  canvas.addEventListener('pointerdown', set);
+  canvas.addEventListener('pointerleave', () => { st.hover = null; st.req(); });
+  resize();
+  return st;
+}
+function bindRange(id, fmt, cb) {
+  const el = $('#' + id), out = $('#' + id + '-v');
+  const f = () => { out.textContent = fmt(+el.value); cb(+el.value); };
+  el.addEventListener('input', f); f();
+}
+function tooltip(ctx, x, y, lines, w, h) {
+  ctx.font = `12px ${FONT}`;
+  const tw = Math.max(...lines.map(l => ctx.measureText(l.replace(/\*/g, '')).width)) + 20, th = lines.length * 17 + 12;
+  let tx = x + 16, ty = y - th - 10;
+  if (tx + tw > w - 6) tx = x - tw - 16;
+  if (tx < 6) tx = 6;
+  if (ty < 6) ty = y + 16;
+  if (ty + th > h - 6) ty = h - th - 6;
+  ctx.fillStyle = 'rgba(24,25,28,.94)'; ctx.strokeStyle = 'rgba(243,220,181,.35)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(tx, ty, tw, th, 7) : ctx.rect(tx, ty, tw, th); ctx.fill(); ctx.stroke();
+  lines.forEach((l, i) => {
+    const bold = l.startsWith('*');
+    ctx.font = `${bold ? 600 : 400} 12px ${FONT}`; ctx.fillStyle = bold ? '#f3dcb5' : '#cfc9be';
+    ctx.fillText(l.replace(/\*/g, ''), tx + 10, ty + 20 + i * 17);
+  });
+}
+function yAxis(ctx, x, Y, label) {
+  ctx.font = `11px ${FONT}`; ctx.fillStyle = '#77736b'; ctx.textAlign = 'right';
+  for (let v = 0; v <= 200; v += 50) ctx.fillText(v + (v === 200 && x > 46 ? ' cm' : ''), x, Y(v) + 4);
+  ctx.textAlign = 'left';
+}
+function graphFrame(ctx, gx0, gx1, Y, log, title) {
+  ctx.strokeStyle = '#26272b'; ctx.lineWidth = 1; ctx.font = `11px ${FONT}`; ctx.fillStyle = '#77736b'; ctx.textAlign = 'center';
+  const ticks = log ? [0.1, 1, 10, 100] : gx1 - gx0 < 220 ? [0, 50, 100] : [0, 25, 50, 75, 100];
+  for (const t of ticks) {
+    const x = gx0 + gfrac(t / 100, log) * (gx1 - gx0);
+    ctx.beginPath(); ctx.moveTo(x + .5, Y(200)); ctx.lineTo(x + .5, Y(0)); ctx.stroke();
+    ctx.fillText(t + '%', x, Y(0) + 16);
+  }
+  for (let v = 0; v <= 200; v += 50) { ctx.beginPath(); ctx.moveTo(gx0, Y(v) + .5); ctx.lineTo(gx1, Y(v) + .5); ctx.stroke(); }
+  ctx.textAlign = 'left'; ctx.fillStyle = '#a9a397'; ctx.font = `600 11px ${FONT}`;
+  ctx.fillText(title, gx0, Y(200) - 10);
+}
+const gfrac = (v, log) => log ? clamp((Math.log10(Math.max(v, 1e-6)) + 3) / 3, 0, 1) : clamp(v, 0, 1);
+
+/* ---------------- Section 1 ---------------- */
+const S1 = { D: 5, tilt: 15, r: 1.5, W: 2, log: false };
+let cv1;
+function s1Rays() {
+  const { D, tilt, r, W } = S1, out = [];
+  for (let i = 0; i < 31; i++) {
+    const phi = ((i + 0.5) * 180 / 31 - 90) * DEG, a = tilt * DEG + phi, I = Math.cos(phi);
+    const o = { phi, a, I, x0: D, y0: -r };
+    if (Math.cos(a) <= 0.01) { o.kind = 'back'; out.push(o); continue; }
+    const xo = r * Math.tan(a);
+    if (Math.abs(xo) > W / 2) {
+      const lip = D - Math.sign(a) * W / 2, t = (W / 2) / Math.abs(Math.sin(a));
+      Object.assign(o, { kind: 'blocked', x1: lip, y1: -r + Math.cos(a) * t });
+    } else if (a > 1e-4) {
+      const yh = D / Math.tan(a) - r;
+      if (yh <= 200) Object.assign(o, { kind: 'wall', x1: 0, y1: yh });
+      else { const t = (260 + r) / Math.cos(a); Object.assign(o, { kind: 'over', x1: D - Math.sin(a) * t, y1: 260 }); }
+    } else { const t = 400; Object.assign(o, { kind: 'away', x1: D - Math.sin(a) * t, y1: -r + Math.cos(a) * t }); }
+    out.push(o);
+  }
+  return out;
+}
+function draw1(st) {
+  const { ctx, w, h, hover } = st; const { D, tilt, r, W } = S1;
+  ctx.clearRect(0, 0, w, h);
+  const narrow = w < 640, top = 34, bottom = narrow ? 230 : 56;
+  const plotH = h - top - bottom, s = plotH / 200, floorY = top + plotH;
+  const lab = narrow ? 40 : 56, wallW = narrow ? 14 : 20, wx = lab + wallW;
+  const airCm = 34, ax1 = wx + airCm * s;
+  const gx0 = ax1 + (narrow ? 22 : 40), gx1 = w - (narrow ? 14 : 22);
+  const X = cm => wx + cm * s, Y = cm => floorY - cm * s;
+
+  // profile
+  const N = 800, E = new Float64Array(N + 1); let Emax = 0, yPk = 0;
+  for (let i = 0; i <= N; i++) { E[i] = s1Irradiance(200 * i / N, D, tilt, r, W); if (E[i] > Emax) { Emax = E[i]; yPk = 200 * i / N; } }
+  const En = y => s1Irradiance(y, D, tilt, r, W) / Emax;
+
+  // wall strip
+  for (let py = Math.floor(Y(200)); py < floorY; py++) { ctx.fillStyle = lum(En((floorY - py - 0.5) / s)); ctx.fillRect(lab, py, wallW, 1); }
+  ctx.fillStyle = '#26272c'; ctx.fillRect(lab, floorY, wallW, 14);
+  yAxis(ctx, lab - 7, Y, '');
+  ctx.fillStyle = '#a9a397'; ctx.font = `600 11px ${FONT}`; ctx.fillText('Wall', lab - 2, Y(200) - 10);
+
+  // floor slab with recess
+  ctx.fillStyle = '#26272c';
+  ctx.fillRect(wx, floorY, X(D - W / 2) - wx, 14);
+  ctx.fillRect(X(D + W / 2), floorY, ax1 - X(D + W / 2), 14);
+  ctx.fillRect(X(D - W / 2), floorY + r * s, W * s, 14 - r * s > 0 ? 14 - r * s : 0);
+  ctx.fillStyle = '#ffd98f'; ctx.beginPath(); ctx.arc(X(D), floorY + r * s, 2.2, 0, 7); ctx.fill();
+  ctx.fillStyle = '#77736b'; ctx.font = `11px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(`${D} cm`, X(D), floorY + 30); ctx.textAlign = 'left';
+
+  // rays
+  const rays = s1Rays();
+  ctx.save(); ctx.beginPath(); ctx.rect(wx, 0, ax1 - wx + 10, floorY + r * s + 1); ctx.clip();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const o of rays) {
+    if (o.kind === 'back') continue;
+    ctx.strokeStyle = o.kind === 'blocked' ? `rgba(255,96,72,${0.25 + 0.5 * o.I})` : o.kind === 'wall' ? `rgba(255,214,150,${0.12 + 0.55 * o.I})` : `rgba(160,160,170,${0.08 + 0.25 * o.I})`;
+    ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(o.x0), Y(o.y0)); ctx.lineTo(X(o.x1), Y(o.y1)); ctx.stroke();
+  }
+  ctx.restore();
+  let onWall = 0;
+  for (const o of rays) if (o.kind === 'wall') { onWall++; ctx.fillStyle = `rgba(255,226,170,${0.4 + 0.6 * o.I})`; ctx.fillRect(wx, Y(o.y1) - 0.75, 6, 1.5); }
+
+  // graph
+  const log = S1.log;
+  graphFrame(ctx, gx0, gx1, Y, log, 'Relative luminance');
+  ctx.beginPath(); ctx.moveTo(gx0, Y(0));
+  for (let i = 0; i <= N; i++) ctx.lineTo(gx0 + gfrac(E[i] / Emax, log) * (gx1 - gx0), Y(200 * i / N));
+  ctx.lineTo(gx0, Y(200)); ctx.closePath();
+  const gr = ctx.createLinearGradient(gx0, 0, gx1, 0); gr.addColorStop(0, 'rgba(255,214,150,.05)'); gr.addColorStop(1, 'rgba(255,214,150,.28)');
+  ctx.fillStyle = gr; ctx.fill();
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++) { const x = gx0 + gfrac(E[i] / Emax, log) * (gx1 - gx0), y = Y(200 * i / N); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.strokeStyle = '#f3dcb5'; ctx.lineWidth = 1.6; ctx.stroke();
+  // log toggle hit area
+  ctx.font = `11px ${FONT}`; const tl = log ? '● log axis' : '○ log axis'; const tlw = ctx.measureText(tl).width;
+  st.logBtn = { x: gx1 - tlw - 4, y: Y(200) - 24, w: tlw + 8, h: 20 };
+  ctx.fillStyle = log ? '#f3dcb5' : '#8f897e'; ctx.fillText(tl, gx1 - tlw, Y(200) - 10);
+
+  // inset
+  let ib;
+  if (narrow) ib = { x: 14, y: floorY + 44, w: w - 28, h: bottom - 58 };
+  else { const iw = Math.min(280, (gx1 - gx0) * 0.52); ib = { x: gx1 - iw, y: top + 20, w: iw, h: iw * 0.82 }; }
+  st.inset = ib;
+  drawInset1(ctx, ib, rays);
+
+  // hover
+  if (hover && hover.y >= Y(200) - 2 && hover.y <= floorY + 2 && hover.x >= lab && hover.x <= gx1 &&
+      !(hover.x >= ib.x && hover.x <= ib.x + ib.w && hover.y >= ib.y && hover.y <= ib.y + ib.h)) {
+    const yh = clamp((floorY - hover.y) / s, 0, 200), py = Y(yh);
+    const a = Math.atan2(D, yh + r), phi = a - tilt * DEG, blocked = r * Math.tan(a) > W / 2;
+    const v = En(yh) * 100, slant = Math.hypot(D, yh + r), inc = Math.atan2(yh + r, D) / DEG;
+    ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(243,220,181,.45)'; ctx.beginPath(); ctx.moveTo(wx, py); ctx.lineTo(gx1, py); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(wx - 1, 0, ax1 - wx + 10, floorY + r * s + 1); ctx.clip();
+    ctx.strokeStyle = blocked ? '#ff6a4f' : '#ffffff'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X(D), Y(-r)); ctx.lineTo(X(0), py); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(X(0), py, 3, 0, 7); ctx.fill();
+    const gx = gx0 + gfrac(v / 100, log) * (gx1 - gx0); ctx.beginPath(); ctx.arc(gx, py, 4, 0, 7); ctx.fill();
+    const note = blocked ? 'in baffle shadow' : Math.abs(phi) >= Math.PI / 2 ? 'outside LED beam' : `${pct(v)}% of peak`;
+    tooltip(ctx, hover.x, hover.y, [`*Height ${yh.toFixed(1)} cm`, `Incidence ${inc.toFixed(1)}° from normal (${(90 - inc).toFixed(1)}° grazing)`, `Slant distance ${slant.toFixed(1)} cm`, `Brightness ${note}`], w, h);
+  }
+
+  // readout
+  const ac = Math.atan(W / (2 * r)), ysh = Math.max(0, D / Math.tan(ac) - r);
+  let half = 200; for (let i = 0; i <= N; i++) { const y = 200 * i / N; if (y > yPk && E[i] < Emax / 2) { half = y; break; } }
+  $('#r1').innerHTML = `<span>Baffle cutoff <b>${(ac / DEG).toFixed(1)}°</b></span><span>Shadow line <b>${ysh.toFixed(1)} cm</b></span><span>Peak at <b>${yPk.toFixed(1)} cm</b></span><span>Falls to 50% by <b>${half.toFixed(0)} cm</b></span><span>Top of wall <b class="${En(200) < 0.05 ? 'bad' : ''}">${pct(En(200) * 100)}%</b> of peak</span><span>Rays on wall <b>${onWall}/31</b></span>`;
+}
+function drawInset1(ctx, b, rays) {
+  const { D, tilt, r, W } = S1;
+  const k = b.w / 8, xmin = D - 4, ymin = -r - 0.6, X = x => b.x + (x - xmin) * k, Y = y => b.y + b.h - (y - ymin) * k;
+  ctx.save();
+  ctx.fillStyle = '#0a0b0d'; ctx.strokeStyle = 'rgba(243,220,181,.25)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b.x, b.y, b.w, b.h, 8) : ctx.rect(b.x, b.y, b.w, b.h); ctx.fill(); ctx.stroke(); ctx.clip();
+  // wall if in view
+  if (xmin < 0) { ctx.fillStyle = '#3a3630'; ctx.fillRect(b.x, b.y, X(0) - b.x, b.h); }
+  // slab
+  ctx.fillStyle = '#2a2b31';
+  ctx.fillRect(X(Math.max(xmin, 0)), Y(0), X(D - W / 2) - X(Math.max(xmin, 0)), b.y + b.h - Y(0));
+  ctx.fillRect(X(D + W / 2), Y(0), b.x + b.w - X(D + W / 2), b.y + b.h - Y(0));
+  ctx.fillRect(X(D - W / 2), Y(-r), W * k, b.y + b.h - Y(-r));
+  ctx.strokeStyle = '#8b877e'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(X(D - W / 2), Y(0)); ctx.lineTo(X(D - W / 2), Y(-r)); ctx.lineTo(X(D + W / 2), Y(-r)); ctx.lineTo(X(D + W / 2), Y(0)); ctx.stroke();
+  // rays
+  ctx.globalCompositeOperation = 'lighter';
+  for (const o of rays) {
+    let x1, y1;
+    if (o.kind === 'back') continue;
+    if (o.kind === 'blocked') { x1 = o.x1; y1 = o.y1; } else { const t = 20; x1 = D - Math.sin(o.a) * t; y1 = -r + Math.cos(o.a) * t; if (o.kind === 'wall' && x1 < 0) { x1 = 0; y1 = o.y1; } }
+    ctx.strokeStyle = o.kind === 'blocked' ? `rgba(255,96,72,${0.3 + 0.6 * o.I})` : o.kind === 'wall' ? `rgba(255,214,150,${0.2 + 0.7 * o.I})` : `rgba(160,160,170,${0.12 + 0.35 * o.I})`;
+    ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(X(D), Y(-r)); ctx.lineTo(X(x1), Y(y1)); ctx.stroke();
+    if (o.kind === 'blocked') { ctx.fillStyle = 'rgba(255,96,72,.9)'; ctx.fillRect(X(x1) - 1.5, Y(y1) - 1.5, 3, 3); }
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  // LED board, tilted
+  ctx.save(); ctx.translate(X(D), Y(-r)); ctx.rotate(-tilt * DEG);
+  ctx.fillStyle = '#5b5e66'; ctx.fillRect(-0.55 * k, 0, 1.1 * k, 0.16 * k);
+  ctx.fillStyle = '#ffe2a3'; ctx.fillRect(-0.18 * k, -0.08 * k, 0.36 * k, 0.1 * k);
+  ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -1.8 * k); ctx.stroke(); ctx.restore();
+  // cutoff ray
+  const ac = Math.atan(W / (2 * r));
+  ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(X(D), Y(-r)); ctx.lineTo(X(D - Math.sin(ac) * 12), Y(-r + Math.cos(ac) * 12)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.font = `11px ${FONT}`; ctx.fillStyle = '#e9e4da';
+  ctx.textAlign = 'right'; ctx.fillText(`cutoff α꜀ ${(ac / DEG).toFixed(1)}°`, X(D - Math.sin(ac) * 2.6) - 6, Y(-r + Math.cos(ac) * 2.6) + 4); ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(10,11,13,.8)'; ctx.fillRect(b.x, b.y, 150, 42);
+  ctx.fillStyle = '#a9a397'; ctx.font = `600 11px ${FONT}`; ctx.fillText(`Cassette ×${(k / (cv1.s || 1)).toFixed(0)} zoom`, b.x + 10, b.y + 18);
+  ctx.font = `11px ${FONT}`; ctx.fillStyle = '#8f897e'; ctx.fillText(`tilt ${tilt}° · recess ${r.toFixed(1)} cm`, b.x + 10, b.y + 34);
+  if (xmin < 0) { ctx.fillStyle = '#a9a397'; ctx.fillText('wall', b.x + 6, b.y + b.h - 8); }
+  ctx.restore();
+}
+
+/* ---------------- Section 2 ---------------- */
+const S2 = { D: 35, k: 0.85, H: 200 };
+function draw2(st) {
+  const { ctx, w, h, hover } = st; const { D, k, H } = S2;
+  ctx.clearRect(0, 0, w, h);
+  const narrow = w < 640, top = 40, bottom = 46;
+  const plotH = h - top - bottom, s = plotH / 200, floorY = top + plotH;
+  const lab = narrow ? 36 : 56, wallW = narrow ? 10 : 16, wx = lab + 2 * wallW;
+  const airCm = 76, ax1 = wx + airCm * s;
+  const gx0 = ax1 + (narrow ? 16 : 40), gx1 = w - (narrow ? 12 : 22);
+  const X = cm => wx + cm * s, Y = cm => floorY - cm * s;
+  const m = s2Model(D, k, H);
+
+  const N = 800, Eb = new Float64Array(N + 1), Em = new Float64Array(N + 1); let Emax = 0;
+  for (let i = 0; i <= N; i++) { const y = 200 * i / N; Eb[i] = m.Eb(y); Em[i] = m.Em(y); Emax = Math.max(Emax, Eb[i], Em[i]); }
+  let maxB = 0, maxM = 0; for (let i = 0; i <= N; i++) { maxB = Math.max(maxB, Eb[i]); maxM = Math.max(maxM, Em[i]); }
+
+  // walls: bare | optic, each normalized to own peak (what the eye adapts to)
+  for (let py = Math.floor(Y(200)); py < floorY; py++) {
+    const y = (floorY - py - 0.5) / s;
+    ctx.fillStyle = lum(m.Eb(y) / maxB); ctx.fillRect(lab, py, wallW, 1);
+    ctx.fillStyle = lum(m.Em(y) / maxM); ctx.fillRect(lab + wallW, py, wallW, 1);
+  }
+  ctx.fillStyle = '#0f1012'; ctx.fillRect(lab + wallW - 0.5, Y(200), 1, plotH);
+  ctx.font = `10px ${FONT}`; ctx.fillStyle = '#8f897e'; ctx.textAlign = 'center';
+  ctx.fillText('bare', lab + wallW / 2, Y(200) - 8); ctx.fillText('optic', lab + wallW * 1.5, Y(200) - 22 + (narrow ? 0 : 14));
+  ctx.textAlign = 'left';
+  yAxis(ctx, lab - 6, Y, '');
+  ctx.fillStyle = '#26272c'; ctx.fillRect(lab, floorY, ax1 - lab, 12);
+
+  // emitter
+  const ex = X(D), ey = floorY;
+  // flux-weighted rays (inverse CDF of I_mix)
+  const G = 2400, cdf = new Float64Array(G + 1);
+  for (let i = 0; i < G; i++) { const p = -Math.PI / 2 + (i + 0.5) * Math.PI / G; cdf[i + 1] = cdf[i] + m.Im(p); }
+  const NR = 40; let gi = 0;
+  ctx.save(); ctx.beginPath(); ctx.rect(wx, 0, ax1 - wx + 4, floorY); ctx.clip(); ctx.globalCompositeOperation = 'lighter';
+  const ticks = [];
+  for (let j = 0; j < NR; j++) {
+    const target = (j + 0.5) / NR * cdf[G];
+    while (gi < G && cdf[gi + 1] < target) gi++;
+    const p = -Math.PI / 2 + (gi + (target - cdf[gi]) / Math.max(1e-12, cdf[gi + 1] - cdf[gi])) * Math.PI / G;
+    let x1, y1;
+    if (p > m.psiTop) { x1 = 0; y1 = D / Math.tan(p); ticks.push(y1); }
+    else { const t = 400; x1 = D - Math.sin(p) * t; y1 = Math.cos(p) * t; }
+    ctx.strokeStyle = p > m.psiTop ? 'rgba(255,214,150,.42)' : 'rgba(170,170,180,.3)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(X(x1), Y(y1)); ctx.stroke();
+  }
+  ctx.restore();
+  for (const y of ticks) { ctx.fillStyle = 'rgba(255,226,170,.85)'; ctx.fillRect(wx, Y(y) - 0.75, 6, 1.5); }
+
+  // polar lobe
+  const R = clamp(Math.min(96, (ax1 - wx) * 0.42), 40, 96);
+  const lobe = (f, mx) => { ctx.beginPath(); for (let i = 0; i <= 180; i++) { const p = (-90 + i) * DEG, v = f(p) / mx * R; const x = ex - Math.sin(p) * v, y = ey - Math.cos(p) * v; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } };
+  let mb = 0, mm = 0; for (let i = 0; i <= 180; i++) { const p = (-90 + i) * DEG; mb = Math.max(mb, m.Ib(p)); mm = Math.max(mm, m.Im(p)); }
+  ctx.fillStyle = 'rgba(15,16,18,.55)'; ctx.beginPath(); ctx.arc(ex, ey, R + 6, Math.PI, 2 * Math.PI); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.arc(ex, ey, R, Math.PI, 2 * Math.PI); ctx.stroke();
+  lobe(m.Ib, mb); ctx.setLineDash([4, 3]); ctx.strokeStyle = 'rgba(220,220,225,.75)'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+  lobe(m.Im, mm); ctx.fillStyle = 'rgba(255,214,150,.22)'; ctx.fill(); ctx.strokeStyle = '#f3dcb5'; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.fillStyle = '#ffd98f'; ctx.fillRect(ex - 5, ey - 2, 10, 4);
+  ctx.font = `11px ${FONT}`; ctx.fillStyle = '#77736b'; ctx.textAlign = 'center'; ctx.fillText(`${D} cm`, ex, floorY + 26); ctx.textAlign = 'left';
+
+  // graph (common scale, equal flux)
+  graphFrame(ctx, gx0, gx1, Y, false, gx1 - gx0 < 220 ? 'Luminance' : 'Relative luminance (equal flux)');
+  const curve = (arr, dash, col, fill) => {
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) { const x = gx0 + arr[i] / Emax * (gx1 - gx0), y = Y(200 * i / N); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    if (fill) { ctx.lineTo(gx0, Y(200)); ctx.lineTo(gx0, Y(0)); ctx.closePath(); ctx.fillStyle = 'rgba(255,214,150,.16)'; ctx.fill(); ctx.beginPath(); for (let i = 0; i <= N; i++) { const x = gx0 + arr[i] / Emax * (gx1 - gx0), y = Y(200 * i / N); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } }
+    ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = 1.7; ctx.stroke(); ctx.setLineDash([]);
+  };
+  curve(Em, [], '#f3dcb5', true);
+  curve(Eb, [5, 4], 'rgba(220,220,225,.8)', false);
+  ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(gx0, Y(190), gx1 - gx0, Y(10) - Y(190));
+  // legend
+  ctx.font = `11px ${FONT}`;
+  const lx = narrow ? gx0 : gx1 - 190, ly = Y(200) - 26;
+  if (!narrow) {
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(220,220,225,.8)'; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + 18, ly); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#a9a397'; ctx.fillText('Bare LED', lx + 24, ly + 4);
+    ctx.strokeStyle = '#f3dcb5'; ctx.beginPath(); ctx.moveTo(lx + 90, ly); ctx.lineTo(lx + 108, ly); ctx.stroke(); ctx.fillText('Asym. optic', lx + 114, ly + 4);
+  }
+
+  // hover
+  if (hover && hover.y >= Y(200) - 2 && hover.y <= floorY + 2 && hover.x >= lab && hover.x <= gx1) {
+    const yh = clamp((floorY - hover.y) / s, 0, 200), py = Y(yh);
+    const vb = m.Eb(yh) / Emax * 100, vm = m.Em(yh) / Emax * 100, th = Math.atan2(yh, D) / DEG;
+    ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(243,220,181,.45)'; ctx.beginPath(); ctx.moveTo(wx, py); ctx.lineTo(gx1, py); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(X(0), py); ctx.stroke();
+    ctx.fillStyle = '#fff';
+    for (const v of [vb, vm]) { ctx.beginPath(); ctx.arc(gx0 + v / 100 * (gx1 - gx0), py, 3.5, 0, 7); ctx.fill(); }
+    const ratio = vb > 0 ? vm / vb : Infinity;
+    tooltip(ctx, hover.x, hover.y, [`*Height ${yh.toFixed(1)} cm  (θ ${th.toFixed(1)}° above horizontal)`, `Bare LED: ${pct(vb)}%`, `Asymmetric optic: ${pct(vm)}%`, `Optic / bare: ${isFinite(ratio) ? '×' + (ratio >= 10 ? ratio.toFixed(0) : ratio.toFixed(2)) : '∞'}`], w, h);
+  }
+
+  // readout
+  const U = f => { let lo = Infinity, hi = 0; for (let y = 10; y <= 190; y += 0.5) { const v = f(y); lo = Math.min(lo, v); hi = Math.max(hi, v); } return lo / hi * 100; };
+  const ub = U(m.Eb), um = U(m.Em), ok = m.need <= S2_RMAX;
+  $('#r2').innerHTML = `<span>Uniformity (min/max, 10–190 cm): bare <b>${pct(ub)}%</b> · optic <b class="${um >= 70 ? 'good' : um < 30 ? 'bad' : ''}">${pct(um)}%</b></span>` +
+    `<span>Needed top/base intensity <b class="${ok ? 'good' : 'bad'}">${Math.round(m.need).toLocaleString('en')} : 1</b> (limit ≈ ${S2_RMAX} : 1)</span>` +
+    `<span>Setback <b>1 : ${(H / D).toFixed(1)}</b></span>` +
+    `<span>Light on wall: bare <b>${(m.wallB * 100).toFixed(0)}%</b> · optic <b>${(m.wallM * 100).toFixed(0)}%</b></span>`;
+}
+
+/* ---------------- Section 3 ---------------- */
+const OPT = buildOptics();
+const S3 = { i: 0, bare: false };
+function draw3(st) {
+  const { ctx, w, h, hover } = st; const sh = OPT[S3.i];
+  ctx.clearRect(0, 0, w, h);
+  const narrow = w < 700;
+  const ffH = narrow ? 200 : 0, ffW = narrow ? 0 : Math.min(320, w * 0.32);
+  const vw = w - ffW, vh = h - ffH;
+  const view = { x0: -14, x1: 14, y0: -3.4, y1: 18 };
+  const sc = Math.min((vw - 30) / (view.x1 - view.x0), (vh - 30) / (view.y1 - view.y0));
+  const cx = vw / 2, by = vh - 18;
+  const X = x => cx + x * sc, Y = y => by - (y - view.y0) * sc;
+  st.map = { X, Y, sc };
+
+  // wall direction cue
+  ctx.font = `600 11px ${FONT}`; ctx.fillStyle = '#8f897e'; ctx.fillText('← toward wall', 14, 22);
+  ctx.textAlign = 'right'; ctx.fillText('away from wall →', vw - 14, 22); ctx.textAlign = 'left';
+  // scale bar 5 mm
+  ctx.strokeStyle = '#77736b'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(14, vh - 14); ctx.lineTo(14 + 5 * sc, vh - 14); ctx.stroke();
+  ctx.font = `11px ${FONT}`; ctx.fillStyle = '#77736b'; ctx.fillText('5 mm', 18 + 5 * sc, vh - 10);
+
+  // hovered part
+  let hp = null;
+  if (hover && hover.x < vw && hover.y < vh) {
+    const mx = (hover.x - cx) / sc, my = (by - hover.y) / sc + view.y0; let bd = 12 / sc;
+    for (const s of sh.segs) {
+      const vx = s.b[0] - s.a[0], vy = s.b[1] - s.a[1], L2 = vx * vx + vy * vy || 1;
+      const t = clamp(((mx - s.a[0]) * vx + (my - s.a[1]) * vy) / L2, 0, 1);
+      const d = Math.hypot(mx - s.a[0] - t * vx, my - s.a[1] - t * vy);
+      if (d < bd) { bd = d; hp = s.part; }
+    }
+    if (!hp && sh.poly.length) { // inside PMMA body -> nearest part already none; report body
+      const p = sh.poly[0]; let inside = false;
+      for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > my) !== (p[j][1] > my) && mx < (p[j][0] - p[i][0]) * (my - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) inside = !inside;
+      if (inside) hp = 'body';
+    }
+  }
+
+  // PMMA bodies
+  for (const p of sh.poly) {
+    ctx.beginPath(); p.forEach((q, i) => i ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1]))); ctx.closePath();
+    ctx.fillStyle = hp === 'body' ? 'rgba(150,200,255,.2)' : 'rgba(150,200,255,.10)'; ctx.fill();
+  }
+
+  // rays
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, vw, vh); ctx.clip();
+  ctx.globalCompositeOperation = 'lighter';
+  const NR = 47;
+  for (let i = 0; i < NR; i++) {
+    const a = -87 + 174 * i / (NR - 1), p = sh.ledPsi + a * DEG, I = Math.cos(a * DEG);
+    const r = trace([0, 0], dirFromPsi(p), sh.segs);
+    const out = psiFromDir(r.d) / DEG;
+    const col = r.fate === 'absorbed' ? `rgba(255,96,72,${0.25 + 0.5 * I})` : r.fate === 'trapped' ? `rgba(140,170,255,${0.3 + 0.5 * I})` : out > 3 ? `rgba(255,214,150,${0.2 + 0.65 * I})` : `rgba(170,170,180,${0.15 + 0.45 * I})`;
+    ctx.strokeStyle = col; ctx.lineWidth = 1.1; ctx.beginPath();
+    r.pts.forEach((q, j) => j ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1])));
+    if (r.fate === 'escaped') { const L = r.pts[r.pts.length - 1]; ctx.lineTo(X(L[0] + r.d[0] * 80), Y(L[1] + r.d[1] * 80)); }
+    ctx.stroke();
+  }
+  if (S3.bare) {
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(200,220,255,.4)'; ctx.lineWidth = 1;
+    for (let i = 0; i < 23; i++) { const a = (-85 + 170 * i / 22) * DEG; const d = dirFromPsi(a); ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(d[0] * 60), Y(d[1] * 60)); ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
+  ctx.restore();
+
+  // segments
+  for (const s of sh.segs) {
+    const on = hp && s.part === hp;
+    if (s.type === 'pmma') { ctx.strokeStyle = on ? '#ffffff' : 'rgba(170,210,255,.7)'; ctx.lineWidth = on ? 2.6 : 1.3; }
+    else if (s.type === 'mirror') { ctx.strokeStyle = on ? '#ffffff' : '#c9ccd3'; ctx.lineWidth = on ? 4 : 3; }
+    else { ctx.strokeStyle = on ? '#ffffff' : s.part === 'shield' ? '#4a4c53' : '#34363c'; ctx.lineWidth = on ? 5 : 4; }
+    ctx.beginPath(); ctx.moveTo(X(s.a[0]), Y(s.a[1])); ctx.lineTo(X(s.b[0]), Y(s.b[1])); ctx.stroke();
+  }
+  // LED
+  ctx.save(); ctx.translate(X(0), Y(0)); ctx.rotate(-sh.ledPsi);
+  ctx.fillStyle = '#5b5e66'; ctx.fillRect(-1.4 * sc, 0, 2.8 * sc, 0.5 * sc);
+  ctx.fillStyle = '#ffe2a3'; ctx.fillRect(-0.6 * sc, -0.25 * sc, 1.2 * sc, 0.3 * sc);
+  ctx.restore();
+
+  // far field
+  const N = 1440, bins = new Float64Array(91); let tot = 0, wall = 0, abs = 0, spill = 0, trap = 0;
+  for (let i = 0; i < N; i++) {
+    const a = (-89.5 + 179 * i / (N - 1)) * DEG, I = Math.cos(a); tot += I;
+    const r = trace([0, 0], dirFromPsi(sh.ledPsi + a), sh.segs);
+    if (r.fate === 'absorbed') { abs += I; continue; }
+    if (r.fate === 'trapped') { trap += I; continue; }
+    const o = psiFromDir(r.d) / DEG;
+    if (o > 3) wall += I; else spill += I;
+    if (o >= -90 && o <= 90) bins[Math.min(90, Math.floor((o + 90) / 2))] += I;
+  }
+  const sm = Array.from(bins, (v, i) => (bins[i - 1] || 0) * .25 + v * .5 + (bins[i + 1] || 0) * .25);
+  const fb = narrow ? { x: 0, y: vh, w, h: ffH } : { x: vw, y: 0, w: ffW, h };
+  ctx.fillStyle = '#131417'; ctx.fillRect(fb.x, fb.y, fb.w, fb.h);
+  ctx.strokeStyle = '#26272b'; ctx.beginPath(); narrow ? (ctx.moveTo(0, vh + .5), ctx.lineTo(w, vh + .5)) : (ctx.moveTo(vw + .5, 0), ctx.lineTo(vw + .5, h)); ctx.stroke();
+  const R = Math.min(fb.w / 2 - 28, fb.h - 90), fx = fb.x + fb.w / 2, fy = narrow ? fb.y + 46 + R : fb.y + fb.h / 2 + R / 2;
+  ctx.font = `600 11px ${FONT}`; ctx.fillStyle = '#a9a397'; ctx.fillText('Far field (traced)', fb.x + 14, fb.y + 22);
+  ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1;
+  for (const f of [0.5, 1]) { ctx.beginPath(); ctx.arc(fx, fy, R * f, Math.PI, 2 * Math.PI); ctx.stroke(); }
+  for (const a of [-60, -30, 0, 30, 60]) { const d = dirFromPsi(a * DEG); ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + d[0] * R, fy - d[1] * R); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(fx - R, fy + .5); ctx.lineTo(fx + R, fy + .5); ctx.stroke();
+  // bare reference lobe (same total flux scale)
+  const mxs = Math.max(...sm);
+  const bareBin = tot / 90; // Lambertian binned: cos-weighted, peak ≈ ...
+  ctx.setLineDash([4, 3]); ctx.strokeStyle = 'rgba(220,220,225,.6)'; ctx.beginPath();
+  for (let i = 0; i <= 180; i++) { const a = (-90 + i) * DEG, v = Math.cos(a) / 1 * (tot * Math.PI / 180 * 2 / 2) / mxs; const d = dirFromPsi(a); const rr = Math.min(1.2, v) * R; const x = fx + d[0] * rr, y = fy - d[1] * rr; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath();
+  for (let i = 0; i <= 90; i++) { const a = (-90 + i * 2 + 1) * DEG, d = dirFromPsi(a), rr = sm[i] / mxs * R; const x = fx + d[0] * rr, y = fy - d[1] * rr; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.lineTo(fx, fy); ctx.closePath(); ctx.fillStyle = 'rgba(255,214,150,.25)'; ctx.fill(); ctx.strokeStyle = '#f3dcb5'; ctx.lineWidth = 1.5; ctx.stroke();
+  // 1:4 top edge marker
+  const pt = Math.atan2(50, 200), dt = dirFromPsi(pt);
+  ctx.setLineDash([2, 3]); ctx.strokeStyle = 'rgba(159,212,154,.85)'; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + dt[0] * (R + 10), fy - dt[1] * (R + 10)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.font = `10px ${FONT}`; ctx.fillStyle = '#9fd49a'; ctx.textAlign = 'left'; ctx.fillText('top edge @ 1:4', fx + dt[0] * (R + 12) + 6, fy - dt[1] * (R + 12) + 2);
+  ctx.fillStyle = '#77736b'; ctx.textAlign = 'left'; ctx.fillText('wall side', fx - R, fy + 16); ctx.textAlign = 'right'; ctx.fillText('room side', fx + R, fy + 16); ctx.textAlign = 'left';
+
+  if (hp) {
+    const info = hp === 'body' ? ['PMMA body', 'Acrylic, n = 1.49. Light travels straight inside until it meets a surface.'] : PART_INFO[hp];
+    const words = info[1].split(' '), lines = ['*' + info[0]]; let cur = '';
+    for (const wd of words) { if ((cur + ' ' + wd).length > 46) { lines.push(cur); cur = wd; } else cur = cur ? cur + ' ' + wd : wd; }
+    if (cur) lines.push(cur);
+    tooltip(ctx, hover.x, hover.y, lines, vw, vh);
+  }
+  const f = v => (v / tot * 100).toFixed(0) + '%';
+  $('#r3').innerHTML = `<span>Toward wall <b class="good">${f(wall)}</b></span><span>Absorbed by housing <b>${f(abs)}</b></span><span>Spill (up / away) <b>${f(spill)}</b></span>${trap > 0.005 * tot ? `<span>Trapped <b>${f(trap)}</b></span>` : ''}`;
+}
+function select3(i) {
+  S3.i = i; const sh = OPT[i];
+  document.querySelectorAll('#seg3 button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  $('#pills3').innerHTML = sh.pills.map(([k, v]) => `<span class="pill">${k}<b>${v}</b></span>`).join('');
+  $('#blurb3').innerHTML = `<strong>${sh.name}.</strong> ${sh.blurb}`;
+  cv3 && cv3.req();
+}
+let cv3;
+
+/* ---------------- boot ---------------- */
+window.addEventListener('DOMContentLoaded', () => {
+  cv1 = setupCanvas($('#c1'), w => w < 640 ? 760 : 600, st => { draw1(st); });
+  bindRange('s1d', v => v.toFixed(1) + ' cm', v => { S1.D = v; cv1.req(); });
+  bindRange('s1t', v => v + '°', v => { S1.tilt = v; cv1.req(); });
+  bindRange('s1r', v => v.toFixed(1) + ' cm', v => { S1.r = v; cv1.req(); });
+  $('#c1').addEventListener('click', e => {
+    const b = cv1.logBtn; if (!b) return; const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x >= b.x - 6 && x <= b.x + b.w + 6 && y >= b.y - 6 && y <= b.y + b.h + 6) { S1.log = !S1.log; cv1.req(); }
+  });
+
+  const cv2 = setupCanvas($('#c2'), w => w < 640 ? 560 : 600, draw2);
+  bindRange('s2d', v => v + ' cm', v => { S2.D = v; cv2.req(); });
+  bindRange('s2k', v => v + '%', v => { S2.k = v / 100; cv2.req(); });
+
+  const seg = $('#seg3');
+  OPT.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${i + 1}. ${o.short}`; b.onclick = () => select3(i); seg.appendChild(b); });
+  const lab = document.createElement('label'); lab.className = 'toggle'; lab.style.marginLeft = 'auto'; lab.style.padding = '0 4px';
+  lab.innerHTML = '<input type="checkbox" id="bare3"> bare rays'; seg.appendChild(lab);
+  $('#bare3').addEventListener('change', e => { S3.bare = e.target.checked; cv3.req(); });
+  cv3 = setupCanvas($('#c3'), w => w < 700 ? Math.round(w * 0.78) + 200 : 480, draw3);
+  select3(0);
+});
+</script>
+</body>
+</html>
