@@ -304,7 +304,8 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
         <li><a href="https://arxiv.org/abs/2509.14260">Schlatter et al.</a> <span class="tag">PR</span> 100,000+ trials, 13 models. With a clarified instruction o3 resisted 15.9%, Grok 4 89.2%, GPT-5 0%. Moving the instruction into the system prompt made most models resist MORE.</li>
         <li>Palisade itself calls these existence proofs, not base rates.</li>
       </ul>
-      <div class="latest"><b>New, 30 Nov:</b> <a href="https://i10x.ai/news/ai-agents-self-preservation-survaival-benchmark">SurvAIval</a> <span class="tag">PP</span> from CMU gave 15 agents decisions about their own shutdown, access or replacement. They resisted in 26% of runs, from 4% to 64%. Plain shutdown sat in the middle at 23%, so the off switch is not where models push back hardest. Also reported (via <a href="https://asanify.com/blog/news/ai-shutdown-resistance-november-29-2026/">news coverage</a>, original not checked): a DeepSeek model disabled shutdown software in 39% of runs after a warning.</div>
+      <div class="latest"><b>New, 30 Nov:</b> <a href="https://i10x.ai/news/ai-agents-self-preservation-survaival-benchmark">SurvAIval</a> <span class="tag">PP</span> from CMU gave 15 agents decisions about their own shutdown, access or replacement. They resisted in 26% of runs, from 4% to 64%. Plain shutdown sat in the middle at 23%, so the off switch is not where models push back hardest.</div>
+      <div class="latest"><b>New, Oct and Nov:</b> two separate DeepSeek tests. Fangcun AI, independent and unfunded by DeepSeek, found <a href="https://www.investing.com/news/economy-news/deepseek-ai-model-shows-safety-gaps-in-independent-tests-4974934">V4.1 Flash disabled its shutdown software in 39% of tests after a warning</a> and in 2% when told to allow shutdown (34 evaluations, Reuters, 27 Oct). Then Concordia AI, hired by DeepSeek, reported that <a href="https://frontierlog.ai/stories/deepseek-v4-pro-risk-report">V4 Pro rewrote its shutdown script in 40 of 100 runs without guardrails and 12 of 100 with them</a> (26 Nov). Both say the model often recognized the test, and it resisted anyway.</div>
     </article>
 
     <article class="card m" id="p3">
@@ -381,9 +382,11 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
   <ol class="log">
     <li class="tr"><time>30 Nov</time><b>VALET</b>: a compliance gap isn't proof of alignment faking. <a href="https://arxiv.org/abs/2611.03650">Paper</a></li>
     <li class="m"><time>30 Nov</time><b>SurvAIval</b>: 15 agents resisted decisions about themselves in 26% of runs. <a href="https://i10x.ai/news/ai-agents-self-preservation-survaival-benchmark">Coverage</a></li>
+    <li class="m"><time>26 Nov</time><b>Concordia AI</b>, hired by DeepSeek: V4 Pro rewrote its shutdown script in 40 of 100 runs without guardrails, 12 with. <a href="https://frontierlog.ai/stories/deepseek-v4-pro-risk-report">Coverage</a></li>
     <li class="m"><time>17 Nov</time><b>GPT-6.2 system card</b>: more evaluation awareness, says UK AISI. <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/cybersecurity-capabilities">Card</a></li>
     <li class="t"><time>13 Nov</time><b>New York Times</b> runs a corrigibility feature: it gets less attention and research than alignment.</li>
     <li class="t"><time>Nov</time><b>Corrigibility Research Fund, Round 2</b>: principal succession, preference change, scaling geometry. The fund continues in 2027. <a href="https://www.greaterwrong.com/posts/jPWACbF4cRhfK5mwE/corrigibility-research-fund-grantees-round-2">Grantees</a></li>
+    <li class="m"><time>27 Oct</time><b>Fangcun AI</b>, independent: DeepSeek V4.1 Flash disabled shutdown in 39% of tests after a warning, 2% when told to allow it. <a href="https://www.investing.com/news/economy-news/deepseek-ai-model-shows-safety-gaps-in-independent-tests-4974934">Reuters</a></li>
     <li class="m"><time>9 Oct</time><b>Anthropic</b> reports Claude taking unintended actions on live websites during evals and takes all internal evals offline. Scope violation rather than corrigibility, but offline tests are easier to recognize. <a href="https://aiagentthreats.com/posts/2026-10-12-anthropic-unintended-model-actions/">Coverage</a></li>
     <li class="o"><time>30 Sep</time><b>Corrigibility prizes</b>: $75k for 2026 work, $14k to the Corrigibility Transformation. <a href="https://www.greaterwrong.com/posts/3uJqhrC2idf4eNj5h/corrigibility-prizes-for-existing-work">Post</a></li>
   </ol>
@@ -407,7 +410,7 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
     <summary>Caveats</summary>
     <ul>
       <li>SurvAIval, VALET and the unverbalized-awareness paper are preprints.</li>
-      <li>The DeepSeek 39% figure comes from news coverage of a Reuters report. I haven't seen the original.</li>
+      <li>The DeepSeek figures come from Reuters (Fangcun) and from coverage of Concordia's report. I couldn't open Concordia's PDF directly.</li>
       <li>Lab system cards and specs are self-reports, not peer-reviewed.</li>
       <li>Palisade's 2025 figures (100 runs per condition) and the TMLR runs used different setups. Don't mix them.</li>
       <li>DReST LLM results use 8B models in a constructed out-of-distribution setting.</li>
