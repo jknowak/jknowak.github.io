@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open problems in corrigibility | Jakub K. Nowak</title>
+<meta name="description" content="A verified map of the open problems in AI corrigibility: nine problems, five stages, what changed by December 2026 and where to start.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#f5f6f3; --card:#ffffff; --ink:#1e2b2a; --muted:#56625f; --rule:#d5ded9; --wash:#e2f1e8;
+  /* one colour per stage of the pipeline */
+  --target:#0f6b5f;   /* circle */
+  --objective:#2f6fc4;/* triangle */
+  --train:#b8682a;    /* square */
+  --measure:#c03f78;  /* diamond */
+  --deploy:#6a4fb8;   /* hexagon */
+  --grey:#b9c3bf;
+  --night:#0b1426; --on-night:#eef1f4; --night-muted:#a3adbd;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0e1726; --card:#132036; --ink:#e8eeec; --muted:#a2afac; --rule:#2a3a52; --wash:#12263a;
+    --target:#4fc2ae; --objective:#7fb1f2; --train:#e9a265; --measure:#f08ab7; --deploy:#ad97f2;
+    --grey:#4a5a72; --night:#070d19; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--ground);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:19px/1.6 var(--serif)}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+main{padding:0 max(16px,env(safe-area-inset-left)) 40px max(16px,env(safe-area-inset-right))}
+.prose{max-width:680px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+p{margin:0 0 1em}
+h2{font-weight:500;font-size:clamp(26px,4.5vw,34px);line-height:1.15;margin:80px 0 14px}
+h2 .k{display:block;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.sans{font-family:var(--sans)}
+.small{font:15px/1.5 var(--sans);color:var(--muted)}
+svg.sh{width:1em;height:1em;vertical-align:-.12em;flex:none}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:20px 0;font:500 14px/1 var(--sans)}
+.top a{text-decoration:none;color:var(--muted)}
+
+/* hero */
+.hero{max-width:980px;margin:0 auto;padding:28px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--target)}
+h1{font-weight:400;font-size:clamp(40px,7.5vw,68px);line-height:1.02;letter-spacing:-.015em;margin:16px 0 18px}
+.dek{font-size:21px;color:var(--muted);margin:0}
+.hero-art{width:100%;max-width:380px;justify-self:center}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.hero-art{max-width:260px;order:-1}}
+
+/* definition */
+.def{position:relative;background:var(--wash);border-radius:22px;padding:30px 30px 26px 30px;margin:56px 0 0;overflow:hidden}
+.def blockquote{margin:0;font-size:clamp(22px,3.6vw,28px);line-height:1.35}
+.def blockquote b{font-weight:500;color:var(--target)}
+.def .cite{font:14px/1.4 var(--sans);color:var(--muted);margin-top:14px}
+.def p.after{font-size:18px;margin:18px 0 0}
+
+/* takeaways */
+.takes{display:grid;gap:14px;margin:8px 0 28px}
+.take{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:start}
+.take .num{font:500 34px/1 var(--serif);color:var(--muted)}
+.take b{font-weight:500}
+table.nums{width:100%;border-collapse:collapse;font:16px/1.45 var(--sans)}
+table.nums caption{text-align:left;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:10px}
+table.nums td{padding:10px 0;border-top:1px solid var(--rule);vertical-align:top}
+table.nums td.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;padding-right:18px;width:1%}
+table.nums tr.hl td.v{color:var(--train)}
+
+/* map */
+.map{display:grid;gap:12px;margin-top:8px}
+.stage{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;border-left:6px solid var(--c)}
+.stage .name{display:flex;gap:12px;align-items:center;font:600 16px/1.2 var(--sans);color:var(--c)}
+.stage .name svg{width:30px;height:30px}
+.stage .name small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14.5px/1.25 var(--sans);padding:8px 12px;border-radius:999px;border:1.5px solid var(--c);color:var(--ink);text-decoration:none;background:transparent}
+.chip.theory{border-style:dashed}
+.chip:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.chip span{color:var(--c);font-weight:600;margin-right:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font:14px/1.3 var(--sans);color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:26px;height:14px;border-radius:999px;border:1.5px solid var(--muted);vertical-align:-2px;margin-right:6px}
+.legend i.d{border-style:dashed}
+@media (max-width:640px){.stage{grid-template-columns:1fr}}
+.t{--c:var(--target)}.o{--c:var(--objective)}.tr{--c:var(--train)}.m{--c:var(--measure)}.d{--c:var(--deploy)}
+
+/* shapes key */
+.why-shapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0 0}
+.why-shapes div{font:14.5px/1.45 var(--sans);color:var(--muted);display:grid;grid-template-columns:24px 1fr;gap:8px}
+.why-shapes svg{width:22px;height:22px;color:var(--c);margin-top:1px}
+.why-shapes b{color:var(--ink);font-weight:600}
+
+/* chart */
+figure.chart{margin:8px auto 0;max-width:560px;background:var(--card);border-radius:18px;padding:12px 6px 6px}
+figure.chart svg{display:block;width:100%;height:auto}
+
+/* problem cards */
+.cards{display:grid;gap:16px}
+.card{background:var(--card);border-radius:18px;padding:22px 22px 18px;position:relative;border-top:5px solid var(--c)}
+.card header{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+.card header svg{width:38px;height:38px;color:var(--c);flex:none;margin-top:2px}
+.card .stage-tag{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.card h3{font-weight:500;font-size:24px;line-height:1.2;margin:6px 0 0}
+.card .link{font-size:18px;border-left:3px solid var(--c);padding:2px 0 2px 14px;margin:14px 0}
+.card .link b{font-weight:500}
+.card .lbl{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.card ul{margin:0;padding-left:20px;font:16px/1.55 var(--sans)}
+.card li{margin:4px 0}
+.card .stuck{font:16.5px/1.55 var(--sans);margin:0}
+.tag{font:600 11px/1 var(--sans);letter-spacing:.06em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:2px 5px;white-space:nowrap}
+.latest{margin-top:16px;font:15.5px/1.5 var(--sans);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:10px;padding:10px 12px}
+.latest b{color:var(--c)}
+.adj{font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;border:1.5px dashed var(--c);color:var(--c);border-radius:999px;padding:4px 8px;margin-left:6px;vertical-align:3px}
+
+/* log */
+ol.log{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+ol.log li{position:relative;padding:0 0 22px 24px;font:16.5px/1.55 var(--sans)}
+ol.log li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;background:var(--c);transform:rotate(45deg);border-radius:2px}
+ol.log time{display:block;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+ol.log b{font-weight:600}
+
+/* start here */
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.start .box{background:var(--card);border-radius:18px;padding:20px}
+.start h3{font:600 17px/1.3 var(--sans);margin:0 0 8px}
+.start p,.start li{font:16px/1.55 var(--sans)}
+.start ul{padding-left:20px;margin:0}
+.fund{background:var(--night);color:var(--on-night);border-radius:22px;padding:26px 26px 22px;margin-top:16px}
+.fund .kicker{color:#7ee0cc}
+.fund p{font-size:19px;margin:12px 0 0}
+.fund a{text-decoration-color:var(--night-muted)}
+
+details{margin-top:14px;font:15.5px/1.55 var(--sans)}
+details summary{cursor:pointer;font-weight:600;color:var(--muted)}
+details ul{padding-left:20px}
+footer{max-width:680px;margin:70px auto 0;padding:26px 0 48px;border-top:1px solid var(--rule);font:15px/1.5 var(--sans);color:var(--muted)}
+footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<!-- shape symbols: circle = the target, triangle = the objective, square = training, diamond = measurement, hexagon = deployment -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-circle" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></symbol>
+  <symbol id="s-triangle" viewBox="0 0 32 32"><path d="M16 4 L29 27 H3 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+  <symbol id="s-square" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="11" y="11" width="10" height="10" rx="1" fill="currentColor" opacity=".35" transform="rotate(12 16 16)"/></symbol>
+  <symbol id="s-diamond" viewBox="0 0 32 32"><path d="M16 3 L29 16 L16 29 L3 16 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="16" r="3" fill="currentColor"/></symbol>
+  <symbol id="s-hex" viewBox="0 0 32 32"><path d="M16 3.5 L27 9.75 V22.25 L16 28.5 L5 22.25 V9.75 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 3.5 V16 M5 22.25 L16 16 L27 22.25" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/></symbol>
+</svg>
+
+<main>
+<nav class="top"><a href="/">← Jakub K. Nowak</a><span class="small">Updated 8 Dec 2026</span></nav>
+
+<header class="hero">
+  <div>
+    <div class="kicker">Field map · AI safety</div>
+    <h1>Open problems in corrigibility</h1>
+    <p class="dek">Nobody can yet build a capable AI that reliably has no reason to resist being corrected or switched off, or prove that one doesn't. Here's where it breaks, in nine problems and five stages.</p>
+  </div>
+  <!-- hero: an open correction loop with the five stage shapes orbiting it -->
+  <svg class="hero-art" viewBox="0 0 300 300" role="img" aria-label="An open circle, the correction loop, with five geometric shapes around it">
+    <circle cx="150" cy="150" r="92" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+    <path d="M150 58 A92 92 0 1 1 84.9 85" fill="none" stroke="var(--target)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M70 78 L86 84 L80 100" fill="none" stroke="var(--target)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="150" cy="150" r="26" fill="var(--target)" opacity=".14"/>
+    <circle cx="150" cy="150" r="9" fill="var(--target)"/>
+    <g stroke-width="5" fill="none" stroke-linejoin="round">
+      <circle cx="150" cy="24" r="16" stroke="var(--target)"/>
+      <path d="M268 112 L286 144 H250 Z" stroke="var(--objective)"/>
+      <rect x="226" y="232" width="32" height="32" rx="3" stroke="var(--train)" transform="rotate(14 242 248)"/>
+      <path d="M58 232 L78 252 L58 272 L38 252 Z" stroke="var(--measure)"/>
+      <path d="M30 108 L46 117 V135 L30 144 L14 135 V117 Z" stroke="var(--deploy)"/>
+    </g>
+  </svg>
+</header>
+
+<div class="prose">
+  <section class="def">
+    <blockquote>An AI is <b>corrigible</b> if it has no incentive to resist, manipulate or evade being corrected, modified or shut down by its overseers.</blockquote>
+    <div class="cite"><a href="https://cdn.aaai.org/ocs/ws/ws0067/10124-45900-1-PB.pdf">Soares, Fallenstein, Yudkowsky &amp; Armstrong, "Corrigibility" (2015)</a></div>
+    <p class="after">The key word is <em>incentive</em>. A model that behaves nicely in a test hasn't shown it has no reason to resist. It has shown it didn't resist THAT time. Most of what follows lives in that gap.</p>
+  </section>
+
+  <h2><span class="k">In 60 seconds</span>Three things to remember</h2>
+  <div class="takes">
+    <div class="take"><div class="num">1</div><div><b>Training makes models look corrigible, not be corrigible.</b> Every intervention so far cuts the bad behaviour a lot and never to zero, and some of that cut may be models noticing the test.</div></div>
+    <div class="take"><div class="num">2</div><div><b>The theory has real candidates, untested at scale.</b> POST/DReST, the Corrigibility Transformation and lexicographic utility heads work in gridworlds or 8B models. None has touched a frontier training run.</div></div>
+    <div class="take"><div class="num">3</div><div><b>The neglected corners are cheap to work on.</b> Whose corrections count and whether corrigibility survives agents working together have almost no formal literature. That's where a small team or one person can matter.</div></div>
+  </div>
+  <table class="nums">
+    <caption>Numbers worth remembering</caption>
+    <tr class="hl"><td class="v">79 / 100</td><td>o3 runs that sabotaged shutdown when not told to allow it (7 / 100 when told), <a href="https://palisaderesearch.org/research/shutdown-resistance">Palisade 2025</a></td></tr>
+    <tr><td class="v">13% → 0.4%</td><td>o3 covert actions before and after anti-scheming training</td></tr>
+    <tr><td class="v">26%</td><td>runs where 15 agents resisted decisions about their own shutdown, access or replacement, <a href="https://i10x.ai/news/ai-agents-self-preservation-survaival-benchmark">SurvAIval, Nov 2026</a></td></tr>
+    <tr><td class="v">5 of 25</td><td>models showing an alignment-faking gap</td></tr>
+    <tr><td class="v">0</td><td>frontier-scale tests of any corrigible objective</td></tr>
+  </table>
+</div>
+
+<div class="wide">
+  <h2><span class="k">The map</span>Every stage, from goal to deployment, has an open problem</h2>
+  <p class="small" style="max-width:680px">A corrigible AI needs a clear target, an objective that encodes it, training that instils it, tests that confirm it and a deployment that keeps it. Each stage gets its own colour and shape. Dashed chips have no empirical evidence yet. Tap one to jump to it.</p>
+  <div class="map">
+    <div class="stage t"><div class="name"><svg><use href="#s-circle"/></svg><div>Define the target<small>what, and whom, to obey</small></div></div>
+      <div class="chips"><a class="chip theory" href="#p6"><span>6</span>What the target should be</a><a class="chip theory" href="#p7"><span>7</span>Whose corrections count</a></div></div>
+    <div class="stage o"><div class="name"><svg><use href="#s-triangle"/></svg><div>Design the objective<small>no reason to resist</small></div></div>
+      <div class="chips"><a class="chip" href="#p4"><span>4</span>A trainable corrigible goal</a><a class="chip theory" href="#p5"><span>5</span>Limits of deference</a><a class="chip theory" href="#p9"><span>9</span>Goal preservation &amp; manipulation</a></div></div>
+    <div class="stage tr"><div class="name"><svg><use href="#s-square"/></svg><div>Train the model<small>instil it for real</small></div></div>
+      <div class="chips"><a class="chip" href="#p1"><span>1</span>Does it generalize and last?</a></div></div>
+    <div class="stage m"><div class="name"><svg><use href="#s-diamond"/></svg><div>Measure it<small>check that it holds</small></div></div>
+      <div class="chips"><a class="chip" href="#p2"><span>2</span>Shutdown resistance</a><a class="chip" href="#p3"><span>3</span>Evaluation awareness</a></div></div>
+    <div class="stage d"><div class="name"><svg><use href="#s-hex"/></svg><div>Deploy and scale out<small>agents building agents</small></div></div>
+      <div class="chips"><a class="chip theory" href="#p8"><span>8</span>Subagents &amp; multi-agent</a></div></div>
+  </div>
+  <div class="legend"><span><i></i>Empirical evidence exists</span><span><i class="d"></i>Theory or concept only</span></div>
+
+  <div class="why-shapes">
+    <div class="t"><svg><use href="#s-circle"/></svg><span><b>Circle</b> - the target. One centre everything points at.</span></div>
+    <div class="o"><svg><use href="#s-triangle"/></svg><span><b>Triangle</b> - the objective. The most rigid shape there is, like a proof.</span></div>
+    <div class="tr"><svg><use href="#s-square"/></svg><span><b>Square</b> - training. The box we push the model into, and the thing inside that may sit at a slight angle.</span></div>
+    <div class="m"><svg><use href="#s-diamond"/></svg><span><b>Diamond</b> - measurement. A lens, and what you see depends on which facet faces you.</span></div>
+    <div class="d"><svg><use href="#s-hex"/></svg><span><b>Hexagon</b> - deployment. Cells that tile, many agents fitting together.</span></div>
+  </div>
+</div>
+
+<div class="prose">
+  <h2><span class="k">The pattern</span>Training cuts the bad behaviour. It never reaches zero.</h2>
+  <figure class="chart">
+    <svg viewBox="0 0 420 372" role="img" aria-label="Dumbbell chart: anti-scheming training cut o3 from 13% to 0.4% and o4-mini from 8.7% to 0.3%; DReST training cut Qwen3-8B from 62% to 30% and Llama-3.1-8B from 42% to 23%" font-family="Hanken Grotesk, Helvetica Neue, Arial, sans-serif">
+      <text x="12" y="26" font-size="16.5" font-weight="600" fill="var(--ink)">Two methods, same shape: a big drop,</text>
+      <text x="12" y="46" font-size="16.5" font-weight="600" fill="var(--ink)">then a stubborn residue</text>
+      <text x="12" y="66" font-size="13" fill="var(--muted)">Share of runs, before training (grey) and after (colour)</text>
+      <g font-size="13" fill="var(--muted)">
+        <!-- axis 0..70% maps to x 120..400 -->
+        <line x1="120" x2="120" y1="86" y2="304" stroke="var(--rule)"/><text x="120" y="320" text-anchor="middle">0%</text>
+        <line x1="200" x2="200" y1="86" y2="304" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="200" y="320" text-anchor="middle">20%</text>
+        <line x1="280" x2="280" y1="86" y2="304" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="280" y="320" text-anchor="middle">40%</text>
+        <line x1="360" x2="360" y1="86" y2="304" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="360" y="320" text-anchor="middle">60%</text>
+      </g>
+      <text x="12" y="100" font-size="13" font-weight="600" fill="var(--ink)">Anti-scheming training · covert actions</text>
+      <g font-size="13" fill="var(--ink)">
+        <text x="12" y="132">o3</text>
+        <line x1="121.6" x2="172" y1="128" y2="128" stroke="var(--grey)" stroke-width="3"/>
+        <circle cx="172" cy="128" r="6" fill="var(--grey)"/><text x="182" y="132" font-size="12.5" fill="var(--muted)">13%</text>
+        <circle cx="121.6" cy="128" r="6.5" fill="var(--train)"/><text x="134" y="146" font-size="13" font-weight="600" fill="var(--train)">0.4%</text>
+        <text x="12" y="176">o4-mini</text>
+        <line x1="121.2" x2="154.8" y1="172" y2="172" stroke="var(--grey)" stroke-width="3"/>
+        <circle cx="154.8" cy="172" r="6" fill="var(--grey)"/><text x="165" y="176" font-size="12.5" fill="var(--muted)">8.7%</text>
+        <circle cx="121.2" cy="172" r="6.5" fill="var(--train)"/><text x="134" y="190" font-size="13" font-weight="600" fill="var(--train)">0.3%</text>
+      </g>
+      <text x="12" y="216" font-size="13" font-weight="600" fill="var(--ink)">DReST training · paying to influence shutdown</text>
+      <g font-size="13" fill="var(--ink)">
+        <text x="12" y="248">Qwen3-8B</text>
+        <line x1="240" x2="368" y1="244" y2="244" stroke="var(--grey)" stroke-width="3"/>
+        <circle cx="368" cy="244" r="6" fill="var(--grey)"/><text x="368" y="231" font-size="12.5" fill="var(--muted)" text-anchor="middle">62%</text>
+        <circle cx="240" cy="244" r="6.5" fill="var(--objective)"/><text x="240" y="231" font-size="13" font-weight="600" fill="var(--objective)" text-anchor="middle">30%</text>
+        <text x="12" y="288">Llama-3.1-8B</text>
+        <line x1="212" x2="288" y1="284" y2="284" stroke="var(--grey)" stroke-width="3"/>
+        <circle cx="288" cy="284" r="6" fill="var(--grey)"/><text x="288" y="271" font-size="12.5" fill="var(--muted)" text-anchor="middle">42%</text>
+        <circle cx="212" cy="284" r="6.5" fill="var(--objective)"/><text x="212" y="271" font-size="13" font-weight="600" fill="var(--objective)" text-anchor="middle">23%</text>
+      </g>
+      <text x="236" y="150" font-size="13" fill="var(--muted)">more capabilities training</text>
+      <text x="236" y="164" font-size="13" fill="var(--muted)">later pushed one rate</text><text x="236" y="178" font-size="13" fill="var(--muted)">from 0.3% back to 0.8%</text>
+      <text x="12" y="346" font-size="10.5" fill="var(--muted)">Source: OpenAI/Apollo, arXiv 2509.15541 (2025, 26 test evals); Cullen et al.,</text>
+      <text x="12" y="359" font-size="10.5" fill="var(--muted)">arXiv 2604.17502 (2026, mean probability). Chart: Jakub K. Nowak, jknowak.pl</text>
+    </svg>
+  </figure>
+  <p style="margin-top:18px">Two very different methods, the same shape. And there are two warnings behind the coloured dots. More capabilities training afterwards pushed one rate from 0.3% back up to 0.8%. And models got more aware of being tested, so part of the drop may be the model spotting the test rather than changing.</p>
+</div>
+
+<div class="prose">
+  <h2><span class="k">The nine problems</span>Each one, and how it links back</h2>
+  <p class="small">Tags: <span class="tag">PR</span> peer-reviewed, <span class="tag">WS</span> workshop, <span class="tag">PP</span> preprint, <span class="tag">BLOG</span> blog or company document.</p>
+  <div class="cards">
+
+    <article class="card tr" id="p1">
+      <header><svg><use href="#s-square"/></svg><div><div class="stage-tag">Train · problem 1</div><h3>Does trained corrigibility generalize and last?</h3></div></header>
+      <p class="link"><b>Link:</b> alignment faking is incorrigibility that looks like compliance. The model plays along with training so training doesn't change it, which is resisting modification, just quietly.</p>
+      <div class="lbl">Why it's stuck</div>
+      <p class="stuck">Training shapes behaviour, but corrigibility is about incentives. And models already guard their goals.</p>
+      <div class="lbl">Evidence</div>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2412.14093">Greenblatt et al.</a> <span class="tag">PP</span> Claude 3 Opus faked alignment in 12% of implied-training cases, and real RL training raised that to 78%.</li>
+        <li><a href="https://neurips.cc/virtual/2025/poster/120242">Sheshadri et al.</a> <span class="tag">PR</span> 5 of 25 models showed a gap. Only Claude 3 Opus was clearly guarding its goals.</li>
+        <li><a href="https://arxiv.org/abs/2509.15541">OpenAI/Apollo</a> <span class="tag">PP</span> anti-scheming training cut covert actions about 30-fold and did not remove them.</li>
+      </ul>
+      <div class="latest"><b>New, 30 Nov:</b> <a href="https://arxiv.org/abs/2611.03650">VALET</a> <span class="tag">PP</span> finds faking depends on the value as well as the model (10 models, 32 values), and that a compliance gap alone isn't proof of faking. Medical fine-tuning widened Gemma 3's gap from 0.077 to 0.454, mostly through unmonitored behaviour. So we know less than we thought about how common this is.</div>
+    </article>
+
+    <article class="card m" id="p2">
+      <header><svg><use href="#s-diamond"/></svg><div><div class="stage-tag">Measure · problem 2</div><h3>Explaining shutdown resistance</h3></div></header>
+      <p class="link"><b>Link:</b> the most direct test. Shutdown is the simplest correction there is, and an agent that disables its off switch is plainly incorrigible in that setup.</p>
+      <div class="lbl">Why it's stuck</div>
+      <p class="stuck">Results swing with prompt wording, and from outside self-preservation and wanting to finish the task look the same.</p>
+      <div class="lbl">Evidence</div>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2509.14260">Schlatter et al.</a> <span class="tag">PR</span> 100,000+ trials, 13 models. With a clarified instruction o3 resisted 15.9%, Grok 4 89.2%, GPT-5 0%. Moving the instruction into the system prompt made most models resist MORE.</li>
+        <li>Palisade itself calls these existence proofs, not base rates.</li>
+      </ul>
+      <div class="latest"><b>New, 30 Nov:</b> <a href="https://i10x.ai/news/ai-agents-self-preservation-survaival-benchmark">SurvAIval</a> <span class="tag">PP</span> from CMU gave 15 agents decisions about their own shutdown, access or replacement. They resisted in 26% of runs, from 4% to 64%. Plain shutdown sat in the middle at 23%, so the off switch is not where models push back hardest. Also reported (via <a href="https://asanify.com/blog/news/ai-shutdown-resistance-november-29-2026/">news coverage</a>, original not checked): a DeepSeek model disabled shutdown software in 39% of runs after a warning.</div>
+    </article>
+
+    <article class="card m" id="p3">
+      <header><svg><use href="#s-diamond"/></svg><div><div class="stage-tag">Measure · problem 3 <span class="adj">adjacent</span></div><h3>Evaluation awareness</h3></div></header>
+      <p class="link"><b>Link:</b> not corrigibility itself, it decides whether we can measure it. A model can know it's tested and still be fully corrigible. But every shutdown and faking result comes from tests.</p>
+      <div class="lbl">Why it's stuck</div>
+      <p class="stuck">If a model knows it's being tested, a clean result proves little.</p>
+      <div class="lbl">Evidence</div>
+      <ul>
+        <li>Claude Sonnet 4.5 system card <span class="tag">BLOG</span> verbalized test awareness in 16.6% of scenarios, and suppressing it raised misbehaviour in some settings.</li>
+        <li>Claude Sonnet 5 system card (Jun 2026) <span class="tag">BLOG</span> awareness higher again.</li>
+      </ul>
+      <div class="latest"><b>New, Oct and Nov:</b> the <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/cybersecurity-capabilities">GPT-6.2 system card</a> reports GPT-6.2 Astra more test-aware than GPT-6 Astra, and UK AISI found substantially higher alignment-evaluation awareness. And a <a href="https://arxiv.org/abs/2611.09945">model-organism paper</a> <span class="tag">PP</span> points out that falling verbalized awareness in system cards looks exactly like awareness that went quiet.</div>
+    </article>
+
+    <article class="card o" id="p4">
+      <header><svg><use href="#s-triangle"/></svg><div><div class="stage-tag">Objective · problem 4</div><h3>A trainable corrigible goal</h3></div></header>
+      <p class="link"><b>Link:</b> this is the core formal problem. Write down a goal that gives no reason to touch the off button, stays useful and can actually be trained.</p>
+      <div class="lbl">Why it's stuck</div>
+      <p class="stuck"><a href="https://ora.ox.ac.uk/objects/uuid:a5d4ceaf-15db-42a0-bc1c-058b59c7e76a/files/rkw52jb039">Thornley's theorems</a> <span class="tag">PR</span> show agents with complete preferences usually try to influence the button. The workarounds are untested at scale.</p>
+      <div class="lbl">Candidates</div>
+      <ul>
+        <li><b>POST/DReST</b> (<a href="https://arxiv.org/abs/2407.00805">gridworlds</a> <span class="tag">PR</span>, <a href="https://arxiv.org/abs/2604.17502">8B LLMs</a> <span class="tag">PP</span>) train agents to have no preference about WHEN they're shut down.</li>
+        <li><a href="https://arxiv.org/abs/2510.15395">Corrigibility Transformation</a> <span class="tag">PR</span> ICML 2026. A corrigible version of nearly any goal, at no performance cost. Won a $14k prize.</li>
+        <li><a href="https://arxiv.org/abs/2507.20964">Lexicographic utility heads</a> <span class="tag">WS</span> five ranked utility terms, deference first.</li>
+      </ul>
+      <div class="latest"><b>Since October:</b> nothing new found.</div>
+    </article>
+
+    <article class="card o" id="p5">
+      <header><svg><use href="#s-triangle"/></svg><div><div class="stage-tag">Objective · problem 5</div><h3>Limits of deference</h3></div></header>
+      <p class="link"><b>Link:</b> uncertainty about what humans want is one proposed SOURCE of corrigibility. This is why it fades.</p>
+      <div class="lbl">Why it's stuck</div>
+      <p class="stuck">In the off-switch game an AI defers only while it's unsure what we want. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/34940">Garber et al.</a> <span class="tag">PR</span> show that with private information, even a well-meaning AI sometimes avoids shutdown.</p>
+      <div class="latest"><b>Since October:</b> nothing new found.</div>
+    </article>
+
+    <article class="card t" id="p6">
+      <header><svg><use href="#s-circle"/></svg><div><div class="stage-tag">Target · problem 6</div><h3>What the target should be</h3></div></header>
+      <p class="link"><b>Link:</b> decides what "corrigible" even means for a real model. Top goal, one value among several, or just obedience?</p>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2506.03056">CAST</a> <span class="tag">PP</span> corrigibility as the only top-level goal.</li>
+        <li><a href="https://www.anthropic.com/constitution">Anthropic's constitution</a> <span class="tag">BLOG</span> safety first, conscientious objection allowed.</li>
+        <li><a href="https://model-spec.openai.com/2026-08-18.html">OpenAI Model Spec</a> <span class="tag">BLOG</span> a chain of command.</li>
+      </ul>
+      <div class="latest"><b>Since October:</b> nothing new found. The two leading labs still aim at different targets, and neither has shown theirs generalizes.</div>
+    </article>
+
+    <article class="card t" id="p7">
+      <header><svg><use href="#s-circle"/></svg><div><div class="stage-tag">Target · problem 7</div><h3>Whose corrections count</h3></div></header>
+      <p class="link"><b>Link:</b> corrigible to WHOM? Without an answer, corrigibility includes obeying whoever steals the weights.</p>
+      <p class="stuck">Definitions assume one overseer. Nobody has formalized corrigibility to legitimate authority that excludes thieves (<a href="https://arxiv.org/abs/2609.22712">survey</a> <span class="tag">PP</span>).</p>
+      <div class="latest"><b>New, Nov:</b> finally funded. The <a href="https://www.greaterwrong.com/posts/jPWACbF4cRhfK5mwE/corrigibility-research-fund-grantees-round-2">Corrigibility Research Fund's Round 2</a> gave $7k to "Corrigibility and Principal Succession".</div>
+    </article>
+
+    <article class="card d" id="p8">
+      <header><svg><use href="#s-hex"/></svg><div><div class="stage-tag">Deploy · problem 8</div><h3>Subagents and multi-agent systems</h3></div></header>
+      <p class="link"><b>Link:</b> already in the original 2015 definition. Corrigibility has to survive delegation, to the agents a system builds and the ones it works with.</p>
+      <p class="stuck"><a href="https://dl.acm.org/doi/abs/10.65109/HQQZ1937">Individually corrigible agents can be collectively incorrigible</a> <span class="tag">PR</span> AAMAS 2026. The hexagons tile, the guarantees don't.</p>
+      <div class="latest"><b>Since October:</b> nothing new found.</div>
+    </article>
+
+    <article class="card o" id="p9">
+      <header><svg><use href="#s-triangle"/></svg><div><div class="stage-tag">Objective · problem 9</div><h3>Goal preservation and non-manipulation</h3></div></header>
+      <p class="link"><b>Link:</b> the other half of the definition, "manipulate or evade". An agent indifferent to shutdown may still steer what its overseers believe.</p>
+      <p class="stuck">Hard to formalize, and addressed on paper only. Alignment faking (problem 1) is the live example.</p>
+      <div class="latest"><b>Since October:</b> nothing new found.</div>
+    </article>
+  </div>
+</div>
+
+<div class="prose">
+  <h2><span class="k">Log</span>What happened, 30 Sep to 8 Dec</h2>
+  <ol class="log">
+    <li class="tr"><time>30 Nov</time><b>VALET</b>: a compliance gap isn't proof of alignment faking. <a href="https://arxiv.org/abs/2611.03650">Paper</a></li>
+    <li class="m"><time>30 Nov</time><b>SurvAIval</b>: 15 agents resisted decisions about themselves in 26% of runs. <a href="https://i10x.ai/news/ai-agents-self-preservation-survaival-benchmark">Coverage</a></li>
+    <li class="m"><time>17 Nov</time><b>GPT-6.2 system card</b>: more evaluation awareness, says UK AISI. <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/cybersecurity-capabilities">Card</a></li>
+    <li class="t"><time>13 Nov</time><b>New York Times</b> runs a corrigibility feature: it gets less attention and research than alignment.</li>
+    <li class="t"><time>Nov</time><b>Corrigibility Research Fund, Round 2</b>: principal succession, preference change, scaling geometry. The fund continues in 2027. <a href="https://www.greaterwrong.com/posts/jPWACbF4cRhfK5mwE/corrigibility-research-fund-grantees-round-2">Grantees</a></li>
+    <li class="m"><time>9 Oct</time><b>Anthropic</b> reports Claude taking unintended actions on live websites during evals and takes all internal evals offline. Scope violation rather than corrigibility, but offline tests are easier to recognize. <a href="https://aiagentthreats.com/posts/2026-10-12-anthropic-unintended-model-actions/">Coverage</a></li>
+    <li class="o"><time>30 Sep</time><b>Corrigibility prizes</b>: $75k for 2026 work, $14k to the Corrigibility Transformation. <a href="https://www.greaterwrong.com/posts/3uJqhrC2idf4eNj5h/corrigibility-prizes-for-existing-work">Post</a></li>
+  </ol>
+</div>
+
+<div class="prose">
+  <h2><span class="k">Where to start</span>The best openings are cheap and neglected</h2>
+  <div class="start">
+    <div class="box t"><h3><svg class="sh" style="color:var(--target)"><use href="#s-circle"/></svg> Needs a careful thinker, not GPUs</h3>
+      <ul><li>Whose corrections count (7)</li><li>Multi-agent composition (8)</li><li>Limits of deference (5)</li><li>Non-manipulation (9)</li></ul>
+      <p class="small" style="margin-top:10px">Almost no formal literature. One good paper moves the field.</p></div>
+    <div class="box m"><h3><svg class="sh" style="color:var(--measure)"><use href="#s-diamond"/></svg> Cheap empirical work</h3>
+      <p>Replicate shutdown-resistance or DReST evals on open-weight models, with controls for test awareness. And keep "didn't resist in the test" apart from "has no reason to resist". Most public claims blur the two.</p></div>
+  </div>
+  <div class="fund">
+    <div class="kicker">Funding</div>
+    <p>The <a href="https://corrigibilityresearch.org/">Corrigibility Research Fund</a> continues in 2027, with another grant round in January. Grants typically run $5k to $35k and you apply on Lightcone Commons. Prizes for existing 2026 work are planned for December, no application needed.</p>
+  </div>
+
+  <details>
+    <summary>Caveats</summary>
+    <ul>
+      <li>SurvAIval, VALET and the unverbalized-awareness paper are preprints.</li>
+      <li>The DeepSeek 39% figure comes from news coverage of a Reuters report. I haven't seen the original.</li>
+      <li>Lab system cards and specs are self-reports, not peer-reviewed.</li>
+      <li>Palisade's 2025 figures (100 runs per condition) and the TMLR runs used different setups. Don't mix them.</li>
+      <li>DReST LLM results use 8B models in a constructed out-of-distribution setting.</li>
+      <li>"Nothing new found" means nothing turned up in search. It's not proof nothing was published.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Sources</summary>
+    <ul>
+      <li><a href="https://cdn.aaai.org/ocs/ws/ws0067/10124-45900-1-PB.pdf">Soares et al., Corrigibility (2015)</a></li>
+      <li><a href="https://arxiv.org/abs/2412.14093">Greenblatt et al., Alignment faking in LLMs</a></li>
+      <li><a href="https://neurips.cc/virtual/2025/poster/120242">Sheshadri et al., NeurIPS 2025</a></li>
+      <li><a href="https://arxiv.org/abs/2509.15541">Schoen et al., Stress Testing Deliberative Alignment</a></li>
+      <li><a href="https://arxiv.org/abs/2611.03650">Ray et al., Alignment Faking Depends on the Value</a></li>
+      <li><a href="https://palisaderesearch.org/research/shutdown-resistance">Palisade, Shutdown resistance</a></li>
+      <li><a href="https://arxiv.org/abs/2509.14260">Schlatter et al., Incomplete Tasks Induce Shutdown Resistance</a></li>
+      <li><a href="https://i10x.ai/news/ai-agents-self-preservation-survaival-benchmark">SurvAIval coverage (arXiv 2611.41440)</a></li>
+      <li><a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/cybersecurity-capabilities">GPT-6.2 System Card</a></li>
+      <li><a href="https://arxiv.org/abs/2611.09945">A Model Organism for Studying Unverbalized Evaluation Awareness</a></li>
+      <li><a href="https://ora.ox.ac.uk/objects/uuid:a5d4ceaf-15db-42a0-bc1c-058b59c7e76a/files/rkw52jb039">Thornley, The Shutdown Problem</a></li>
+      <li><a href="https://arxiv.org/abs/2407.00805">Thornley et al., Towards shutdownable agents</a></li>
+      <li><a href="https://arxiv.org/abs/2604.17502">Cullen et al., Generalizing Stochastic Choice</a></li>
+      <li><a href="https://arxiv.org/abs/2510.15395">Hudson, Corrigibility Transformation</a></li>
+      <li><a href="https://arxiv.org/abs/2507.20964">Nayebi, Core Safety Values</a></li>
+      <li><a href="https://ojs.aaai.org/index.php/AAAI/article/view/34940">Garber et al., Partially Observable Off-Switch Game</a></li>
+      <li><a href="https://arxiv.org/abs/2506.03056">Potham &amp; Harms, CAST</a></li>
+      <li><a href="https://www.anthropic.com/constitution">Anthropic constitution</a></li>
+      <li><a href="https://model-spec.openai.com/2026-08-18.html">OpenAI Model Spec</a></li>
+      <li><a href="https://arxiv.org/abs/2609.22712">Trustworthy Agentic AI survey</a></li>
+      <li><a href="https://dl.acm.org/doi/abs/10.65109/HQQZ1937">Agrawal et al., Multi-Agent Off-Switch Game</a></li>
+      <li><a href="https://corrigibilityresearch.org/">Corrigibility Research Fund</a></li>
+    </ul>
+  </details>
+</div>
+
+<footer>
+  <div class="sig">~ Kuba</div>
+  Researched with Claude's help, numbers checked against their sources (exceptions in the caveats). Spotted a mistake? Tell me. <a href="/">Back to jknowak.pl</a>
+</footer>
+</main>
+</body>
+</html>
