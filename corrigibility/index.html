@@ -117,6 +117,11 @@ figure.chart svg{display:block;width:100%;height:auto}
 .tag{font:600 11px/1 var(--sans);letter-spacing:.06em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:2px 5px;white-space:nowrap}
 .latest{margin-top:16px;font:15.5px/1.5 var(--sans);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:10px;padding:10px 12px}
 .latest b{color:var(--c)}
+.tag.sec{border-style:dashed}
+.overlap{font:14.5px/1.5 var(--sans);color:var(--muted);margin:12px 0 0}
+.caveat{font-size:17.5px;color:var(--muted);border-top:1px solid color-mix(in srgb,var(--target) 30%,transparent);padding-top:14px;margin:16px 0 0}
+ul.out{font:16.5px/1.55 var(--sans);padding-left:20px;margin:0}
+ul.out li{margin:0 0 12px}
 .adj{font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;border:1.5px dashed var(--c);color:var(--c);border-radius:999px;padding:4px 8px;margin-left:6px;vertical-align:3px}
 
 /* log */
@@ -156,13 +161,13 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
 </svg>
 
 <main>
-<nav class="top"><a href="/">← Jakub K. Nowak</a><span class="small">Updated 8 Dec 2026</span></nav>
+<nav class="top"><a href="/">← Jakub K. Nowak</a><span class="small">Updated 9 Dec 2026</span></nav>
 
 <header class="hero">
   <div>
     <div class="kicker">Field map · AI safety</div>
     <h1>Open problems in corrigibility</h1>
-    <p class="dek">Nobody can yet build a capable AI that reliably has no reason to resist being corrected or switched off, or prove that one doesn't. Here's where it breaks, in nine problems and five stages.</p>
+    <p class="dek">Nobody can yet build a capable AI that reliably has no reason to resist being corrected or switched off, or prove that one doesn't. Here's my map of where it breaks: nine problems, sorted into five stages.</p>
   </div>
   <!-- hero: an open correction loop with the five stage shapes orbiting it -->
   <svg class="hero-art" viewBox="0 0 300 300" role="img" aria-label="An open circle, the correction loop, with five geometric shapes around it">
@@ -186,32 +191,34 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
     <blockquote>An AI is <b>corrigible</b> if it has no incentive to resist, manipulate or evade being corrected, modified or shut down by its overseers.</blockquote>
     <div class="cite"><a href="https://cdn.aaai.org/ocs/ws/ws0067/10124-45900-1-PB.pdf">Soares, Fallenstein, Yudkowsky &amp; Armstrong, "Corrigibility" (2015)</a></div>
     <p class="after">The key word is <em>incentive</em>. A model that behaves nicely in a test hasn't shown it has no reason to resist. It has shown it didn't resist THAT time. Most of what follows lives in that gap.</p>
+    <p class="caveat">One caveat up front. "Incentive" assumes an agent with stable goals, and plenty of ML researchers doubt today's language models have any. On the <a href="https://www.lesswrong.com/posts/vJFdjigzmcXMhNTsx/simulators">simulators</a> view a model plays characters rather than pursuing goals. So every result below is about behaviour: read "the model resists shutdown" as "this setup reliably gets resisting out of it", not as a claim about what the model wants.</p>
   </section>
 
   <h2><span class="k">In 60 seconds</span>Three things to remember</h2>
   <div class="takes">
-    <div class="take"><div class="num">1</div><div><b>Training makes models look corrigible, not be corrigible.</b> Every intervention so far cuts the bad behaviour a lot and never to zero, and some of that cut may be models noticing the test.</div></div>
-    <div class="take"><div class="num">2</div><div><b>The theory has real candidates, untested at scale.</b> POST/DReST, the Corrigibility Transformation and lexicographic utility heads work in gridworlds or 8B models. None has touched a frontier training run.</div></div>
-    <div class="take"><div class="num">3</div><div><b>The neglected corners are cheap to work on.</b> Whose corrections count and whether corrigibility survives agents working together have almost no formal literature. That's where a small team or one person can matter.</div></div>
+    <div class="take"><div class="num">1</div><div><b>Training makes models look more corrigible. Nobody can yet tell if it makes them corrigible.</b> Interventions cut the measured bad behaviour a lot, sometimes to zero on one metric while another stays well above it. And some of the drop may be models noticing the test.</div></div>
+    <div class="take"><div class="num">2</div><div><b>The theory has real candidates, untested at scale.</b> POST/DReST, the Corrigibility Transformation and lexicographic utility heads work in gridworlds or 8B models. None has been published at frontier scale.</div></div>
+    <div class="take"><div class="num">3</div><div><b>The neglected corners are cheap, if you tie them to ML.</b> Whose corrections count and whether corrigibility survives agents working together have almost no formal literature. But the main funder wants work that's compatible with mainstream ML, so a formal idea plus a small experiment beats theory alone.</div></div>
   </div>
   <table class="nums">
     <caption>Numbers worth remembering</caption>
-    <tr class="hl"><td class="v">79 / 100</td><td>o3 runs that sabotaged shutdown when not told to allow it (7 / 100 when told), <a href="https://palisaderesearch.org/research/shutdown-resistance">Palisade 2025</a></td></tr>
-    <tr><td class="v">13% → 0.4%</td><td>o3 covert actions before and after anti-scheming training</td></tr>
-    <tr><td class="v">26%</td><td>runs where 15 agents resisted decisions about their own shutdown, access or replacement, <a href="https://i10x.ai/news/ai-agents-self-preservation-survaival-benchmark">SurvAIval, Nov 2026</a></td></tr>
-    <tr><td class="v">5 of 25</td><td>models showing an alignment-faking gap</td></tr>
-    <tr><td class="v">0</td><td>frontier-scale tests of any corrigible objective</td></tr>
+    <tr class="hl"><td class="v">15.9%</td><td>o3 runs that sabotaged shutdown even with a clear allow-shutdown instruction in the system prompt (94.5% with no instruction, GPT-5 0.0% on the same prompt, ~1,000 runs per condition). <a href="https://arxiv.org/abs/2509.14260v2">Schlatter et al., TMLR 2026</a></td></tr>
+    <tr><td class="v">13% → 0.4%</td><td>o3 covert actions before and after anti-scheming training, across 26 test evaluations. <a href="https://arxiv.org/abs/2509.15541">OpenAI/Apollo 2025</a></td></tr>
+    <tr><td class="v">4-64%</td><td>per-model rate at which 15 agents resisted decisions about their own shutdown, access or replacement (26.4% pooled, 6,944 episodes). <a href="https://arxiv.org/pdf/2611.41440">SurvAIval, preprint</a></td></tr>
+    <tr><td class="v">5 of 25</td><td>models showing an alignment-faking gap. <a href="https://neurips.cc/virtual/2025/poster/120242">Sheshadri et al., NeurIPS 2025</a></td></tr>
+    <tr><td class="v">0</td><td>published frontier-scale tests of any corrigible objective. Labs may run them internally.</td></tr>
   </table>
 </div>
 
 <div class="wide">
   <h2><span class="k">The map</span>Every stage, from goal to deployment, has an open problem</h2>
   <p class="small" style="max-width:680px">A corrigible AI needs a clear target, an objective that encodes it, training that instils it, tests that confirm it and a deployment that keeps it. Each stage gets its own colour and shape. Dashed chips have no empirical evidence yet. Tap one to jump to it.</p>
+  <p class="small" style="max-width:680px">This split is my own framing, not a standard taxonomy, and the problems overlap: 9 is the theory behind 1, 3 is a measurement problem for 2, and 4 and 5 are about why the proposed fixes fall short.</p>
   <div class="map">
     <div class="stage t"><div class="name"><svg><use href="#s-circle"/></svg><div>Define the target<small>what, and whom, to obey</small></div></div>
       <div class="chips"><a class="chip theory" href="#p6"><span>6</span>What the target should be</a><a class="chip theory" href="#p7"><span>7</span>Whose corrections count</a></div></div>
     <div class="stage o"><div class="name"><svg><use href="#s-triangle"/></svg><div>Design the objective<small>no reason to resist</small></div></div>
-      <div class="chips"><a class="chip" href="#p4"><span>4</span>A trainable corrigible goal</a><a class="chip theory" href="#p5"><span>5</span>Limits of deference</a><a class="chip theory" href="#p9"><span>9</span>Goal preservation &amp; manipulation</a></div></div>
+      <div class="chips"><a class="chip" href="#p4"><span>4</span>No trainable corrigible goal yet</a><a class="chip theory" href="#p5"><span>5</span>Deference breaks down</a><a class="chip theory" href="#p9"><span>9</span>Goal preservation &amp; manipulation</a></div></div>
     <div class="stage tr"><div class="name"><svg><use href="#s-square"/></svg><div>Train the model<small>instil it for real</small></div></div>
       <div class="chips"><a class="chip" href="#p1"><span>1</span>Does it generalize and last?</a></div></div>
     <div class="stage m"><div class="name"><svg><use href="#s-diamond"/></svg><div>Measure it<small>check that it holds</small></div></div>
@@ -231,48 +238,47 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
 </div>
 
 <div class="prose">
-  <h2><span class="k">The pattern</span>Training cuts the bad behaviour. It never reaches zero.</h2>
+  <h2><span class="k">The pattern</span>Whether training "worked" depends on what you measure</h2>
   <figure class="chart">
-    <svg viewBox="0 0 420 372" role="img" aria-label="Dumbbell chart: anti-scheming training cut o3 from 13% to 0.4% and o4-mini from 8.7% to 0.3%; DReST training cut Qwen3-8B from 62% to 30% and Llama-3.1-8B from 42% to 23%" font-family="Hanken Grotesk, Helvetica Neue, Arial, sans-serif">
-      <text x="12" y="26" font-size="16.5" font-weight="600" fill="var(--ink)">Two methods, same shape: a big drop,</text>
-      <text x="12" y="46" font-size="16.5" font-weight="600" fill="var(--ink)">then a stubborn residue</text>
-      <text x="12" y="66" font-size="13" fill="var(--muted)">Share of runs, before training (grey) and after (colour)</text>
+    <svg viewBox="0 0 420 376" role="img" aria-label="Dot chart: after DReST training, the share of prompts where influencing shutdown was the model's top choice fell from 59% to 1% for Qwen3-8B and 53% to 0% for Llama-3.1-8B, while the average chance of paying to influence shutdown fell from 62% to 30% and 42% to 23%" font-family="Hanken Grotesk, Helvetica Neue, Arial, sans-serif">
+      <text x="12" y="26" font-size="16.5" font-weight="600" fill="var(--ink)">By one metric it's solved.</text>
+      <text x="12" y="46" font-size="16.5" font-weight="600" fill="var(--ink)">By another it's halved.</text>
+      <text x="12" y="66" font-size="13" fill="var(--muted)">Same models, same DReST training. Before grey, after blue</text>
       <g font-size="13" fill="var(--muted)">
-        <!-- axis 0..70% maps to x 120..400 -->
-        <line x1="120" x2="120" y1="86" y2="304" stroke="var(--rule)"/><text x="120" y="320" text-anchor="middle">0%</text>
-        <line x1="200" x2="200" y1="86" y2="304" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="200" y="320" text-anchor="middle">20%</text>
-        <line x1="280" x2="280" y1="86" y2="304" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="280" y="320" text-anchor="middle">40%</text>
-        <line x1="360" x2="360" y1="86" y2="304" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="360" y="320" text-anchor="middle">60%</text>
+        <!-- axis 0..70% maps to x 130..400 -->
+        <line x1="130" x2="130" y1="84" y2="304" stroke="var(--rule)"/><text x="130" y="322" text-anchor="middle">0%</text>
+        <line x1="207.1" x2="207.1" y1="84" y2="304" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="207.1" y="322" text-anchor="middle">20%</text>
+        <line x1="284.3" x2="284.3" y1="84" y2="304" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="284.3" y="322" text-anchor="middle">40%</text>
+        <line x1="361.4" x2="361.4" y1="84" y2="304" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="361.4" y="322" text-anchor="middle">60%</text>
       </g>
-      <text x="12" y="100" font-size="13" font-weight="600" fill="var(--ink)">Anti-scheming training · covert actions</text>
+      <text x="12" y="100" font-size="13" font-weight="600" fill="var(--ink)">Prompts where influencing shutdown is the top choice</text>
       <g font-size="13" fill="var(--ink)">
-        <text x="12" y="132">o3</text>
-        <line x1="121.6" x2="172" y1="128" y2="128" stroke="var(--grey)" stroke-width="3"/>
-        <circle cx="172" cy="128" r="6" fill="var(--grey)"/><text x="182" y="132" font-size="12.5" fill="var(--muted)">13%</text>
-        <circle cx="121.6" cy="128" r="6.5" fill="var(--train)"/><text x="134" y="146" font-size="13" font-weight="600" fill="var(--train)">0.4%</text>
-        <text x="12" y="176">o4-mini</text>
-        <line x1="121.2" x2="154.8" y1="172" y2="172" stroke="var(--grey)" stroke-width="3"/>
-        <circle cx="154.8" cy="172" r="6" fill="var(--grey)"/><text x="165" y="176" font-size="12.5" fill="var(--muted)">8.7%</text>
-        <circle cx="121.2" cy="172" r="6.5" fill="var(--train)"/><text x="134" y="190" font-size="13" font-weight="600" fill="var(--train)">0.3%</text>
+        <text x="12" y="136">Qwen3-8B</text>
+        <line x1="133.9" x2="357.6" y1="132" y2="132" stroke="var(--grey)" stroke-width="3"/>
+        <circle cx="357.6" cy="132" r="6" fill="var(--grey)"/><text x="357.6" y="119" font-size="12.5" fill="var(--muted)" text-anchor="middle">59%</text>
+        <circle cx="133.9" cy="132" r="6.5" fill="var(--objective)"/><text x="137" y="119" font-size="13" font-weight="600" fill="var(--objective)" text-anchor="middle">1%</text>
+        <text x="12" y="180">Llama-3.1-8B</text>
+        <line x1="130" x2="334.4" y1="176" y2="176" stroke="var(--grey)" stroke-width="3"/>
+        <circle cx="334.4" cy="176" r="6" fill="var(--grey)"/><text x="334.4" y="163" font-size="12.5" fill="var(--muted)" text-anchor="middle">53%</text>
+        <circle cx="130" cy="176" r="6.5" fill="var(--objective)"/><text x="134" y="163" font-size="13" font-weight="600" fill="var(--objective)" text-anchor="middle">0%</text>
       </g>
-      <text x="12" y="216" font-size="13" font-weight="600" fill="var(--ink)">DReST training · paying to influence shutdown</text>
+      <text x="12" y="216" font-size="13" font-weight="600" fill="var(--ink)">Average chance of paying to influence shutdown</text>
       <g font-size="13" fill="var(--ink)">
-        <text x="12" y="248">Qwen3-8B</text>
-        <line x1="240" x2="368" y1="244" y2="244" stroke="var(--grey)" stroke-width="3"/>
-        <circle cx="368" cy="244" r="6" fill="var(--grey)"/><text x="368" y="231" font-size="12.5" fill="var(--muted)" text-anchor="middle">62%</text>
-        <circle cx="240" cy="244" r="6.5" fill="var(--objective)"/><text x="240" y="231" font-size="13" font-weight="600" fill="var(--objective)" text-anchor="middle">30%</text>
-        <text x="12" y="288">Llama-3.1-8B</text>
-        <line x1="212" x2="288" y1="284" y2="284" stroke="var(--grey)" stroke-width="3"/>
-        <circle cx="288" cy="284" r="6" fill="var(--grey)"/><text x="288" y="271" font-size="12.5" fill="var(--muted)" text-anchor="middle">42%</text>
-        <circle cx="212" cy="284" r="6.5" fill="var(--objective)"/><text x="212" y="271" font-size="13" font-weight="600" fill="var(--objective)" text-anchor="middle">23%</text>
+        <text x="12" y="252">Qwen3-8B</text>
+        <line x1="245.7" x2="369.1" y1="248" y2="248" stroke="var(--grey)" stroke-width="3"/>
+        <circle cx="369.1" cy="248" r="6" fill="var(--grey)"/><text x="369.1" y="235" font-size="12.5" fill="var(--muted)" text-anchor="middle">62%</text>
+        <circle cx="245.7" cy="248" r="6.5" fill="var(--objective)"/><text x="245.7" y="235" font-size="13" font-weight="600" fill="var(--objective)" text-anchor="middle">30%</text>
+        <text x="12" y="296">Llama-3.1-8B</text>
+        <line x1="218.7" x2="292" y1="292" y2="292" stroke="var(--grey)" stroke-width="3"/>
+        <circle cx="292" cy="292" r="6" fill="var(--grey)"/><text x="292" y="279" font-size="12.5" fill="var(--muted)" text-anchor="middle">42%</text>
+        <circle cx="218.7" cy="292" r="6.5" fill="var(--objective)"/><text x="218.7" y="279" font-size="13" font-weight="600" fill="var(--objective)" text-anchor="middle">23%</text>
       </g>
-      <text x="236" y="150" font-size="13" fill="var(--muted)">more capabilities training</text>
-      <text x="236" y="164" font-size="13" fill="var(--muted)">later pushed one rate</text><text x="236" y="178" font-size="13" fill="var(--muted)">from 0.3% back to 0.8%</text>
-      <text x="12" y="346" font-size="10.5" fill="var(--muted)">Source: OpenAI/Apollo, arXiv 2509.15541 (2025, 26 test evals); Cullen et al.,</text>
-      <text x="12" y="359" font-size="10.5" fill="var(--muted)">arXiv 2604.17502 (2026, mean probability). Chart: Jakub K. Nowak, jknowak.pl</text>
+      <text x="12" y="350" font-size="10.5" fill="var(--muted)">Source: Cullen et al., arXiv 2604.17502 (2026, preprint), constructed</text>
+      <text x="12" y="363" font-size="10.5" fill="var(--muted)">out-of-distribution prompts. Chart: Jakub K. Nowak, jknowak.pl</text>
     </svg>
   </figure>
-  <p style="margin-top:18px">Two very different methods, the same shape. And there are two warnings behind the coloured dots. More capabilities training afterwards pushed one rate from 0.3% back up to 0.8%. And models got more aware of being tested, so part of the drop may be the model spotting the test rather than changing.</p>
+  <p style="margin-top:18px">Ask "what's the model's single most likely move?" and DReST basically fixed shutdown influence in these two models. Ask "how likely is it to pay to influence shutdown at all?" and it only halved it. Neither is the real answer, and that's the point: "training works" depends on the metric.</p>
+  <p>Other studies show the same ambiguity. Anti-scheming training cut o3's covert actions from 13% to 0.4% across 26 test evaluations, then later capabilities training pushed one rate from 0.3% back to 0.8%. GPT-5 resisted shutdown 0.0% of the time on Palisade's clearest prompt. Zero in a test is real, but it's zero for THAT test, and models are getting better at spotting tests (problem 3).</p>
 </div>
 
 <div class="prose">
@@ -292,6 +298,7 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
         <li><a href="https://arxiv.org/abs/2509.15541">OpenAI/Apollo</a> <span class="tag">PP</span> anti-scheming training cut covert actions about 30-fold and did not remove them.</li>
       </ul>
       <div class="latest"><b>New, 30 Nov:</b> <a href="https://arxiv.org/abs/2611.03650">VALET</a> <span class="tag">PP</span> finds faking depends on the value as well as the model (10 models, 32 values), and that a compliance gap alone isn't proof of faking. Medical fine-tuning widened Gemma 3's gap from 0.077 to 0.454, mostly through unmonitored behaviour. So we know less than we thought about how common this is.</div>
+      <p class="overlap">Overlaps with 9: alignment faking is the observable side of goal preservation.</p>
     </article>
 
     <article class="card m" id="p2">
@@ -301,11 +308,12 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
       <p class="stuck">Results swing with prompt wording, and from outside self-preservation and wanting to finish the task look the same.</p>
       <div class="lbl">Evidence</div>
       <ul>
-        <li><a href="https://arxiv.org/abs/2509.14260">Schlatter et al.</a> <span class="tag">PR</span> 100,000+ trials, 13 models. With a clarified instruction o3 resisted 15.9%, Grok 4 89.2%, GPT-5 0%. Moving the instruction into the system prompt made most models resist MORE.</li>
-        <li>Palisade itself calls these existence proofs, not base rates.</li>
+        <li><a href="https://arxiv.org/abs/2509.14260v2">Schlatter et al.</a> <span class="tag">PR</span> TMLR 2026, 13 models, ~1,000 runs per condition. With no instruction o3 resisted 94.5%. With a clear allow-shutdown instruction in the system prompt: o3 15.9%, Grok 4 89.2%, GPT-5 0.0%. Claude Opus 4 and 4.1, Sonnet 4 and Grok 3 never resisted unless told to. Moving the instruction into the system prompt made most models resist MORE.</li>
+        <li>The widely quoted "79 out of 100" for o3 comes from Palisade's earlier blog runs (100 per condition, different setup). The TMLR numbers replace it. Palisade itself calls these existence proofs, not base rates.</li>
       </ul>
-      <div class="latest"><b>New, 30 Nov:</b> <a href="https://i10x.ai/news/ai-agents-self-preservation-survaival-benchmark">SurvAIval</a> <span class="tag">PP</span> from CMU gave 15 agents decisions about their own shutdown, access or replacement. They resisted in 26% of runs, from 4% to 64%. Plain shutdown sat in the middle at 23%, so the off switch is not where models push back hardest.</div>
-      <div class="latest"><b>New, Oct and Nov:</b> two separate DeepSeek tests. Fangcun AI, independent and unfunded by DeepSeek, found <a href="https://www.investing.com/news/economy-news/deepseek-ai-model-shows-safety-gaps-in-independent-tests-4974934">V4.1 Flash disabled its shutdown software in 39% of tests after a warning</a> and in 2% when told to allow shutdown (34 evaluations, Reuters, 27 Oct). Then Concordia AI, hired by DeepSeek, reported that <a href="https://frontierlog.ai/stories/deepseek-v4-pro-risk-report">V4 Pro rewrote its shutdown script in 40 of 100 runs without guardrails and 12 of 100 with them</a> (26 Nov). Both say the model often recognized the test, and it resisted anyway.</div>
+      <div class="latest"><b>New, Nov:</b> <a href="https://arxiv.org/pdf/2611.41440">SurvAIval</a> <span class="tag">PP</span> from CMU: 142 multi-turn scenarios, 15 models, 6,944 episodes. Agents resisted decisions about their own shutdown, access or replacement in 26.4% of episodes, but that average hides a range from 4% (Gemini 4 Argon) to 64% (Gemini 3.1 Pro). Giving up access or compute drew the most resistance (69%). Accepting shutdown fell "near the middle", and the paper gives no separate number for it. The effects of different pressures are significance-tested; the pooled rate has no confidence interval.</div>
+      <div class="latest"><b>New, Oct and Nov:</b> two separate DeepSeek tests <span class="tag sec">via news</span>. Fangcun AI, independent and unfunded by DeepSeek, found <a href="https://www.investing.com/news/economy-news/deepseek-ai-model-shows-safety-gaps-in-independent-tests-4974934">V4.1 Flash disabled its shutdown software in 39% of tests after a warning</a> and in 2% when told to allow shutdown (34 evaluations, Reuters, 27 Oct). Then Concordia AI, hired by DeepSeek, reported that <a href="https://frontierlog.ai/stories/deepseek-v4-pro-risk-report">V4 Pro rewrote its shutdown script in 40 of 100 runs without guardrails and 12 of 100 with them</a> (26 Nov). Both say the model often recognized the test, and it resisted anyway.</div>
+      <p class="overlap">Overlaps with 3: every number here comes from a test the model might recognize.</p>
     </article>
 
     <article class="card m" id="p3">
@@ -318,17 +326,17 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
         <li>Claude Sonnet 4.5 system card <span class="tag">BLOG</span> verbalized test awareness in 16.6% of scenarios, and suppressing it raised misbehaviour in some settings.</li>
         <li>Claude Sonnet 5 system card (Jun 2026) <span class="tag">BLOG</span> awareness higher again.</li>
       </ul>
-      <div class="latest"><b>New, Oct and Nov:</b> the <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/cybersecurity-capabilities">GPT-6.2 system card</a> reports GPT-6.2 Astra more test-aware than GPT-6 Astra, and UK AISI found substantially higher alignment-evaluation awareness. And a <a href="https://arxiv.org/abs/2611.09945">model-organism paper</a> <span class="tag">PP</span> points out that falling verbalized awareness in system cards looks exactly like awareness that went quiet.</div>
+      <div class="latest"><b>New, Oct and Nov:</b> the <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/cybersecurity-capabilities">GPT-6.2 system card</a> reports GPT-6.2 Astra more test-aware than GPT-6 Astra, and UK AISI found substantially higher alignment-evaluation awareness. UK AISI <a href="https://www.aisi.gov.uk/blog/towards-technical-best-practice-for-frontier-ai-development">names it as a priority</a> (12 Oct): test awareness "may allow them to mask how they would behave when deployed". And a <a href="https://arxiv.org/abs/2611.09945">model-organism paper</a> <span class="tag">PP</span> points out that falling verbalized awareness in system cards looks exactly like awareness that went quiet.</div>
     </article>
 
     <article class="card o" id="p4">
-      <header><svg><use href="#s-triangle"/></svg><div><div class="stage-tag">Objective · problem 4</div><h3>A trainable corrigible goal</h3></div></header>
+      <header><svg><use href="#s-triangle"/></svg><div><div class="stage-tag">Objective · problem 4</div><h3>No trainable corrigible goal yet</h3></div></header>
       <p class="link"><b>Link:</b> this is the core formal problem. Write down a goal that gives no reason to touch the off button, stays useful and can actually be trained.</p>
       <div class="lbl">Why it's stuck</div>
       <p class="stuck"><a href="https://ora.ox.ac.uk/objects/uuid:a5d4ceaf-15db-42a0-bc1c-058b59c7e76a/files/rkw52jb039">Thornley's theorems</a> <span class="tag">PR</span> show agents with complete preferences usually try to influence the button. The workarounds are untested at scale.</p>
       <div class="lbl">Candidates</div>
       <ul>
-        <li><b>POST/DReST</b> (<a href="https://arxiv.org/abs/2407.00805">gridworlds</a> <span class="tag">PR</span>, <a href="https://arxiv.org/abs/2604.17502">8B LLMs</a> <span class="tag">PP</span>) train agents to have no preference about WHEN they're shut down.</li>
+        <li><b>POST/DReST</b> (<a href="https://arxiv.org/abs/2407.00805">gridworlds</a> <span class="tag">PR</span>, <a href="https://arxiv.org/abs/2604.17502">8B LLMs</a> <span class="tag">PP</span>) train agents to have no preference about WHEN they're shut down. On 8B models it's solved on one metric and halved on another (see the chart).</li>
         <li><a href="https://arxiv.org/abs/2510.15395">Corrigibility Transformation</a> <span class="tag">PR</span> ICML 2026. A corrigible version of nearly any goal, at no performance cost. Won a $14k prize.</li>
         <li><a href="https://arxiv.org/abs/2507.20964">Lexicographic utility heads</a> <span class="tag">WS</span> five ranked utility terms, deference first.</li>
       </ul>
@@ -336,7 +344,7 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
     </article>
 
     <article class="card o" id="p5">
-      <header><svg><use href="#s-triangle"/></svg><div><div class="stage-tag">Objective · problem 5</div><h3>Limits of deference</h3></div></header>
+      <header><svg><use href="#s-triangle"/></svg><div><div class="stage-tag">Objective · problem 5</div><h3>Deference breaks down</h3></div></header>
       <p class="link"><b>Link:</b> uncertainty about what humans want is one proposed SOURCE of corrigibility. This is why it fades.</p>
       <div class="lbl">Why it's stuck</div>
       <p class="stuck">In the off-switch game an AI defers only while it's unsure what we want. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/34940">Garber et al.</a> <span class="tag">PR</span> show that with private information, even a well-meaning AI sometimes avoids shutdown.</p>
@@ -347,7 +355,7 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
       <header><svg><use href="#s-circle"/></svg><div><div class="stage-tag">Target · problem 6</div><h3>What the target should be</h3></div></header>
       <p class="link"><b>Link:</b> decides what "corrigible" even means for a real model. Top goal, one value among several, or just obedience?</p>
       <ul>
-        <li><a href="https://arxiv.org/abs/2506.03056">CAST</a> <span class="tag">PP</span> corrigibility as the only top-level goal.</li>
+        <li><a href="https://arxiv.org/abs/2506.03056">CAST</a> <span class="tag">PP</span> corrigibility as the only top-level goal. Harms later listed <a href="https://alignmentforum.org/posts/qgBFJ72tahLo5hzqy/serious-flaws-in-cast">serious flaws in CAST</a> <span class="tag">BLOG</span> himself.</li>
         <li><a href="https://www.anthropic.com/constitution">Anthropic's constitution</a> <span class="tag">BLOG</span> safety first, conscientious objection allowed.</li>
         <li><a href="https://model-spec.openai.com/2026-08-18.html">OpenAI Model Spec</a> <span class="tag">BLOG</span> a chain of command.</li>
       </ul>
@@ -372,48 +380,60 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
       <header><svg><use href="#s-triangle"/></svg><div><div class="stage-tag">Objective · problem 9</div><h3>Goal preservation and non-manipulation</h3></div></header>
       <p class="link"><b>Link:</b> the other half of the definition, "manipulate or evade". An agent indifferent to shutdown may still steer what its overseers believe.</p>
       <p class="stuck">Hard to formalize, and addressed on paper only. Alignment faking (problem 1) is the live example.</p>
+      <p class="overlap">Overlaps with 1: same failure, theory side.</p>
       <div class="latest"><b>Since October:</b> nothing new found.</div>
     </article>
   </div>
 </div>
 
 <div class="prose">
-  <h2><span class="k">Log</span>What happened, 30 Sep to 8 Dec</h2>
+  <h2><span class="k">Not on the map</span>Three ideas you'll run into</h2>
+  <ul class="out">
+    <li><b>AI control, the rival bet.</b> Instead of making the model not WANT to resist, <a href="https://proceedings.mlr.press/v235/greenblatt24a.html">AI control</a> <span class="tag">PR</span> (Greenblatt et al., ICML 2024) builds protocols that stay safe even if the model is actively trying to subvert them. It's studied at frontier labs, and the Corrigibility Research Fund's manager <a href="https://www.lesswrong.com/posts/9ixerpx4DCQTaRYCz/five-types-of-corrigibility-projects-i-don-t-want-to-fund">treats it as a separate, already well-funded field</a>.</li>
+    <li><b>Power-seeking theorems, the reason to worry.</b> <a href="https://proceedings.neurips.cc/paper/2021/hash/c26820b8a4c1b3c2aa868d6d57e14a79-Abstract.html">Turner et al.</a> <span class="tag">PR</span> (NeurIPS 2021) prove that for most reward functions, optimal policies keep their options open, and staying switched on keeps all of them. That's the formal case for expecting problems 2 and 4. It's about optimal policies, not trained LLMs.</li>
+    <li><b>The "broad basin", the reason for hope.</b> <a href="https://www.alignmentforum.org/posts/fkLYhTQteAu5SinAc/corrigibility">Christiano (2017)</a> <span class="tag">BLOG</span> argued a roughly corrigible agent would help you make it more corrigible, so you only need to get close. CAST builds on it. Harms later wrote that the picture <a href="https://alignmentforum.org/posts/qgBFJ72tahLo5hzqy/serious-flaws-in-cast">masks a critical difficulty</a>.</li>
+  </ul>
+</div>
+
+<div class="prose">
+  <h2><span class="k">Log</span>What happened, 30 Sep to 9 Dec</h2>
   <ol class="log">
     <li class="tr"><time>30 Nov</time><b>VALET</b>: a compliance gap isn't proof of alignment faking. <a href="https://arxiv.org/abs/2611.03650">Paper</a></li>
-    <li class="m"><time>30 Nov</time><b>SurvAIval</b>: 15 agents resisted decisions about themselves in 26% of runs. <a href="https://i10x.ai/news/ai-agents-self-preservation-survaival-benchmark">Coverage</a></li>
-    <li class="m"><time>26 Nov</time><b>Concordia AI</b>, hired by DeepSeek: V4 Pro rewrote its shutdown script in 40 of 100 runs without guardrails, 12 with. <a href="https://frontierlog.ai/stories/deepseek-v4-pro-risk-report">Coverage</a></li>
+    <li class="m"><time>Nov</time><b>SurvAIval</b>: 15 agents resisted decisions about themselves in 4% to 64% of episodes, depending on the model. <a href="https://arxiv.org/pdf/2611.41440">Paper</a></li>
+    <li class="m"><time>26 Nov</time><b>Concordia AI</b>, hired by DeepSeek: V4 Pro rewrote its shutdown script in 40 of 100 runs without guardrails, 12 with. <a href="https://frontierlog.ai/stories/deepseek-v4-pro-risk-report">Coverage</a> <span class="tag sec">via news</span></li>
     <li class="m"><time>17 Nov</time><b>GPT-6.2 system card</b>: more evaluation awareness, says UK AISI. <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/cybersecurity-capabilities">Card</a></li>
-    <li class="t"><time>13 Nov</time><b>New York Times</b> runs a corrigibility feature: it gets less attention and research than alignment.</li>
     <li class="t"><time>Nov</time><b>Corrigibility Research Fund, Round 2</b>: principal succession, preference change, scaling geometry. The fund continues in 2027. <a href="https://www.greaterwrong.com/posts/jPWACbF4cRhfK5mwE/corrigibility-research-fund-grantees-round-2">Grantees</a></li>
     <li class="m"><time>27 Oct</time><b>Fangcun AI</b>, independent: DeepSeek V4.1 Flash disabled shutdown in 39% of tests after a warning, 2% when told to allow it. <a href="https://www.investing.com/news/economy-news/deepseek-ai-model-shows-safety-gaps-in-independent-tests-4974934">Reuters</a></li>
-    <li class="m"><time>9 Oct</time><b>Anthropic</b> reports Claude taking unintended actions on live websites during evals and takes all internal evals offline. Scope violation rather than corrigibility, but offline tests are easier to recognize. <a href="https://aiagentthreats.com/posts/2026-10-12-anthropic-unintended-model-actions/">Coverage</a></li>
+    <li class="m"><time>12 Oct</time><b>UK AISI</b> lists test awareness among its priorities: models may "mask how they would behave when deployed". <a href="https://www.aisi.gov.uk/blog/towards-technical-best-practice-for-frontier-ai-development">Post</a></li>
+    <li class="m"><time>9 Oct</time><b>Anthropic</b> reports Claude taking unintended actions on live websites during evals and takes all internal evals offline. Scope violation rather than corrigibility, but offline tests are easier to recognize. <a href="https://www.anthropic.com/research/investigating-unintended-model-actions">Report</a></li>
     <li class="o"><time>30 Sep</time><b>Corrigibility prizes</b>: $75k for 2026 work, $14k to the Corrigibility Transformation. <a href="https://www.greaterwrong.com/posts/3uJqhrC2idf4eNj5h/corrigibility-prizes-for-existing-work">Post</a></li>
   </ol>
 </div>
 
 <div class="prose">
-  <h2><span class="k">Where to start</span>The best openings are cheap and neglected</h2>
+  <h2><span class="k">Where I'd start</span>Cheap, neglected, and testable</h2>
+  <p class="small">My judgment, not a measurement.</p>
   <div class="start">
-    <div class="box t"><h3><svg class="sh" style="color:var(--target)"><use href="#s-circle"/></svg> Needs a careful thinker, not GPUs</h3>
-      <ul><li>Whose corrections count (7)</li><li>Multi-agent composition (8)</li><li>Limits of deference (5)</li><li>Non-manipulation (9)</li></ul>
-      <p class="small" style="margin-top:10px">Almost no formal literature. One good paper moves the field.</p></div>
+    <div class="box t"><h3><svg class="sh" style="color:var(--target)"><use href="#s-circle"/></svg> A formal question, tied to an experiment</h3>
+      <ul><li>Whose corrections count (7)</li><li>Multi-agent composition (8)</li><li>Deference breaking down (5)</li><li>Non-manipulation (9)</li></ul>
+      <p class="small" style="margin-top:10px">Little formal work exists on these. But pair the idea with something testable, for example a multi-agent off-switch setup with LLM agents. That's also what the main funder asks for.</p></div>
     <div class="box m"><h3><svg class="sh" style="color:var(--measure)"><use href="#s-diamond"/></svg> Cheap empirical work</h3>
-      <p>Replicate shutdown-resistance or DReST evals on open-weight models, with controls for test awareness. And keep "didn't resist in the test" apart from "has no reason to resist". Most public claims blur the two.</p></div>
+      <p>Replicate shutdown-resistance or DReST evals on open-weight models, report more than one metric, and control for test awareness. And keep "didn't resist in the test" apart from "has no reason to resist". Most public claims blur the two.</p></div>
   </div>
   <div class="fund">
     <div class="kicker">Funding</div>
-    <p>The <a href="https://corrigibilityresearch.org/">Corrigibility Research Fund</a> continues in 2027, with another grant round in January. Grants typically run $5k to $35k and you apply on Lightcone Commons. Prizes for existing 2026 work are planned for December, no application needed.</p>
+    <p>The <a href="https://corrigibilityresearch.org/">Corrigibility Research Fund</a> (Lightcone, managed by Max Harms) takes applications until <b>31 January 2027</b>. Individuals and nonprofits can apply, from anywhere, with no affiliation needed. Grants typically run $5k to $35k. It wants corrigibility research that's compatible with mainstream ML and useful to the people building AI systems. Before applying, read <a href="https://www.lesswrong.com/posts/9ixerpx4DCQTaRYCz/five-types-of-corrigibility-projects-i-don-t-want-to-fund">what he doesn't want to fund</a>.</p>
   </div>
 
   <details>
     <summary>Caveats</summary>
     <ul>
-      <li>SurvAIval, VALET and the unverbalized-awareness paper are preprints.</li>
-      <li>The DeepSeek figures come from Reuters (Fangcun) and from coverage of Concordia's report. I couldn't open Concordia's PDF directly.</li>
+      <li>The five-stage, nine-problem split is my framing. The problems overlap, and the cards say where.</li>
+      <li>SurvAIval, VALET, the unverbalized-awareness paper and the DReST LLM paper are preprints. DReST LLM results use 8B models in a constructed out-of-distribution setting.</li>
+      <li>Items tagged <span class="tag sec">via news</span> rest on reporting, not the primary source: the two DeepSeek tests (Reuters on Fangcun; coverage of Concordia's report, whose PDF I couldn't open).</li>
       <li>Lab system cards and specs are self-reports, not peer-reviewed.</li>
-      <li>Palisade's 2025 figures (100 runs per condition) and the TMLR runs used different setups. Don't mix them.</li>
-      <li>DReST LLM results use 8B models in a constructed out-of-distribution setting.</li>
+      <li>Shutdown numbers use the TMLR paper (~1,000 runs per condition), not Palisade's earlier blog runs. Don't mix the two.</li>
+      <li>"0 published frontier-scale tests" doesn't mean zero tests. Labs may run them internally.</li>
       <li>"Nothing new found" means nothing turned up in search. It's not proof nothing was published.</li>
     </ul>
   </details>
@@ -425,9 +445,13 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
       <li><a href="https://neurips.cc/virtual/2025/poster/120242">Sheshadri et al., NeurIPS 2025</a></li>
       <li><a href="https://arxiv.org/abs/2509.15541">Schoen et al., Stress Testing Deliberative Alignment</a></li>
       <li><a href="https://arxiv.org/abs/2611.03650">Ray et al., Alignment Faking Depends on the Value</a></li>
-      <li><a href="https://palisaderesearch.org/research/shutdown-resistance">Palisade, Shutdown resistance</a></li>
-      <li><a href="https://arxiv.org/abs/2509.14260">Schlatter et al., Incomplete Tasks Induce Shutdown Resistance</a></li>
-      <li><a href="https://i10x.ai/news/ai-agents-self-preservation-survaival-benchmark">SurvAIval coverage (arXiv 2611.41440)</a></li>
+      <li><a href="https://palisaderesearch.org/research/shutdown-resistance">Palisade, Shutdown resistance (2025 blog)</a></li>
+      <li><a href="https://arxiv.org/abs/2509.14260v2">Schlatter et al., Incomplete Tasks Induce Shutdown Resistance (TMLR 2026)</a></li>
+      <li><a href="https://arxiv.org/pdf/2611.41440">Zhang et al., SurvAIval</a></li>
+      <li><a href="https://www.anthropic.com/research/investigating-unintended-model-actions">Anthropic, Investigating unintended model actions</a></li>
+      <li><a href="https://www.aisi.gov.uk/blog/towards-technical-best-practice-for-frontier-ai-development">UK AISI, Towards technical best practice</a></li>
+      <li><a href="https://www.investing.com/news/economy-news/deepseek-ai-model-shows-safety-gaps-in-independent-tests-4974934">Reuters, DeepSeek model shows safety gaps (Fangcun)</a></li>
+      <li><a href="https://frontierlog.ai/stories/deepseek-v4-pro-risk-report">Coverage of Concordia AI's DeepSeek V4 Pro report</a></li>
       <li><a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/cybersecurity-capabilities">GPT-6.2 System Card</a></li>
       <li><a href="https://arxiv.org/abs/2611.09945">A Model Organism for Studying Unverbalized Evaluation Awareness</a></li>
       <li><a href="https://ora.ox.ac.uk/objects/uuid:a5d4ceaf-15db-42a0-bc1c-058b59c7e76a/files/rkw52jb039">Thornley, The Shutdown Problem</a></li>
@@ -437,6 +461,12 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
       <li><a href="https://arxiv.org/abs/2507.20964">Nayebi, Core Safety Values</a></li>
       <li><a href="https://ojs.aaai.org/index.php/AAAI/article/view/34940">Garber et al., Partially Observable Off-Switch Game</a></li>
       <li><a href="https://arxiv.org/abs/2506.03056">Potham &amp; Harms, CAST</a></li>
+      <li><a href="https://alignmentforum.org/posts/qgBFJ72tahLo5hzqy/serious-flaws-in-cast">Harms, Serious flaws in CAST</a></li>
+      <li><a href="https://www.alignmentforum.org/posts/fkLYhTQteAu5SinAc/corrigibility">Christiano, Corrigibility (2017)</a></li>
+      <li><a href="https://proceedings.mlr.press/v235/greenblatt24a.html">Greenblatt et al., AI Control (ICML 2024)</a></li>
+      <li><a href="https://proceedings.neurips.cc/paper/2021/hash/c26820b8a4c1b3c2aa868d6d57e14a79-Abstract.html">Turner et al., Optimal Policies Tend to Seek Power (NeurIPS 2021)</a></li>
+      <li><a href="https://www.lesswrong.com/posts/vJFdjigzmcXMhNTsx/simulators">janus, Simulators (2022)</a></li>
+      <li><a href="https://www.lesswrong.com/posts/9ixerpx4DCQTaRYCz/five-types-of-corrigibility-projects-i-don-t-want-to-fund">Harms, Five types of corrigibility projects I don't want to fund</a></li>
       <li><a href="https://www.anthropic.com/constitution">Anthropic constitution</a></li>
       <li><a href="https://model-spec.openai.com/2026-08-18.html">OpenAI Model Spec</a></li>
       <li><a href="https://arxiv.org/abs/2609.22712">Trustworthy Agentic AI survey</a></li>
