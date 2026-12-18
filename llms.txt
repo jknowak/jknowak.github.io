@@ -1,0 +1,31 @@
+---
+layout: none
+---
+# Jakub K. Nowak
+
+> Jakub K. Nowak is a generalist based in Poland working on AI safety field-building and effective altruism, with a background in operations, design, finance, marketing and machine learning.
+
+## Projects
+
+- [AI Safety Poland](https://aisafety.org.pl/): building Central & Eastern Europe's AI safety talent pipeline.
+- [Warsaw AI Safety Day](https://www.warsawaisafety.day/): Poland's first AI safety conference (24 October 2026, University of Warsaw).
+- [Więcej Dobra](https://www.wiecejdobra.pl/): Polish effective giving platform, co-founded by Jakub.
+
+## Writing
+
+Jakub writes [Epsilon Aligned](https://epsilonaligned.substack.com/) on Substack. Recent posts:
+{% for post in site.data.substack %}
+- [{{ post.title }}]({{ post.url }}) ({{ post.date }}): {{ post.subtitle }}
+{%- endfor %}
+
+## Pages
+
+- [CV](https://jknowak.pl/cv/)
+- [Career advice](https://jknowak.pl/career-advice/): a free 1:1 conversation to think through your career and leave with concrete next steps.
+- [Open problems in corrigibility](https://jknowak.pl/corrigibility/): a map of open research problems in AI corrigibility.
+- [Grazing Light](https://jknowak.pl/led-grazing/): an interactive explainer on LED wall grazing.
+
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/in/jknowak/)
+- [X/Twitter](https://twitter.com/kubanetics)

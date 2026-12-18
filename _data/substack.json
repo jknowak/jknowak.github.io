@@ -1,12 +1,22 @@
 [
   {
+    "slug": "ai-thresholds-will-be-arbitrary",
+    "title": "AI Thresholds Will Be Arbitrary",
+    "subtitle": "As in many cases, all we have is “seems about right”",
+    "url": "https://epsilonaligned.substack.com/p/ai-thresholds-will-be-arbitrary",
+    "date": "2026-12-14",
+    "image": "https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2f34d077-aeef-43a2-a3b7-b1825f0cdda5_2400x1260.jpeg",
+    "label": "AI safety, Policy",
+    "hue": "straw"
+  },
+  {
     "slug": "how-i-became-a-full-time-doomer",
     "title": "How I Became a Full-Time Doomer*",
     "subtitle": "Why I quit my IT job and found one I actually love",
     "url": "https://epsilonaligned.substack.com/p/how-i-became-a-full-time-doomer",
     "date": "2026-11-30",
     "image": "https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff7bccff7-0ea1-4ef4-bf5b-909de89af5d5_2400x1260.jpeg",
-    "label": "Epsilon Aligned",
+    "label": "Career, AI safety",
     "hue": "indigo"
   },
   {
@@ -48,15 +58,5 @@
     "image": "https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F58a7e60d-381b-4598-a8db-bd70b840a8ac_2400x1260.jpeg",
     "label": "AI safety, Insurance",
     "hue": "indigo"
-  },
-  {
-    "slug": "exploiting-the-in-kind-donation-bias",
-    "title": "\"Exploiting\" the In-Kind Donation Bias",
-    "subtitle": "How we can turn feel-good gifts into impact-ready cash.",
-    "url": "https://epsilonaligned.substack.com/p/exploiting-the-in-kind-donation-bias",
-    "date": "2026-03-13",
-    "image": "https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F16b623d2-4cf6-418d-9c24-13b600c686b3_2400x1260.jpeg",
-    "label": "Effective giving",
-    "hue": "sash"
   }
 ]
