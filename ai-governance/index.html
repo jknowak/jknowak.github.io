@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jakub K. Nowak | AI governance learning roadmap</title>
   <meta name="description" content="One AI governance curriculum merged from Talos's EU AI Governance Fundamentals and BlueDot's Frontier AI Governance: 11 modules, about 34 hours, with a checklist that saves your progress.">
-  <link rel="canonical" href="https://jknowak.pl/ai-governance/">
+  <link rel="canonical" href="https://jknowak.pl/ai-governance-roadmap/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -138,9 +138,10 @@
       <div class="tools">
         <button class="btn solid" type="button" id="expand">Open all modules</button>
         <button class="btn" type="button" id="collapse">Close all</button>
+        <button class="btn" type="button" id="share">Copy my progress link</button>
         <button class="btn" type="button" id="reset">Reset progress</button>
       </div>
-      <p class="hint" style="margin:0;font-size:14px;color:var(--muted)">Your ticks are saved in this browser only.</p>
+      <p class="hint" id="hint" style="margin:0;font-size:14px;color:var(--muted)">Your ticks are saved in this browser and in the page address. Bookmark or copy the link to carry your progress to another device.</p>
     </div>
   </section>
 
@@ -431,6 +432,29 @@
       var state = {};
       try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
       function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+      // Stable order for the progress link. Append new ids at the end only; never reorder or remove.
+      var ORDER = ["m1-toner", "m1-cotra", "m1-iasr", "m1-gd", "m1-dafoe", "m1-hf", "m1-briefing", "m1-evals", "m2-schuett", "m2-rand", "m2-uuk", "m2-metr", "m2-lawfare", "m2-us", "m2-china", "m2-map", "m3-soder", "m3-cop", "m3-ceo", "m3-dsa", "m3-codagnone", "m3-brussels", "m4-cfg", "m4-continent", "m4-caroli", "m4-giga", "m4-cern", "m4-eurostack", "m4-ainow", "m4-mckinsey", "m5-leicht", "m5-carnegie", "m5-asml", "m5-export", "m5-heim", "m5-mugge", "m5-defence", "m6-dennis", "m6-ia", "m6-aisi", "m6-cltr", "m6-standards", "m6-civil", "m7-deming", "m7-ceps", "m7-mit", "m7-vipra", "m7-hua", "m7-oecd", "m7-iedc", "m8-ro", "m8-iaps", "m8-cset", "m8-faceoff", "m8-argue", "m9-ie", "m9-cset", "m9-openai", "m9-ss", "m9-nielsen", "m9-ngo", "m9-ex", "m10-choose", "m10-kapoor", "m10-hai", "m10-lambert", "m10-krys", "m10-greenblatt", "m10-iasr", "m10-write", "m11-lev", "m11-eu", "m11-plan", "m11-peer", "m11-more"];
+      var V = '1';
+      function b64(bytes) { var s = ''; bytes.forEach(function (x) { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+      function unb64(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var s = atob(t), out = []; for (var i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); return out; }
+      function encode() {
+        var bytes = new Array(Math.ceil(ORDER.length / 8)).fill(0);
+        ORDER.forEach(function (id, i) { if (state[id]) bytes[i >> 3] |= 1 << (i & 7); });
+        return V + '.' + b64(bytes);
+      }
+      function decode(code) {
+        var parts = code.split('.'); if (parts.length !== 2 || parts[0] !== V) return null;
+        try { var bytes = unb64(parts[1]); } catch (e) { return null; }
+        var st = {}; ORDER.forEach(function (id, i) { if ((bytes[i >> 3] || 0) & (1 << (i & 7))) st[id] = 1; });
+        return st;
+      }
+      var m = location.hash.match(/[#&]p=([^&]+)/);
+      if (m) { var fromLink = decode(decodeURIComponent(m[1])); if (fromLink) { state = fromLink; save(); } }
+      function syncHash() {
+        var any = Object.keys(state).length > 0;
+        var url = location.pathname + location.search + (any ? '#p=' + encode() : '');
+        try { history.replaceState(null, '', url); } catch (e) {}
+      }
       var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-id]'));
       boxes.forEach(function (b) { b.checked = !!state[b.dataset.id]; });
 
@@ -457,7 +481,7 @@
       boxes.forEach(function (b) {
         b.addEventListener('change', function () {
           if (b.checked) state[b.dataset.id] = 1; else delete state[b.dataset.id];
-          save(); update();
+          save(); syncHash(); update();
         });
       });
       var mods = document.querySelectorAll('details.module');
@@ -466,13 +490,22 @@
       document.getElementById('reset').addEventListener('click', function () {
         var btn = this;
         if (btn.dataset.armed) {
-          state = {}; save(); boxes.forEach(function (b) { b.checked = false; }); update();
+          state = {}; save(); syncHash(); boxes.forEach(function (b) { b.checked = false; }); update();
           btn.textContent = 'Reset progress'; delete btn.dataset.armed;
         } else {
           btn.dataset.armed = '1'; btn.textContent = 'Click again to clear all ticks';
           setTimeout(function () { if (btn.dataset.armed) { btn.textContent = 'Reset progress'; delete btn.dataset.armed; } }, 4000);
         }
       });
+      document.getElementById('share').addEventListener('click', function () {
+        var btn = this; syncHash();
+        var url = location.origin + location.pathname + '#p=' + encode();
+        function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy my progress link'; }, 2500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, function () { window.prompt('Copy this link:', url); });
+        } else { window.prompt('Copy this link:', url); }
+      });
+      syncHash();
       // Open the first module that still has unticked core items.
       var next = Array.prototype.find.call(mods, function (m) { var c = count(m); return c[0] < c[1]; });
       if (next) next.open = true;
