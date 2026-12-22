@@ -52,6 +52,8 @@
     .tools { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
     .btn:hover { border-color: var(--forest); }
+    .btn.small { font-size: 13px; padding: 4px 12px; justify-self: start; }
+    a.btn { text-decoration: none; display: inline-block; }
     .btn.solid { background: var(--forest); color: var(--on-forest); border-color: var(--forest); }
 
     .section { border-top: 1px solid var(--rule); }
@@ -136,12 +138,12 @@
         <p id="overall-text" aria-live="polite">0 of 0 core items done</p>
       </div>
       <div class="tools">
-        <button class="btn solid" type="button" id="expand">Open all modules</button>
+        <a class="btn solid" href="mailto:__CONTACT_EMAIL__?subject=Going%20through%20your%20AI%20governance%20roadmap&amp;body=Hi%20Jakub%2C%0A%0AI%20found%20your%20AI%20governance%20learning%20roadmap%20%28https%3A//jknowak.pl/ai-governance/%29%20and%20I%27d%20be%20interested%20in%20going%20through%20the%20curriculum.%0A%0AA%20bit%20about%20me%3A%0A-%20Name%3A%0A-%20Where%20I%27m%20based%3A%0A-%20Current%20role%20or%20studies%3A%0A-%20Why%20AI%20governance%20interests%20me%3A%0A%0AHow%20I%27d%20like%20to%20do%20it%20%28delete%20what%20doesn%27t%20apply%29%3A%0A-%20On%20my%20own%2C%20with%20an%20occasional%20check-in%0A-%20In%20a%20reading%20group%20or%20cohort%0A-%20Not%20sure%20yet%0A%0AHours%20I%20can%20give%20per%20week%3A%0AWhen%20I%27d%20like%20to%20start%3A%0A%0ABest%2C%0A">Interested in going through it? Email me</a>
+        <button class="btn" type="button" id="expand">Open all modules</button>
         <button class="btn" type="button" id="collapse">Close all</button>
-        <button class="btn" type="button" id="share">Copy my progress link</button>
         <button class="btn" type="button" id="reset">Reset progress</button>
       </div>
-      <p class="hint" id="hint" style="margin:0;font-size:14px;color:var(--muted)">Your ticks are saved in this browser and in the page address. Bookmark or copy the link to carry your progress to another device.</p>
+      <p class="hint" id="hint" style="margin:0;font-size:14px;color:var(--muted)">Your ticks are saved in this browser. Lost them? Use "Mark module done" or "Mark whole phase done" to catch up quickly.</p>
     </div>
   </section>
 
@@ -200,6 +202,7 @@
         <p class="ptime">8h05 core</p>
         <div class="bar" aria-hidden="true"><span></span></div>
         <p class="pprog"></p>
+        <button class="btn small" type="button" data-bulk="phase">Mark whole phase done</button>
       </div>
       <div class="modules">
       <details class="module" id="module-1" data-module>
@@ -214,6 +217,7 @@
           <ul class="checklist"><li><label class="item"><input type="checkbox" data-id="m1-toner"><span class="txt"><span class="lbl"><a href="https://helentoner.substack.com/p/unresolved-debates-about-the-future" target="_blank" rel="noopener">Helen Toner, Unresolved debates about the future of AI</a></span><span class="meta">2025 · 25 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m1-cotra"><span class="txt"><span class="lbl"><a href="https://www.planned-obsolescence.org/p/takeoff-speeds-rule-everything-around" target="_blank" rel="noopener">Ajeya Cotra, Takeoff speeds rule everything around me</a></span><span class="meta">2026 · 10 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m1-iasr"><span class="txt"><span class="lbl"><a href="https://assets.publishing.service.gov.uk/media/679a0c48a77d250007d313ee/International_AI_Safety_Report_2025_accessible_f.pdf" target="_blank" rel="noopener">International AI Safety Report 2025</a>: pick one risk section</span><span class="meta">45 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m1-gd"><span class="txt"><span class="lbl"><a href="https://arxiv.org/abs/2501.16946" target="_blank" rel="noopener">Kulveit et al., Gradual Disempowerment</a></span><span class="meta">2025 · 30 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m1-dafoe"><span class="txt"><span class="lbl"><a href="https://docs.google.com/document/d/18urWknXlA3EJ8NcJdxhU12crlVMQTty_DJ0XEC1Y3LM/edit" target="_blank" rel="noopener">Allan Dafoe, AI Governance: Overview and Theoretical Lenses</a></span><span class="meta">2022 · 70 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m1-hf"><span class="txt"><span class="lbl">BlueDot lesson: <a href="https://bluedot.org/courses/ai-governance/1/3" target="_blank" rel="noopener">The Hugging Face Incident and the System Card</a></span><span class="meta">50 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m1-briefing"><span class="txt"><span class="lbl">Exercise: <a href="https://bluedot.org/courses/ai-governance/1/4" target="_blank" rel="noopener">The Briefing</a>, a one-page brief for a decision-maker</span><span class="meta">25 min</span></span></label></li><li><label class="item optional"><input type="checkbox" data-id="m1-evals" data-opt><span class="txt"><span class="opt">Optional</span><span class="lbl">BlueDot lesson: <a href="https://bluedot.org/courses/ai-governance/1/2" target="_blank" rel="noopener">Independent Evaluations</a></span><span class="meta">1h 15m</span></span></label></li></ul>
           <p class="mnote">Cut: TIME&#x27;s timelines explainer (Toner and Cotra cover it).</p>
           <p class="msrc">Sources: <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf-66ye6" target="_blank" rel="noopener">Talos week 1</a> · <a href="https://bluedot.org/courses/ai-governance/1" target="_blank" rel="noopener">BlueDot unit 1</a></p>
+          <button class="btn small" type="button" data-bulk="module">Mark module done</button>
         </div>
       </details>
       <details class="module" id="module-2" data-module>
@@ -228,6 +232,7 @@
           <ul class="checklist"><li><label class="item"><input type="checkbox" data-id="m2-schuett"><span class="txt"><span class="lbl"><a href="https://arxiv.org/abs/2407.07300" target="_blank" rel="noopener">Schuett et al., From Principles to Rules: A Regulatory Approach for Frontier AI</a></span><span class="meta">2024 · 40 min · abstract, pp. 1–7, 20–27, 49–54</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m2-rand"><span class="txt"><span class="lbl"><a href="https://www.rand.org/pubs/research_reports/RRA3243-3.html" target="_blank" rel="noopener">Marcinek et al. (RAND), Risk-Based AI Regulation: A Primer on the EU AI Act</a></span><span class="meta">2024 · 25 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m2-uuk"><span class="txt"><span class="lbl"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5021463" target="_blank" rel="noopener">Uuk et al., Effective Mitigations for Systemic Risks from General-Purpose AI</a></span><span class="meta">2025 · 20 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m2-metr"><span class="txt"><span class="lbl"><a href="https://metr.org/common-elements" target="_blank" rel="noopener">METR, Common Elements of Frontier AI Safety Policies</a></span><span class="meta">2026 · 45 min · intro, capability thresholds, halting conditions</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m2-lawfare"><span class="txt"><span class="lbl"><a href="https://www.lawfaremedia.org/article/when-reporting-an-ai-security-incident-is-not-mandatory" target="_blank" rel="noopener">Arnold and Llerena, When Reporting an AI Security Incident Is Not Mandatory</a></span><span class="meta">2026 · 20 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m2-us"><span class="txt"><span class="lbl"><a href="https://www.cnas.org/publications/video/unpacking-the-new-ai-action-plan" target="_blank" rel="noopener">CNAS, Unpacking the New AI Action Plan</a> (short video) + <a href="https://writing.antonleicht.me/p/the-next-three-phases-of-ai-politics" target="_blank" rel="noopener">Anton Leicht, The Next Three Phases of AI Politics</a></span><span class="meta">2026 · 20 min + video</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m2-china"><span class="txt"><span class="lbl"><a href="https://carnegieendowment.org/russia-eurasia/research/2025/10/how-china-views-ai-risks-and-what-to-do-about-them" target="_blank" rel="noopener">Sheehan and Singer, How China Views AI Risks and What to do About Them</a></span><span class="meta">2025 · 15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m2-map"><span class="txt"><span class="lbl">Exercise: <a href="https://bluedot.org/courses/ai-governance/2/2" target="_blank" rel="noopener">Map it out</a>, done for the EU and Poland: who has legal power to act, and who has the capacity</span><span class="meta">45 min</span></span></label></li></ul>
           <p class="mnote">Cut: Gong and Huang on China (Sheehan and Singer is newer); the annotated US Action Plan text (optional skim).</p>
           <p class="msrc">Sources: <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf-66ye6-twh8a" target="_blank" rel="noopener">Talos week 2</a> · <a href="https://bluedot.org/courses/ai-governance/2" target="_blank" rel="noopener">BlueDot unit 2</a> · Uuk et al. from <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf-66ye6" target="_blank" rel="noopener">Talos week 1</a></p>
+          <button class="btn small" type="button" data-bulk="module">Mark module done</button>
         </div>
       </details>
       </div>
@@ -241,6 +246,7 @@
         <p class="ptime">11h35 core</p>
         <div class="bar" aria-hidden="true"><span></span></div>
         <p class="pprog"></p>
+        <button class="btn small" type="button" data-bulk="phase">Mark whole phase done</button>
       </div>
       <div class="modules">
       <details class="module" id="module-3" data-module>
@@ -255,6 +261,7 @@
           <ul class="checklist"><li><label class="item"><input type="checkbox" data-id="m3-soder"><span class="txt"><span class="lbl"><a href="https://www.interface-eu.org/publications/the-gpai-code-of-practice" target="_blank" rel="noopener">Soder and Prović, From Code to Compliance: The EU&#x27;s Bid to Regulate General-Purpose AI</a></span><span class="meta">2025 · 25 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m3-cop"><span class="txt"><span class="lbl"><a href="https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai" target="_blank" rel="noopener">The General-Purpose AI Code of Practice</a>: Safety and Security chapter, Commitment 2 and Appendix 1</span><span class="meta">15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m3-ceo"><span class="txt"><span class="lbl"><a href="https://corporateeurope.org/en/2025/04/coded-privileged-access" target="_blank" rel="noopener">Corporate Europe Observatory, Coded for privileged access</a></span><span class="meta">2025 · 25 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m3-dsa"><span class="txt"><span class="lbl">DSA and DMA overviews: <a href="https://digital-strategy.ec.europa.eu/en/policies/digital-services-act-package" target="_blank" rel="noopener">The Digital Services Act package</a>, <a href="https://digital-strategy.ec.europa.eu/en/faqs/digital-services-act-questions-and-answers" target="_blank" rel="noopener">DSA: Questions and Answers</a>, <a href="https://www.europarl.europa.eu/topics/en/article/20211209STO19124/eu-digital-markets-act-and-digital-services-act-explained" target="_blank" rel="noopener">EU DMA and DSA explained</a></span><span class="meta">20 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m3-codagnone"><span class="txt"><span class="lbl"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9844176/" target="_blank" rel="noopener">Codagnone and Weigl, Leading the Charge on Digital Regulation: The More, the Better, or Policy Bubble?</a></span><span class="meta">2023 · 60 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m3-brussels"><span class="txt"><span class="lbl"><a href="https://www.techpolicy.press/brussels-effect-under-attack-fatigue-digital-fallacies-and-reinvention/" target="_blank" rel="noopener">TechPolicy.Press, Brussels Effect Under Attack</a></span><span class="meta">15 min</span></span></label></li></ul>
           <p class="mnote">Cut: the OGP/CDT webinar (overlaps the DSA overviews).</p>
           <p class="msrc">Sources: <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf-66ye6-twh8a-jkwmx" target="_blank" rel="noopener">Talos week 3</a> · Code of Practice readings from <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf-66ye6" target="_blank" rel="noopener">Talos week 1</a> · lobbying piece from <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf-6ts95" target="_blank" rel="noopener">Talos week 6</a></p>
+          <button class="btn small" type="button" data-bulk="module">Mark module done</button>
         </div>
       </details>
       <details class="module" id="module-4" data-module>
@@ -269,6 +276,7 @@
           <ul class="checklist"><li><label class="item"><input type="checkbox" data-id="m4-cfg"><span class="txt"><span class="lbl"><a href="https://icfg.eu/advanced-ai-technical-state-of-play/" target="_blank" rel="noopener">CFG, Advanced AI: Technical State of Play</a></span><span class="meta">2024 · 40 min · pp. 3–7, 16–30</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m4-continent"><span class="txt"><span class="lbl"><a href="https://digital-strategy.ec.europa.eu/en/library/ai-continent-action-plan" target="_blank" rel="noopener">European Commission, The AI Continent Action Plan</a></span><span class="meta">2025 · 25 min · pp. 1–11, 23–24</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m4-caroli"><span class="txt"><span class="lbl"><a href="https://www.csis.org/analysis/eu-ai-continent-action-plan" target="_blank" rel="noopener">Laura Caroli (CSIS), The EU AI Continent Action Plan</a></span><span class="meta">2025 · 15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m4-giga"><span class="txt"><span class="lbl"><a href="https://digital-strategy.ec.europa.eu/en/news/overwhelming-response-76-respondents-express-interest-european-ai-gigafactories-initiative" target="_blank" rel="noopener">European Commission, 76 expressions of interest in AI Gigafactories</a></span><span class="meta">2025 · 2 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m4-cern"><span class="txt"><span class="lbl"><a href="https://cfg.eu/building-cern-for-ai/" target="_blank" rel="noopener">Centre for Future Generations, Building CERN for AI</a></span><span class="meta">2025 · 25 min · pp. 8, 10, 11, 16, 18–22</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m4-eurostack"><span class="txt"><span class="lbl"><a href="https://www.techpolicy.press/the-quest-for-european-technological-sovereignty-building-the-eurostack/" target="_blank" rel="noopener">Bria, Building the EuroStack</a> + <a href="https://www.techpolicy.press/building-the-eurostack-can-opensource-save-europes-tech-future/" target="_blank" rel="noopener">Bowrey, Can Open-Source Save Europe&#x27;s Tech Future?</a></span><span class="meta">2024–25 · 15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m4-ainow"><span class="txt"><span class="lbl"><a href="https://ainowinstitute.org/wp-content/uploads/2024/10/Executive-Summary.pdf" target="_blank" rel="noopener">AI Now, Redirecting Europe&#x27;s AI Industrial Policy (executive summary)</a></span><span class="meta">2024 · 5 min</span></span></label></li><li><label class="item optional"><input type="checkbox" data-id="m4-mckinsey" data-opt><span class="txt"><span class="opt">Optional</span><span class="lbl"><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/time-to-place-our-bets-europes-ai-opportunity" target="_blank" rel="noopener">McKinsey, Time to Place Our Bets: Europe&#x27;s AI Opportunity</a></span><span class="meta">2024 · 40 min</span></span></label></li></ul>
           
           <p class="msrc">Sources: <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf-66ye6-twh8a-jkwmx-tdzrw" target="_blank" rel="noopener">Talos week 4</a> · CERN for AI from <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf-66ye6-twh8a-jkwmx" target="_blank" rel="noopener">Talos week 3</a></p>
+          <button class="btn small" type="button" data-bulk="module">Mark module done</button>
         </div>
       </details>
       <details class="module" id="module-5" data-module>
@@ -283,6 +291,7 @@
           <ul class="checklist"><li><label class="item"><input type="checkbox" data-id="m5-leicht"><span class="txt"><span class="lbl"><a href="https://writing.antonleicht.me/p/a-roadmap-for-ai-middle-powers" target="_blank" rel="noopener">Anton Leicht, A Roadmap for AI Middle Powers</a>; read with Poland in mind</span><span class="meta">2025 · 20 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m5-carnegie"><span class="txt"><span class="lbl"><a href="https://carnegieendowment.org/research/2025/05/the-eus-ai-power-play-between-deregulation-and-innovation?lang=en" target="_blank" rel="noopener">Allen and Goldston (Carnegie), The EU&#x27;s AI Power Play</a></span><span class="meta">2025 · 45 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m5-asml"><span class="txt"><span class="lbl"><a href="https://iep.unibocconi.eu/why-asml-eus-most-important-bargaining-chip" target="_blank" rel="noopener">Van der Lugt, Why ASML is the EU&#x27;s most Important Bargaining Chip</a></span><span class="meta">2024 · 15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m5-export"><span class="txt"><span class="lbl"><a href="https://laweconcenter.org/wp-content/uploads/2025/03/Mikolaj-chips-exports.pdf" target="_blank" rel="noopener">Barczentewicz, US Export Controls on AI and Semiconductors: Two Divergent Visions</a></span><span class="meta">2025 · 15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m5-heim"><span class="txt"><span class="lbl"><a href="https://www.rand.org/pubs/perspectives/PEA3776-1.html" target="_blank" rel="noopener">Lennart Heim (RAND), Understanding the AI Diffusion Framework</a>, from "Strategic Design and Implementation"</span><span class="meta">2025 · 15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m5-mugge"><span class="txt"><span class="lbl"><a href="https://www.tandfonline.com/doi/full/10.1080/13501763.2024.2318475" target="_blank" rel="noopener">Mügge, EU AI sovereignty: for whom, to what end, and to whose benefit?</a></span><span class="meta">2024 · 45 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m5-defence"><span class="txt"><span class="lbl"><a href="https://www.europarl.europa.eu/RegData/etudes/BRIE/2025/769580/EPRS_BRI%282025%29769580_EN.pdf" target="_blank" rel="noopener">Clapp (EPRS), Defence and artificial intelligence</a></span><span class="meta">2025 · 25 min</span></span></label></li></ul>
           
           <p class="msrc">Sources: <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf" target="_blank" rel="noopener">Talos week 5</a> · Leicht from <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf-66ye6-twh8a" target="_blank" rel="noopener">Talos week 2</a></p>
+          <button class="btn small" type="button" data-bulk="module">Mark module done</button>
         </div>
       </details>
       <details class="module" id="module-6" data-module>
@@ -297,6 +306,7 @@
           <ul class="checklist"><li><label class="item"><input type="checkbox" data-id="m6-dennis"><span class="txt"><span class="lbl"><a href="https://www.oxfordmartin.ox.ac.uk/publications/what-should-be-internationalised-in-ai-governance" target="_blank" rel="noopener">Dennis et al., What should be internationalised in AI governance?</a></span><span class="meta">2024 · 15 min · pp. 2–4, 12–16</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m6-ia"><span class="txt"><span class="lbl"><a href="https://academic.oup.com/ia/article/100/3/1275/7641064" target="_blank" rel="noopener">International Affairs, Global AI governance: barriers and pathways forward</a></span><span class="meta">20 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m6-aisi"><span class="txt"><span class="lbl"><a href="https://cfg.eu/the-ai-safety-institute-network-who-what-and-how/" target="_blank" rel="noopener">CFG, The AI Safety Institute Network: Who, What and How?</a></span><span class="meta">2024 · 35 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m6-cltr"><span class="txt"><span class="lbl"><a href="https://www.longtermresilience.org/securing-a-seat-at-the-table-pathways-for-advancing-the-uks-global-leadership-in-frontier-ai-governance/" target="_blank" rel="noopener">Stead and Whittlestone (CLTR), Securing a seat at the table</a>; compare with what a Polish AISI could do</span><span class="meta">2025 · 10 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m6-standards"><span class="txt"><span class="lbl"><a href="https://www.responsible.ai/ai-standards-deep-dive-decoding-different-ai-standards-and-the-eus-approach/" target="_blank" rel="noopener">Responsible AI, AI Standards Deep-Dive</a> + <a href="https://www.adalovelaceinstitute.org/blog/role-of-standards-in-ai-governance/" target="_blank" rel="noopener">Ada Lovelace Institute, What will the role of standards be in AI governance?</a></span><span class="meta">15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m6-civil"><span class="txt"><span class="lbl"><a href="https://www.renaissancenumerique.org/wp-content/uploads/2025/02/250205_renaissancenumerique_aigovernance_report.pdf" target="_blank" rel="noopener">Renaissance Numérique, AI Governance: Empowering Civil Society</a></span><span class="meta">2025 · 25 min · intro, pp. 9–10, 22–24, 34–35</span></span></label></li></ul>
           
           <p class="msrc">Sources: <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf-6ts95" target="_blank" rel="noopener">Talos week 6</a> · CLTR from <a href="https://bluedot.org/courses/ai-governance/2" target="_blank" rel="noopener">BlueDot unit 2</a></p>
+          <button class="btn small" type="button" data-bulk="module">Mark module done</button>
         </div>
       </details>
       <details class="module" id="module-7" data-module>
@@ -311,6 +321,7 @@
           <ul class="checklist"><li><label class="item"><input type="checkbox" data-id="m7-deming"><span class="txt"><span class="lbl"><a href="https://news.harvard.edu/gazette/story/2025/02/is-ai-already-shaking-up-labor-market-a-i-artificial-intelligence/" target="_blank" rel="noopener">Deming et al. (Harvard Gazette), Is AI already shaking up labor market?</a></span><span class="meta">2025 · 10 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m7-ceps"><span class="txt"><span class="lbl"><a href="https://www.interface-eu.org/publications/solving-europes-ai-talent-equation" target="_blank" rel="noopener">interface and CEPS, Solving Europe&#x27;s AI talent equation</a></span><span class="meta">2025 · 35 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m7-mit"><span class="txt"><span class="lbl"><a href="https://www.csail.mit.edu/news/rethinking-ais-impact-mit-csail-study-reveals-economic-limits-job-automation" target="_blank" rel="noopener">MIT CSAIL, Rethinking AI&#x27;s impact: economic limits to job automation</a></span><span class="meta">2024 · 10 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m7-vipra"><span class="txt"><span class="lbl"><a href="https://arxiv.org/abs/2311.01550" target="_blank" rel="noopener">Vipra and Korinek, Market concentration implications of foundation models</a></span><span class="meta">2023 · 20 min · pp. 2–4, 9–11, 18, 24–37</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m7-hua"><span class="txt"><span class="lbl"><a href="https://yjolt.org/ai-antitrust-reconciling-tensions-between-competition-law-and-cooperative-ai-development" target="_blank" rel="noopener">Hua and Belfield, AI &amp; Antitrust</a></span><span class="meta">2021 · 15 min · abstract, appendices 2–3</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m7-oecd"><span class="txt"><span class="lbl"><a href="https://one.oecd.org/document/DAF/COMP%282024%292/en/pdf" target="_blank" rel="noopener">OECD, Artificial intelligence, data and competition</a></span><span class="meta">2024 · 20 min · pp. 2, 5–7, 49–52</span></span></label></li><li><label class="item optional"><input type="checkbox" data-id="m7-iedc" data-opt><span class="txt"><span class="opt">Optional</span><span class="lbl"><a href="https://www.iedconline.org/clientuploads/EDRP%20Logos/AI_Impact_on_Labor_Markets.pdf" target="_blank" rel="noopener">IEDC, Artificial Intelligence Impact on Labor Markets</a></span><span class="meta">25 min</span></span></label></li></ul>
           
           <p class="msrc">Sources: <a href="https://www.talosnetwork.org/eu-ai-governance-fundamentals/niche-eszfp-6z4d9-c9hln-6rgx4-w946d-g35sw-4efkf-hr5af" target="_blank" rel="noopener">Talos week 7</a></p>
+          <button class="btn small" type="button" data-bulk="module">Mark module done</button>
         </div>
       </details>
       </div>
@@ -324,6 +335,7 @@
         <p class="ptime">8h55 core</p>
         <div class="bar" aria-hidden="true"><span></span></div>
         <p class="pprog"></p>
+        <button class="btn small" type="button" data-bulk="phase">Mark whole phase done</button>
       </div>
       <div class="modules">
       <details class="module" id="module-8" data-module>
@@ -338,6 +350,7 @@
           <ul class="checklist"><li><label class="item"><input type="checkbox" data-id="m8-ro"><span class="txt"><span class="lbl"><a href="https://radical-optionality.ai/" target="_blank" rel="noopener">Winter and Bullock, Radical Optionality</a></span><span class="meta">2026 · 45 min · intro, the Radical Optionality section, two policy subsections, objections</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m8-iaps"><span class="txt"><span class="lbl"><a href="https://static1.squarespace.com/static/64edf8e7f2b10d716b5ba0e1/t/697ba5166a5f471745732db3/1769710870770/Strategic+Visions.pdf" target="_blank" rel="noopener">Delaney, Kostylew, Guest and Wildeford (IAPS), Strategic Visions in AI Governance</a></span><span class="meta">2026 · 75 min · exec summary, Table 1, section C; skim D</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m8-cset"><span class="txt"><span class="lbl"><a href="https://cset.georgetown.edu/publication/ai-governance-at-the-frontier/" target="_blank" rel="noopener">Narayanan et al. (CSET), AI Governance at the Frontier: Unpacking Foundational Assumptions</a></span><span class="meta">2025 · 60 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m8-faceoff"><span class="txt"><span class="lbl">Lesson: <a href="https://bluedot.org/courses/ai-governance/3/2" target="_blank" rel="noopener">Face off: Plan S vs Plan A</a></span><span class="meta">50 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m8-argue"><span class="txt"><span class="lbl">Exercise: <a href="https://bluedot.org/courses/ai-governance/3/3" target="_blank" rel="noopener">Argue it out (with yourself)</a></span><span class="meta">30 min</span></span></label></li></ul>
           
           <p class="msrc">Sources: <a href="https://bluedot.org/courses/ai-governance/3" target="_blank" rel="noopener">BlueDot unit 3</a></p>
+          <button class="btn small" type="button" data-bulk="module">Mark module done</button>
         </div>
       </details>
       <details class="module" id="module-9" data-module>
@@ -352,6 +365,7 @@
           <ul class="checklist"><li><label class="item"><input type="checkbox" data-id="m9-ie"><span class="txt"><span class="lbl"><a href="https://www.forethought.org/research/preparing-for-the-intelligence-explosion" target="_blank" rel="noopener">MacAskill and Moorhouse, Preparing for the Intelligence Explosion</a></span><span class="meta">2025 · 45 min · intro, section 5, one grand challenge</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m9-cset"><span class="txt"><span class="lbl"><a href="https://cset.georgetown.edu/wp-content/uploads/CSET-When-AI-Builds-AI.pdf" target="_blank" rel="noopener">CSET, When AI Builds AI</a></span><span class="meta">2026 · 25 min · exec summary, pp. 10–15</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m9-openai"><span class="txt"><span class="lbl"><a href="https://openai.com/index/research-acceleration-view-inside-openai/" target="_blank" rel="noopener">OpenAI, Research acceleration: The view inside OpenAI</a></span><span class="meta">2026 · 15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m9-ss"><span class="txt"><span class="lbl"><a href="https://www.nationalsecurity.ai/" target="_blank" rel="noopener">Hendrycks, Schmidt and Wang, Superintelligence Strategy</a></span><span class="meta">2025 · 50 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m9-nielsen"><span class="txt"><span class="lbl"><a href="https://michaelnotebook.com/xriskbrief/" target="_blank" rel="noopener">Michael Nielsen, ASI existential risk: reconsidering alignment as a goal</a></span><span class="meta">2025 · 70 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m9-ngo"><span class="txt"><span class="lbl"><a href="https://www.mindthefuture.info/p/distributed-vs-centralized-agents" target="_blank" rel="noopener">Richard Ngo, Distributed vs centralized agents</a></span><span class="meta">2026 · 10 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m9-ex"><span class="txt"><span class="lbl">Exercise: <a href="https://bluedot.org/courses/ai-governance/4/2" target="_blank" rel="noopener">Governance Under Acceleration</a>. Which of the EU levers from Phase 2 still work if progress speeds up sharply?</span><span class="meta">1h</span></span></label></li></ul>
           
           <p class="msrc">Sources: <a href="https://bluedot.org/courses/ai-governance/4" target="_blank" rel="noopener">BlueDot unit 4</a></p>
+          <button class="btn small" type="button" data-bulk="module">Mark module done</button>
         </div>
       </details>
       </div>
@@ -365,6 +379,7 @@
         <p class="ptime">5h10 core + writing your plan</p>
         <div class="bar" aria-hidden="true"><span></span></div>
         <p class="pprog"></p>
+        <button class="btn small" type="button" data-bulk="phase">Mark whole phase done</button>
       </div>
       <div class="modules">
       <details class="module" id="module-10" data-module>
@@ -379,6 +394,7 @@
           <ul class="checklist"><li><label class="item"><input type="checkbox" data-id="m10-choose"><span class="txt"><span class="lbl">Choose: <a href="https://bluedot.org/courses/ai-governance/5/2" target="_blank" rel="noopener">open weights</a>, or <a href="https://bluedot.org/courses/ai-governance/5/3" target="_blank" rel="noopener">when (if ever) to slow frontier development and who decides</a></span></span></label></li><li><label class="item"><input type="checkbox" data-id="m10-kapoor"><span class="txt"><span class="lbl"><a href="https://arxiv.org/abs/2403.07918" target="_blank" rel="noopener">Kapoor et al., On the Societal Impact of Open Foundation Models</a></span><span class="meta">2024 · 50 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m10-hai"><span class="txt"><span class="lbl"><a href="https://hai.stanford.edu/policy/beyond-deepseek-chinas-diverse-open-weight-ai-ecosystem-and-its-policy-implications" target="_blank" rel="noopener">Stanford HAI / DigiChina, Beyond DeepSeek: China&#x27;s Diverse Open-Weight AI Ecosystem</a></span><span class="meta">2025 · 50 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m10-lambert"><span class="txt"><span class="lbl"><a href="https://www.interconnects.ai/p/open-models-in-perpetual-catch-up" target="_blank" rel="noopener">Nathan Lambert, Open models in perpetual catch-up</a></span><span class="meta">2026 · 15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m10-krys"><span class="txt"><span class="lbl"><a href="https://arxiv.org/abs/2507.07765" target="_blank" rel="noopener">Kryś, Sharma and Egan, Distributed and Decentralized Training: Technical Governance Challenges</a></span><span class="meta">2025 · 25 min · abstract, governance challenges</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m10-greenblatt"><span class="txt"><span class="lbl"><a href="https://www.lesswrong.com/posts/TeF8Az2EiWenR9APF/when-is-it-important-that-open-weight-models-aren-t-released" target="_blank" rel="noopener">Ryan Greenblatt, When is it important that open-weight models aren&#x27;t released?</a></span><span class="meta">2025 · 15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m10-iasr"><span class="txt"><span class="lbl"><a href="https://internationalaisafetyreport.org/sites/default/files/2026-02/ai-safety-report-2026-extended-summary-for-policymakers.pdf" target="_blank" rel="noopener">International AI Safety Report 2026, Extended Summary for Policymakers</a>, section 3.4 Open-weight models</span><span class="meta">15 min</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m10-write"><span class="txt"><span class="lbl">Write ~1 page: your position, what you are least sure of, what would change your mind, and whether it fits the strategy you chose in module 8</span></span></label></li></ul>
           
           <p class="msrc">Sources: <a href="https://bluedot.org/courses/ai-governance/5" target="_blank" rel="noopener">BlueDot unit 5</a></p>
+          <button class="btn small" type="button" data-bulk="module">Mark module done</button>
         </div>
       </details>
       <details class="module" id="module-11" data-module>
@@ -393,8 +409,19 @@
           <ul class="checklist"><li><label class="item"><input type="checkbox" data-id="m11-lev"><span class="txt"><span class="lbl">Lesson: <a href="https://bluedot.org/courses/ai-governance/6/1" target="_blank" rel="noopener">Finding Your Leverage Point</a></span><span class="meta">1h 35m</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m11-eu"><span class="txt"><span class="lbl">List EU-side next steps too: <a href="https://www.talosnetwork.org/" target="_blank" rel="noopener">Talos Fellowship, Policy Leaders Programme, Talos Incubator Europe</a></span></span></label></li><li><label class="item"><input type="checkbox" data-id="m11-plan"><span class="txt"><span class="lbl">Write a 30-day action and a 6-month contribution plan</span></span></label></li><li><label class="item"><input type="checkbox" data-id="m11-peer"><span class="txt"><span class="lbl">Get peer feedback on the plan</span></span></label></li><li><label class="item optional"><input type="checkbox" data-id="m11-more" data-opt><span class="txt"><span class="opt">Optional</span><span class="lbl"><a href="https://bluedot.org/courses/ai-governance/6/2" target="_blank" rel="noopener">More Career Resources</a> (2h 05m); <a href="https://bluedot.org/courses/ai-governance/6/3" target="_blank" rel="noopener">Next Steps: Fellowships</a> (1h 10m); <a href="https://bluedot.org/courses/ai-governance/6/4" target="_blank" rel="noopener">Next steps: Programs</a></span></span></label></li></ul>
           
           <p class="msrc">Sources: <a href="https://bluedot.org/courses/ai-governance/6" target="_blank" rel="noopener">BlueDot unit 6</a> · <a href="https://www.talosnetwork.org/" target="_blank" rel="noopener">Talos Network</a> programmes</p>
+          <button class="btn small" type="button" data-bulk="module">Mark module done</button>
         </div>
       </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 id="h-contact">Want to go through it?</h2>
+      <div class="prose">
+        <p>If you'd like to work through this curriculum, alone with an occasional check-in or with others in a reading group, write to me. The button opens an email with a short template to fill in.</p>
+        <p><a class="btn solid" href="mailto:__CONTACT_EMAIL__?subject=Going%20through%20your%20AI%20governance%20roadmap&amp;body=Hi%20Jakub%2C%0A%0AI%20found%20your%20AI%20governance%20learning%20roadmap%20%28https%3A//jknowak.pl/ai-governance/%29%20and%20I%27d%20be%20interested%20in%20going%20through%20the%20curriculum.%0A%0AA%20bit%20about%20me%3A%0A-%20Name%3A%0A-%20Where%20I%27m%20based%3A%0A-%20Current%20role%20or%20studies%3A%0A-%20Why%20AI%20governance%20interests%20me%3A%0A%0AHow%20I%27d%20like%20to%20do%20it%20%28delete%20what%20doesn%27t%20apply%29%3A%0A-%20On%20my%20own%2C%20with%20an%20occasional%20check-in%0A-%20In%20a%20reading%20group%20or%20cohort%0A-%20Not%20sure%20yet%0A%0AHours%20I%20can%20give%20per%20week%3A%0AWhen%20I%27d%20like%20to%20start%3A%0A%0ABest%2C%0A">Email Jakub</a></p>
       </div>
     </div>
   </section>
@@ -432,32 +459,10 @@
       var state = {};
       try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
       function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-      // Stable order for the progress link. Append new ids at the end only; never reorder or remove.
-      var ORDER = ["m1-toner", "m1-cotra", "m1-iasr", "m1-gd", "m1-dafoe", "m1-hf", "m1-briefing", "m1-evals", "m2-schuett", "m2-rand", "m2-uuk", "m2-metr", "m2-lawfare", "m2-us", "m2-china", "m2-map", "m3-soder", "m3-cop", "m3-ceo", "m3-dsa", "m3-codagnone", "m3-brussels", "m4-cfg", "m4-continent", "m4-caroli", "m4-giga", "m4-cern", "m4-eurostack", "m4-ainow", "m4-mckinsey", "m5-leicht", "m5-carnegie", "m5-asml", "m5-export", "m5-heim", "m5-mugge", "m5-defence", "m6-dennis", "m6-ia", "m6-aisi", "m6-cltr", "m6-standards", "m6-civil", "m7-deming", "m7-ceps", "m7-mit", "m7-vipra", "m7-hua", "m7-oecd", "m7-iedc", "m8-ro", "m8-iaps", "m8-cset", "m8-faceoff", "m8-argue", "m9-ie", "m9-cset", "m9-openai", "m9-ss", "m9-nielsen", "m9-ngo", "m9-ex", "m10-choose", "m10-kapoor", "m10-hai", "m10-lambert", "m10-krys", "m10-greenblatt", "m10-iasr", "m10-write", "m11-lev", "m11-eu", "m11-plan", "m11-peer", "m11-more"];
-      var V = '1';
-      function b64(bytes) { var s = ''; bytes.forEach(function (x) { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
-      function unb64(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var s = atob(t), out = []; for (var i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); return out; }
-      function encode() {
-        var bytes = new Array(Math.ceil(ORDER.length / 8)).fill(0);
-        ORDER.forEach(function (id, i) { if (state[id]) bytes[i >> 3] |= 1 << (i & 7); });
-        return V + '.' + b64(bytes);
-      }
-      function decode(code) {
-        var parts = code.split('.'); if (parts.length !== 2 || parts[0] !== V) return null;
-        try { var bytes = unb64(parts[1]); } catch (e) { return null; }
-        var st = {}; ORDER.forEach(function (id, i) { if ((bytes[i >> 3] || 0) & (1 << (i & 7))) st[id] = 1; });
-        return st;
-      }
-      var m = location.hash.match(/[#&]p=([^&]+)/);
-      if (m) { var fromLink = decode(decodeURIComponent(m[1])); if (fromLink) { state = fromLink; save(); } }
-      function syncHash() {
-        var any = Object.keys(state).length > 0;
-        var url = location.pathname + location.search + (any ? '#p=' + encode() : '');
-        try { history.replaceState(null, '', url); } catch (e) {}
-      }
       var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-id]'));
       boxes.forEach(function (b) { b.checked = !!state[b.dataset.id]; });
 
+      function scopeBoxes(el) { return Array.prototype.slice.call(el.querySelectorAll('input[data-id]')); }
       function count(scope) {
         var core = scope.querySelectorAll('input[data-id]:not([data-opt])');
         var done = scope.querySelectorAll('input[data-id]:not([data-opt]):checked');
@@ -474,6 +479,11 @@
           p.querySelector('.bar span').style.width = (c[1] ? 100 * c[0] / c[1] : 0) + '%';
           p.querySelector('.pprog').textContent = c[0] + ' of ' + c[1] + ' core items done';
         });
+        document.querySelectorAll('[data-bulk]').forEach(function (btn) {
+          var scope = btn.closest(btn.dataset.bulk === 'phase' ? '[data-phase]' : '[data-module]');
+          var bs = scopeBoxes(scope), all = bs.length && bs.every(function (b) { return b.checked; });
+          btn.textContent = all ? 'Unmark all' : (btn.dataset.bulk === 'phase' ? 'Mark whole phase done' : 'Mark module done');
+        });
         var c = count(document);
         document.getElementById('overall-bar').style.width = (c[1] ? 100 * c[0] / c[1] : 0) + '%';
         document.getElementById('overall-text').textContent = c[0] + ' of ' + c[1] + ' core items done';
@@ -481,7 +491,17 @@
       boxes.forEach(function (b) {
         b.addEventListener('change', function () {
           if (b.checked) state[b.dataset.id] = 1; else delete state[b.dataset.id];
-          save(); syncHash(); update();
+          save(); update();
+        });
+      });
+      document.querySelectorAll('[data-bulk]').forEach(function (btn) {
+        btn.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var scope = btn.closest(btn.dataset.bulk === 'phase' ? '[data-phase]' : '[data-module]');
+          var bs = scopeBoxes(scope);
+          var allDone = bs.every(function (b) { return b.checked; });
+          bs.forEach(function (b) { b.checked = !allDone; if (b.checked) state[b.dataset.id] = 1; else delete state[b.dataset.id]; });
+          save(); update();
         });
       });
       var mods = document.querySelectorAll('details.module');
@@ -490,22 +510,13 @@
       document.getElementById('reset').addEventListener('click', function () {
         var btn = this;
         if (btn.dataset.armed) {
-          state = {}; save(); syncHash(); boxes.forEach(function (b) { b.checked = false; }); update();
+          state = {}; save(); boxes.forEach(function (b) { b.checked = false; }); update();
           btn.textContent = 'Reset progress'; delete btn.dataset.armed;
         } else {
           btn.dataset.armed = '1'; btn.textContent = 'Click again to clear all ticks';
           setTimeout(function () { if (btn.dataset.armed) { btn.textContent = 'Reset progress'; delete btn.dataset.armed; } }, 4000);
         }
       });
-      document.getElementById('share').addEventListener('click', function () {
-        var btn = this; syncHash();
-        var url = location.origin + location.pathname + '#p=' + encode();
-        function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy my progress link'; }, 2500); }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, function () { window.prompt('Copy this link:', url); });
-        } else { window.prompt('Copy this link:', url); }
-      });
-      syncHash();
       // Open the first module that still has unticked core items.
       var next = Array.prototype.find.call(mods, function (m) { var c = count(m); return c[0] < c[1]; });
       if (next) next.open = true;
