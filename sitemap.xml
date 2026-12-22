@@ -6,6 +6,7 @@ layout: none
   <url><loc>https://jknowak.pl/</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
   <url><loc>https://jknowak.pl/cv/</loc></url>
   <url><loc>https://jknowak.pl/career-advice/</loc></url>
+  <url><loc>https://jknowak.pl/ai-governance/</loc></url>
   <url><loc>https://jknowak.pl/corrigibility/</loc></url>
   <url><loc>https://jknowak.pl/led-grazing/</loc></url>
 </urlset>
