@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jakub K. Nowak | Sixteen guidelines for drafting a strategy</title>
+  <meta name="description" content="Sixteen guidelines for drafting a strategy for an organisation or a field, each with an explanation, do and don't lists, a self-check question and sources. Compiled from BlueDot's field strategy playbook and its further reading: Rumelt, Cohen, Petraeus, Bridgespan, Kalil and the Army War College.">
+  <link rel="canonical" href="https://jknowak.pl/strategy-guide/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Same system as the homepage, CV, career advice and AI governance pages. */
+    :root {
+      --ground: #f5f6f3; --ink: #1e2b2a; --muted: #56625f; --rule: #c9d6d0; --wash: #e2f1e8;
+      --forest: #0f4f48; --on-forest: #f5f6f3; --sky: #4e97e8; --blush: #f4bcd8; --blush-wash: #fbe6f0;
+      --night: #0b1426; --on-night: #eef1f4; --night-muted: #a3adbd; --card: #eaf1ed;
+      --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --ground: #0e1726; --ink: #e8eeec; --muted: #a2afac; --rule: #2a3a52; --wash: #12263a;
+        --forest: #5fc2b2; --on-forest: #0b1426; --blush-wash: #2a1d2c; --night: #070d19; --card: #13233a; color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+    a { color: inherit; text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding-inline: 24px; }
+    h1, h2, h3 { margin: 0; text-wrap: balance; }
+    p { margin: 0; }
+
+    .top { border-bottom: 1px solid var(--rule); background: var(--wash); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+    .wordmark { font-family: var(--serif); font-size: 24px; text-decoration: none; }
+    .nav { display: flex; gap: 24px; font-size: 14px; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 640px) { .nav { display: none; } }
+
+    .intro { background: linear-gradient(180deg, var(--wash) 0%, var(--ground) 100%); }
+    .intro .wrap { padding-block: 56px 48px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+    @media (max-width: 860px) { .intro .wrap { grid-template-columns: 1fr; gap: 28px; } }
+    .intro-text { display: grid; gap: 16px; }
+    .eyebrow { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .intro h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -0.025em; }
+    .lede { font-family: var(--serif); font-size: clamp(21px, 2.3vw, 26px); line-height: 1.35; max-width: 40ch; }
+    .note { font-size: 14px; color: var(--muted); max-width: 70ch; }
+    sup a { text-decoration: none; font-size: 12px; padding-inline: 1px; color: var(--forest); }
+    .kernel { display: grid; gap: 10px; }
+    .k { border-left: 3px solid var(--forest); padding: 12px 16px; background: var(--card); border-radius: 0 8px 8px 0; }
+    .k b { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; }
+    .k.x { border-color: var(--blush); background: var(--blush-wash); }
+
+    .section { border-top: 1px solid var(--rule); }
+    .section .wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 40px; padding-block: 44px 52px; }
+    .section h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.05; letter-spacing: -0.02em; }
+    .prose { display: grid; gap: 14px; min-width: 0; max-width: 72ch; }
+    .prose ol, .prose ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+    @media (max-width: 820px) { .section .wrap { grid-template-columns: 1fr; gap: 20px; padding-block: 36px 40px; } }
+    .toc { columns: 2 260px; column-gap: 32px; }
+    .toc li { break-inside: avoid; padding: 2px 0; }
+
+    .g { border-top: 1px solid var(--rule); }
+    .g .wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 40px; padding-block: 40px 48px; }
+    .g-head { display: grid; gap: 6px; align-content: start; }
+    .n { font-family: var(--serif); font-style: italic; font-size: 48px; line-height: 1; color: var(--forest); }
+    .g h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.1; letter-spacing: -0.015em; }
+    .g-body { display: grid; gap: 14px; min-width: 0; max-width: 72ch; }
+    @media (max-width: 820px) { .g .wrap { grid-template-columns: 1fr; gap: 14px; padding-block: 32px 36px; } }
+    .dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+    .dd > div { background: var(--card); padding: 12px 16px; border-radius: 8px; }
+    .dd h3 { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .dd ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+    .do li::marker { content: "✓  "; color: var(--forest); }
+    .dont li::marker { content: "✕  "; color: #c2457a; }
+    .chk { border-left: 3px solid var(--blush); background: var(--blush-wash); padding: 10px 14px; font-weight: 600; border-radius: 0 8px 8px 0; }
+
+    .notes { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; font-size: 15px; }
+    .tag { display: inline-block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--rule); border-radius: 999px; padding: 0 8px; margin-left: 6px; color: var(--muted); }
+    .tag.r { border-color: var(--blush); }
+
+    .foot { background: var(--night); color: var(--on-night); }
+    .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 32px; font-size: 14px; }
+    .foot .name { font-family: var(--serif); font-size: 22px; text-decoration: none; }
+    .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; color: var(--night-muted); }
+    .foot a { text-decoration: none; }
+    .foot a:hover { color: var(--on-night); text-decoration: underline; text-underline-offset: 4px; }
+    @media print { .top, .foot { display: none; } .g { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="wordmark" href="/">Jakub K. Nowak</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#writing">Writing</a>
+        <a href="/ai-governance/">AI governance roadmap</a>
+        <a href="/cv/">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div class="wrap">
+      <div class="intro-text">
+        <span class="eyebrow">Strategy guide</span>
+        <h1>Sixteen guidelines for drafting a strategy</h1>
+        <p class="lede">A strategy is a way of solving a hard problem, not a list of goals.<sup><a href="#f1">1</a>,<a href="#f2">2</a></sup></p>
+        <p>These guidelines condense the further reading in Dewi Erwan's <a href="https://blog.bluedot.org/p/field-strategy-playbook">A playbook for field strategy</a> (BlueDot Impact, 2025) into checks you can run against your own draft. They apply to the strategy of a single organisation or of a whole field.</p>
+        <p><b>How to use it.</b> Read the kernel first. Then write a scrappy one-page draft and test it against each guideline. The bold question at the end of each section is the test. Footnotes point to the source of each claim.</p>
+        <p class="note">Compiled with Claude in December 2026 from the sources listed at the end. Rumelt's books weren't read in full: lessons from them come from a podcast write-up and published summaries, and the footnotes say so. Quotes are from the sources; the rest is paraphrase. Part of the <a href="/ai-governance/">AI governance learning roadmap</a>.</p>
+      </div>
+      <div class="kernel" aria-label="The kernel of strategy">
+        <div class="k"><b>Diagnosis</b>What is the crux, the one obstacle that matters most, and why isn't success already happening?</div>
+        <div class="k"><b>Guiding policy</b>The overall approach to that obstacle. It rules options out.</div>
+        <div class="k"><b>Coherent actions</b>Steps that reinforce each other, with resources behind them.</div>
+        <div class="k x"><b>Not strategy</b>Goals, visions, missions, values and wishlists of priorities.</div>
+        <p class="note">Richard Rumelt's kernel of good strategy.<sup><a href="#f3">3</a>,<a href="#f4">4</a></sup> Erwan's six-question draft structure is adapted from it.<sup><a href="#f1">1</a></sup></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-toc">
+    <div class="wrap">
+      <h2 id="h-toc">Contents</h2>
+      <div class="prose" style="max-width:none"><ol class="toc" id="toc"></ol></div>
+    </div>
+  </section>
+
+  <div id="gl"></div>
+
+  <section class="section" aria-labelledby="h-template">
+    <div class="wrap">
+      <h2 id="h-template">A drafting template</h2>
+      <div class="prose">
+        <p>Erwan's scrappy v1 strategy document answers six questions, in this order:<sup><a href="#f1">1</a></sup></p>
+        <ol>
+          <li>What precise problem or threat are you solving?</li>
+          <li>What is different in the world if the field succeeds in 5 to 10 years?</li>
+          <li>Where do things stand today: who works on it, what's been tried, and what do the funding and policy landscapes look like?</li>
+          <li>What is the biggest obstacle to success?</li>
+          <li>What approach could overcome it, and why would it work?</li>
+          <li>What must happen in the next 6 to 12 months?</li>
+        </ol>
+        <p>Write it after your first few conversations, give experts comment access, and expect to rewrite it from scratch several times.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sources" aria-labelledby="h-sources">
+    <div class="wrap">
+      <h2 id="h-sources">Sources</h2>
+      <div class="prose">
+        <p class="note">Erwan recommends spending five or more hours on items 2 to 9.<sup><a href="#f1">1</a></sup> <span class="tag">read</span> means the source itself was read for this compilation. <span class="tag r">secondary</span> means the lessons come from a summary or interview, not the book.</p>
+        <ol class="notes" id="fn"></ol>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="name" href="/">Jakub K. Nowak</a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/jknowak/">LinkedIn</a></li>
+        <li><a href="https://epsilonaligned.substack.com/">Substack</a></li>
+        <li><a href="/ai-governance/">AI governance roadmap</a></li>
+        <li><a href="/cv/">CV</a></li>
+      </ul>
+    </div>
+  </footer>
+
+<script>
+{
+const F=[
+["Dewi Erwan, A playbook for field strategy, BlueDot Impact, 30 Dec 2025.","https://blog.bluedot.org/p/field-strategy-playbook",0],
+["Andrew Carr, Strategy as Problem-Solving, Parameters (US Army War College), 2024.","https://publications.armywarcollege.edu/News/Display/Article/3706569/strategy-as-problem-solving/",0],
+["Richard Rumelt on Lenny's Podcast: Good Strategy, Bad Strategy. Episode write-up of an interview with the author of Good Strategy/Bad Strategy (2011) and The Crux (2022).","https://www.lennysnewsletter.com/p/good-strategy-bad-strategy-richard",1],
+["Readingraphics, book summary of Good Strategy Bad Strategy (free preview), used for the four hallmarks, the sources of power and the thinking-like-a-strategist chapters.","https://readingraphics.com/book-summary-good-strategy-bad-strategy/",1],
+["Rework, Good Strategy Bad Strategy: The Kernel of Strategy (summary).","https://resources.rework.com/libraries/business-books/good-strategy-bad-strategy",1],
+["Jason Cohen, What makes a strategy great, A Smart Bear.","https://longform.asmartbear.com/great-strategy/",0],
+["David Petraeus, Strategic Command, talk transcript, Belfer Center, Harvard Kennedy School.","https://www.belfercenter.org/sites/default/files/pantheon_files/files/publication/DavidPetraeusTranscript.pdf",0],
+["The Bridgespan Group, Field Building for Population-Level Change, March 2020. About the first five-sixths of the report was read.","https://www.bridgespan.org/getmedia/6d7adede-31e8-4a7b-ab87-3a4851a8abac/field-building-for-population-level-change-march-2020.pdf",0],
+["Tom Kalil, The Case for a Partnership Between Field Strategists and Philanthropists (Schmidt Futures).","https://drive.google.com/file/d/1pJhPdSJioMTURrGApIqf4US-KjqRluO4/view",0]
+];
+const f=(...n)=>`<sup>${n.map(i=>`<a href="#f${i}">${i}</a>`).join(",")}</sup>`;
+const G=[
+{t:"Diagnose before you prescribe",
+b:`<p>Most bad strategy starts with a weak diagnosis.${f(3)} Erwan names the most common failure in field strategy as jumping from "what success looks like" straight to "what we should do", without asking why success isn't already happening.${f(1)} Rumelt's advice is to find the crux: the hardest part of the problem, like the hardest move on a climbing route. If you can't get past it, you may not want to take the problem on at all.${f(3)}</p><p>Carr's account of US strategy shows the same thing. Andrew Marshall told analysts to "stop giving me solutions" and tell him what the problem was, and he held that "poor, mediocre answers to good questions" beat "splendid answers to poor questions".${f(2)}</p>`,
+d:["Name the precise problem and the single biggest obstacle.","Write down why success isn't already happening.","Keep the diagnosis simple enough to state in a sentence or two."],
+n:["Jump from a vision to a list of activities.","Accept a solution before anyone can state the problem it solves.","Treat a change in circumstances (\"the market shifted\") as a diagnosis."],
+q:"Can you finish the sentence \"The main thing stopping ___ is ___\" without naming one of your own activities?"},
+{t:"Goals are not a strategy",
+b:`<p>Rumelt's second most common source of bad strategy is mistaking goals for strategy. Goals, ambitions, visions, missions and values aren't strategies by themselves. A strategy says what you will do about a challenge, and Rumelt suggests calling it an "action agenda" if the word gets in the way.${f(3)}</p><p>Summaries of the book list four hallmarks of bad strategy: fluff (jargon that sounds like insight), failure to face the challenge, mistaking goals for strategy, and bad strategic objectives.${f(4,5)} The guiding policy is the fix. It is a broad approach to the obstacle that tells people which options are off the table.${f(4,5)}</p>`,
+d:["Write a guiding policy that follows from the diagnosis.","Check that it excludes things a reasonable person might otherwise do."],
+n:["Fluff: \"leverage synergies\", \"build capacity\", \"drive impact\".","Present a mission statement or a list of targets as the strategy."],
+q:"If you deleted every goal and metric from your draft, what would be left that tells someone what to do?"},
+{t:"Make the actions coherent",
+b:`<p>The third part of the kernel is a set of coherent actions: steps that are coordinated, support each other and have resources behind them.${f(4,5)} Rumelt stresses that the parts of a strategy should fit together.${f(3)} Cohen's version is that decisions should be self-consistent and ideally mutually reinforcing. His example is Zappos, where free long-window returns, exceptional support and empowered staff each made the others work.${f(6)}</p><p>The opposite is what summaries call a "dog's dinner": a long, unranked list of things to do that share a heading but not a logic.${f(4)}</p>`,
+d:["Check each action against the guiding policy.","Look for actions that make other actions easier or cheaper.","Rank priorities; say which comes first when they compete."],
+n:["Collect every good idea under one heading.","Keep actions that pull in different directions because each has a champion."],
+q:"For each action, which other action does it make stronger?"},
+{t:"Set proximate objectives",
+b:`<p>A proximate objective is a target close enough to hit with the resources you have. Setting one turns a murky situation into a problem you can solve.${f(4,5)} The contrast is "blue-sky" objectives, which restate the end goal without making it any more solvable.${f(4)}</p><p>Erwan's version is the last question of his draft template: what must happen in the next 6 to 12 months?${f(1)} Kalil suggests metrics for the short, medium and long term, some of them qualitative and resting on expert judgement.${f(9)}</p>`,
+d:["Pick the next milestone that would most reduce uncertainty or unlock the next step.","Make it achievable with the people and money you have now."],
+n:["Set objectives that are just the long-term goal with a date attached.","Set so many near-term objectives that none gets real effort."],
+q:"What is the one thing that must be true in 12 months, and can your current team make it true?"},
+{t:"Be decisive: name what you give up",
+b:`<p>Cohen's "decisive" test asks whether a strategy makes clear choices about who you serve, how you position yourself and what you build, and whether it names what you give up. Every decision should carry an accepted downside.${f(6)}</p><p>His Opposite Test is a quick check: the opposite of each choice should be something a successful organisation could reasonably choose. "We value quality" fails, because nobody chooses the opposite. Craigslist passes. It accepted a dated interface and put user experience ahead of monetisation, and it has stayed heavily used with a very small staff for about 25 years.${f(6)}</p>`,
+d:["State what you will not do, and why it was tempting.","Write the accepted cost next to each choice."],
+n:["Target \"everyone\".","Use headings that grow the scope with \"and\".","Leave decisions that contradict each other standing."],
+q:"Which reasonable thing does your strategy rule out, and who will be disappointed by that?"},
+{t:"Be candid about the scary truth",
+b:`<p>A great strategy exposes the most difficult truths, including existential ones, and then says what to do about them.${f(6)} Cohen counts a threat as real only if it is specific, backed by data, and already happening or at least 70% likely. Generic "could happen" risks don't count. His example is two grocers with the same data showing that their model was obsolete. Kroger faced it and changed, and A&P didn't and went bankrupt.${f(6)}</p><p>Petraeus makes the same point about communication: be "first with the truth", and admit bad days instead of leading with good news.${f(7)}</p>`,
+d:["Name the specific threats that would make a reader ask \"what are we going to do about that?\"","Say what the strategy does about each one."],
+n:["List generic risks any organisation could list.","Leave out the uncomfortable facts about your own track record."],
+q:"What in your draft would worry a funder or board member, and is it in there?"},
+{t:"Build on real sources of power",
+b:`<p>Strategy works by applying strength where it has the most effect. Rumelt's sources of power, as summaries list them, include leverage, proximate objectives, chain-link systems (where the weakest link limits the whole), design, focus, growth, using advantage, dynamics, and inertia and entropy.${f(3,4)} The point is to know which of these you actually have.</p><p>Cohen's "leveraged" test asks whether the strategy builds on real strengths and durable assets and creates something differentiated, instead of trying to fix weaknesses. A strategy that would fit any competitor fails it.${f(6)}</p>`,
+d:["Name the assets, relationships, knowledge or position you have and others don't.","Put the strategy where those assets matter most."],
+n:["Make success depend on first fixing several big weaknesses.","Claim an advantage you don't use anywhere in the plan."],
+q:"If a larger, better-funded organisation copied your strategy, what would stop them doing it better?"},
+{t:"Make asymmetric bets, in a portfolio",
+b:`<p>Cohen asks whether the bets have upside far larger than their downside, roughly ten times the cost, and whether the portfolio keeps moving forward when individual bets fail. His image is a sailboat that makes headway whatever the wind does. Amazon took many bets knowing most would fail; in Bezos's words, "We said we were going to take big bets. We said we were going to fail."${f(6)}</p><p>Kalil adds two ways to de-risk: support a portfolio of approaches, or use stage gates, releasing tranches of funding only when intermediate progress is shown.${f(9)}</p>`,
+d:["Prefer cheap experiments with large possible payoffs.","Release resources in stages tied to evidence."],
+n:["Build a plan that only works if many hard things all go right.","Put everything on one linear bet."],
+q:"If your biggest bet fails, what still moves forward?"},
+{t:"Point at a specific destination",
+b:`<p>Cohen's "futuristic" test asks whether the strategy describes a specific destination, typically about three years out, and the long-term challenges in the way. A strategy sits above roadmaps and operational plans. His example is Google setting a goal of a billion daily YouTube views, which justified infrastructure investment a shorter horizon would not have.${f(6)}</p><p>Kalil adds the "why now" story: what has changed (new knowledge, technology, a policy window, a cultural shift) that puts the goal within reach.${f(9)} Erwan asks what is different in the world if the field succeeds in 5 to 10 years.${f(1)}</p>`,
+d:["Describe the end state concretely enough to know when you've arrived.","Explain why now is the moment."],
+n:["Write a vision that describes what you already are.","Solve only what fits in a quarter."],
+q:"What will be observably different in three years if this works, and what will you stop doing then?"},
+{t:"Keep it simple enough to use daily",
+b:`<p>Cohen's first test is simplicity: the strategy should reshape complexity into something people remember and use as shorthand when they make daily decisions. Long supporting documents can exist, but underneath a short summary. Simplicity has to be earned, though: "Simplicity that ignores reality is reductive."${f(6)}</p><p>Petraeus wrote his guidance as a short, living document, kept editing it and redistributed it, and warned that generic memos are often "somewhat meaningless".${f(7)}</p>`,
+d:["Write a line a new team member could repeat after hearing it once.","Put the detail in an appendix."],
+n:["Present pages of detail with no summarising line.","Simplify by ignoring the hard parts."],
+q:"Could a volunteer use your one-line summary to decide between two tasks?"},
+{t:"Match the method to the environment",
+b:`<p>Carr argues that strategy is for complex problems. Using the Cynefin framework, clear and complicated problems call for best practice and expertise, while chaotic ones call for acting first. Complex problems call for probing, sensing and responding: run small experiments, see which patterns emerge, and strengthen the ones you want.${f(2)}</p><p>He warns that goal-focused strategy assumes order and linear cause and effect. In a complex setting, fixed goals stop helping because the environment keeps changing, and grand documents meant to unite everyone around distant goals tend to fail. The strategist's job is to keep refining the diagnosis through experiment and feedback.${f(2)}</p>`,
+d:["Decide which kind of problem you're facing before choosing how to plan.","In complex settings, plan small probes and say what you'll learn from each."],
+n:["Freeze long-range targets in a fast-moving environment.","Treat every difficult problem as strategic."],
+q:"Which parts of your plan are experiments, and what result would make you change course?"},
+{t:"Treat strategy as a hypothesis with a feedback loop",
+b:`<p>Summaries of Rumelt describe a strategy as a well-formed hypothesis, a bet to test and revise as evidence arrives.${f(4,5)} Petraeus's fourth task of strategic leadership is to refine the big ideas by formally feeding lessons back into them, and he insists that "a lesson is not learned until it has actually resulted in a change".${f(7)} His commanders each reported two lessons a month, and dedicated teams turned them into changes in doctrine, training and organisation.${f(7)}</p>`,
+d:["Write down what evidence would show you're wrong, with a number and a date.","Review on a fixed rhythm and record what changed as a result."],
+n:["Collect metrics nobody reviews.","Record lessons that change no plan."],
+q:"What is your kill criterion, and when did you last check it?"},
+{t:"Get the ideas from people, not just reading",
+b:`<p>In a field, key insights live in people's heads and private documents. Erwan's heuristic is about 50 calls in your first 50 days full-time, because conversation value follows a power law and you need to keep finding the most insightful people.${f(1)} Build rapport, ask open questions that don't reveal your ideas, chase whatever doesn't fit your model, and ask for introductions in the last five minutes. He recommends <i>The Mom Test</i> for question technique.${f(1)}</p><p>Petraeus's first task is to get the big ideas right through a "large tent" of contributors: "no one of us is smarter than all of us together".${f(7)} Erwan's sign that a draft is working is experts debating in its comments and peers asking to share it.${f(1)}</p>`,
+d:["Share a scrappy draft early with comment access.","Ask about past behaviour, not opinions about your idea."],
+n:["Draft alone and present a finished document.","Ask leading questions that confirm what you already think."],
+q:"Who are the three people most likely to disagree with your diagnosis, and have they read it?"},
+{t:"Communicate, oversee, refine",
+b:`<p>Petraeus describes four tasks of strategic leaders: get the big ideas right, communicate them throughout the organisation, oversee implementation, and refine the ideas.${f(7)} Communication means every medium, repeatedly, up to superiors, down to teams and out to partners and the public. Oversight means a regular rhythm, a few metrics chosen to steer attention, and seeing the work for yourself. He chose metrics on basic services specifically to make people focus on them.${f(7)}</p><p>He also warns against directing tactical units from the top. The strategic leader monitors and backs subordinates' initiative.${f(7)} Erwan's next phase after drafting is the same: communicate the strategy, oversee implementation, remove obstacles and update it as the field changes.${f(1)}</p>`,
+d:["Pick the few metrics that point attention where the strategy needs it.","Repeat the big ideas until people say them back to you."],
+n:["Issue the strategy once and assume it has landed.","Run every detail yourself."],
+q:"If you asked three people on your team what the strategy is, would they give the same answer?"},
+{t:"Think at the level of the field",
+b:`<p>Bridgespan describes fields as moving through three phases, emerging, forming, and evolving and sustaining, and identifies five interdependent characteristics: a knowledge base, a diverse set of actors with a shared identity, a field-level agenda, infrastructure (the "connective tissue" of intermediaries, convenings and regranters) and resources.${f(8)} What helps differs by phase. Emerging fields need research, leadership development, a range of solutions and coordination. Forming fields need a shared agenda and formal infrastructure.${f(8)}</p><p>Kalil asks why an actor could have a large counterfactual impact, for example because of a market or policy failure that stops the problem being solved in a business-as-usual world.${f(9)} Bridgespan's pitfalls include leadership held by a few funders and leaders, rigid conditions that clash with adaptive work, and funders steering movements away from their own priorities.${f(8)}</p>`,
+d:["Place your field's phase and its weakest characteristic.","Ask what would not happen without you.","Hand leadership to other field actors as momentum builds."],
+n:["Duplicate what other actors already do well.","Let a small group decide for the whole field."],
+q:"Which part of the field is missing, and are you the right actor to build it?"},
+{t:"Have a customer and one decider",
+b:`<p>Kalil notes that it makes no sense to put a lot of effort into agenda-setting without a "customer", someone who will fund or act on it, so the agenda has to be built iteratively with them.${f(9)} A strong agenda names the goal, the approach, the context, the why-now story, metrics, third-party endorsers, the counterfactual case, opportunities for leverage, the people and institutions involved, and the kinds of funding that would have outsized impact.${f(9)} He also notes that matching ideas to funders is labour-intensive and needs hand-holding and preparation.${f(9)}</p><p>Rumelt says an organisation needs one decider.${f(3)}</p>`,
+d:["Know who will act on or fund the strategy, and draft it with them.","Name the person who makes the final call."],
+n:["Polish an agenda nobody has asked for.","Decide by committee, or let decisions happen by drift."],
+q:"Who has said they would act on this strategy, and who decides when people disagree?"}
+];
+const id=s=>"g"+s;
+document.getElementById("toc").innerHTML=G.map((g,i)=>`<li><a href="#${id(i+1)}">${g.t}</a></li>`).join("");
+document.getElementById("gl").innerHTML=G.map((g,i)=>`<section class="g" id="${id(i+1)}" aria-labelledby="${id(i+1)}-h"><div class="wrap"><div class="g-head"><span class="n">${i+1}</span><h2 id="${id(i+1)}-h">${g.t}</h2></div><div class="g-body">${g.b}<div class="dd"><div><h3>Do</h3><ul class="do">${g.d.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h3>Don't</h3><ul class="dont">${g.n.map(x=>`<li>${x}</li>`).join("")}</ul></div></div><p class="chk">${g.q}</p></div></div></section>`).join("");
+document.getElementById("fn").innerHTML=F.map((s,i)=>`<li id="f${i+1}"><a href="${s[1]}">${s[0]}</a><span class="tag${s[2]?" r":""}">${s[2]?"secondary":"read"}</span></li>`).join("");
+}
+</script>
+</body>
+</html>
