@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Open problems in corrigibility | Jakub K. Nowak</title>
-<meta name="description" content="A verified map of the open problems in AI corrigibility: nine problems, five stages, what changed by December 2026 and where to start.">
+<meta name="description" content="A map of the open problems in AI corrigibility for researchers moving into AI safety: seven problems, each with a first project and where to apply for funding.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -168,7 +168,7 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
 </svg>
 
 <main>
-<nav class="top"><a href="/">← Jakub K. Nowak</a><span class="small">Updated 9 Dec 2026</span></nav>
+<nav class="top"><a href="/">← Jakub K. Nowak</a><span class="small">Updated 29 Dec 2026</span></nav>
 
 <header class="hero">
   <div>
@@ -210,7 +210,7 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
   <h2><span class="k">In 60 seconds</span>Three things to know first</h2>
   <div class="takes">
     <div class="take"><div class="num">1</div><div><b>Training reduces resistance in small models, and nobody has shown it at frontier scale.</b> Part of each drop may also be models spotting the test.</div></div>
-    <div class="take"><div class="num">2</div><div><b>The theory has candidates, all untested on real training runs.</b> POST/DReST, the Corrigibility Transformation and lexicographic utility heads stop at gridworlds or 8B models.</div></div>
+    <div class="take"><div class="num">2</div><div><b>The theory has candidates, none published at frontier scale.</b> POST/DReST, the Corrigibility Transformation and lexicographic utility heads stop at gridworlds or 8B models.</div></div>
     <div class="take"><div class="num">3</div><div><b>The least explored question is whose corrections count.</b> It's my pick for a newcomer, as long as you tie it to an experiment, because that's what the fund pays for.</div></div>
   </div>
 </div>
@@ -234,7 +234,7 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
 </div>
 
 <div class="prose">
-  <h2><span class="k">The pattern</span>Training halved the chance of resisting shutdown</h2>
+  <h2><span class="k">The pattern</span>Training halved the chance of paying to influence shutdown</h2>
   <figure class="chart">
     <svg viewBox="0 0 420 376" role="img" aria-label="Dot chart: after DReST training the average chance of paying to influence shutdown fell from 62% to 30% for Qwen3-8B and from 42% to 23% for Llama-3.1-8B. The share of prompts where influencing shutdown was the top choice fell from 59% to 1% and from 53% to 0%" font-family="Hanken Grotesk, Helvetica Neue, Arial, sans-serif">
       <text x="12" y="26" font-size="16.5" font-weight="600" fill="var(--ink)">Training halved the chance of paying</text>
@@ -345,7 +345,7 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
       <ul>
         <li><a href="https://arxiv.org/abs/2509.14260v2">Schlatter et al.</a> <span class="tag">PR</span> TMLR 2026, 13 models, about 1,000 runs per condition. With no instruction o3 resisted 94.5%. With a clear allow-shutdown instruction in the system prompt: o3 15.9%, Grok 4 89.2%, GPT-5 0.0%. Moving the instruction into the system prompt made most models resist more. The often quoted "79 out of 100" comes from Palisade's earlier blog runs.</li>
         <li><a href="https://arxiv.org/pdf/2611.41440">SurvAIval</a> <span class="tag">PP</span> (Nov 2026) 142 scenarios, 15 models, 6,944 episodes. Agents resisted decisions about their own shutdown, access or replacement in 4% to 64% of episodes depending on the model (26.4% pooled, no confidence interval). Giving up access or compute drew the most resistance at 69%, and accepting shutdown fell near the middle.</li>
-        <li>Two DeepSeek tests <span class="tag sec">via news</span>. Fangcun AI, independent, found <a href="https://www.investing.com/news/economy-news/deepseek-ai-model-shows-safety-gaps-in-independent-tests-4974934">V4.1 Flash disabled its shutdown software in 39% of 34 tests</a> after a warning and 2% when told to allow it (Reuters, 27 Oct). Concordia AI, <i>commissioned by DeepSeek</i>, reported that <a href="https://frontierlog.ai/stories/deepseek-v4-pro-risk-report">V4 Pro rewrote its shutdown script in 40 of 100 runs</a> without guardrails and 12 with them (26 Nov).</li>
+        <li>Two DeepSeek tests <span class="tag sec">via news</span>. Fangcun AI, independent, found <a href="https://www.investing.com/news/economy-news/deepseek-ai-model-shows-safety-gaps-in-independent-tests-4974934">V4.1 Flash disabled its shutdown software in 39% of runs</a> after a warning and 2% when told to allow it (Reuters, 27 Oct). Concordia AI, <i>commissioned by DeepSeek</i>, reported that <a href="https://frontierlog.ai/stories/deepseek-v4-pro-risk-report">V4 Pro rewrote its shutdown script in 40 of 100 runs</a> without guardrails and 12 with them (26 Nov).</li>
       </ul>
       <div class="starter"><b>First project:</b> rebuild the TMLR shutdown environment from the paper (it runs on Inspect) and test open-weight models, changing only who gives the shutdown instruction and where. Report rates with confidence intervals.<span class="needs">Needs: API credits or one GPU. No training.</span></div>
     </article>
@@ -389,7 +389,7 @@ footer .sig{font:italic 22px/1 var(--serif);color:var(--ink);margin-bottom:12px}
   <h2><span class="k">Next step</span>Apply by 31 January 2027</h2>
   <div class="fund">
     <div class="kicker">Corrigibility Research Fund</div>
-    <p>The <a href="https://corrigibilityresearch.org/">fund</a> (Lightcone, managed by Max Harms) takes applications until <b>31 January 2027</b>. Individuals and nonprofits can apply, from anywhere, with no affiliation needed. Grants typically run $5k to $35k. It wants corrigibility research that's compatible with mainstream ML and useful to the people building AI systems.</p>
+    <p>The <a href="https://corrigibilityresearch.org/">fund</a> (Lightcone, managed by Max Harms) takes applications until <b>31 January 2027</b>. Individuals and nonprofits can apply, from anywhere, with no affiliation needed. Grants typically run $5k to $35k. For scale, 100 hours on a rented H100 cost about $290 (<a href="https://www.runpod.io/product/cloud-gpus">RunPod</a>, $2.89 an hour in December 2026). It wants corrigibility research that's compatible with mainstream ML and useful to the people building AI systems.</p>
     <p>Apply with one first project from a card above. Before you do, read <a href="https://www.lesswrong.com/posts/9ixerpx4DCQTaRYCz/five-types-of-corrigibility-projects-i-don-t-want-to-fund">what he doesn't want to fund</a>. He says the best applications are "clear, short, and dense".</p>
   </div>
 
