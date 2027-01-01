@@ -104,6 +104,8 @@ text:
     description: Eight yes/no questions about AI in 2027, each with a probability averaged from me and three AI models. Frozen on 1 January 2027.
     eyebrow: Frozen on 1 January 2027
     lede: Eight yes/no questions about AI in 2027, with a probability on each. I answered first, then I asked three AI models, and then I averaged all four.
+    intro: >-
+      I think predictions need concrete criteria and a number, because "AI will change a lot this year" can always be called partially correct and it doesn't say how confident I am.
     switch_label: Polski
     list_heading: The predictions
     avg_label: Average
@@ -114,7 +116,8 @@ text:
     how_heading: How to read this
     how:
       - Each number is the average of four forecasts - mine, GPT-6.1 Sol, Claude Opus 5.6 and GPT-6.3 Astra. Each one counts the same, so I'm a quarter of it.
-      - I wrote my numbers down before I saw theirs. The models researched each question on 1 January 2027, they mostly worked from the same sources and they saw prediction market prices, so don't treat them as three independent opinions.
+      - >-
+        I wrote my numbers down before I saw theirs. One exception: I made the freelance question easier after seeing the models' answers to a harder version. The models researched each question on 1 January 2027, they mostly worked from the same sources and they saw prediction market prices, so don't treat them as three independent opinions.
       - This page stays as it was on 1 January. When I change my mind I'll update the forecast on Fatebook. You'll see it there once you've made your own prediction.
     rules_heading: Rules for all eight
     rules: The event has to happen between 1 January 2027 and the end of the deadline day, Warsaw time. If the named source says nothing, two independent outlets are enough (Reuters, AP, AFP, PAP, Bloomberg or FT). If the source disappears or changes its method so much that the number can't be compared, the question is void.
@@ -124,6 +127,8 @@ text:
     description: Osiem pytań tak/nie o AI w 2027 roku, każde ze średnią prognoz - mojej i trzech modeli AI. Stan na 1 stycznia 2027.
     eyebrow: Stan na 1 stycznia 2027
     lede: Osiem pytań tak/nie o AI w 2027 roku, każde z prawdopodobieństwem. Najpierw odpowiedziałem sam, potem zapytałem trzy modele AI, a na koniec policzyłem średnią z całej czwórki.
+    intro: >-
+      Uważam, że prognozy powinny mieć konkretne kryteria i liczby, bo zdanie „AI dużo zmieni w tym roku” zawsze da się uznać za częściowo trafione i nie mówi, na ile jestem pewny.
     switch_label: English
     list_heading: Prognozy
     avg_label: Średnia
@@ -134,7 +139,8 @@ text:
     how_heading: Jak to czytać
     how:
       - Każda liczba to średnia z czterech prognoz - mojej, GPT-6.1 Sol, Claude Opus 5.6 i GPT-6.3 Astra. Każda waży tyle samo, więc moja to jedna czwarta wyniku.
-      - Swoje liczby zapisałem, zanim zobaczyłem odpowiedzi modeli. Modele sprawdzały każde pytanie 1 stycznia 2027, korzystały w większości z tych samych źródeł i widziały ceny z rynków predykcyjnych, więc nie traktuj ich jak trzech niezależnych opinii.
+      - >-
+        Swoje liczby zapisałem, zanim zobaczyłem odpowiedzi modeli. Jeden wyjątek: pytanie o zlecenia dla freelancerów ułatwiłem po tym, jak zobaczyłem odpowiedzi modeli na trudniejszą wersję. Modele sprawdzały każde pytanie 1 stycznia 2027, korzystały w większości z tych samych źródeł i widziały ceny z rynków predykcyjnych, więc nie traktuj ich jak trzech niezależnych opinii.
       - Ta strona zostaje taka, jaka była 1 stycznia. Kiedy zmienię zdanie, zaktualizuję prognozę na Fatebooku. Zobaczysz ją tam, kiedy dodasz swoją.
     rules_heading: Zasady dla wszystkich pytań
     rules: Zdarzenie musi nastąpić między 1 stycznia 2027 a końcem dnia podanego jako termin, czasu warszawskiego. Jeśli wskazane źródło milczy, wystarczą dwie niezależne redakcje (Reuters, AP, AFP, PAP, Bloomberg lub FT). Jeśli źródło zniknie albo tak zmieni metodę, że wyniku nie da się porównać, pytanie jest nieważne.

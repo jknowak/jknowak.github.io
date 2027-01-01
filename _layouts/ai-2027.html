@@ -87,6 +87,8 @@
     .intro h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -0.025em; }
     .lede { margin: 0; max-width: 34ch; font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.35; }
 
+    .context { margin: 0; max-width: 62ch; }
+
     /* Sections */
     .section { border-top: 1px solid var(--rule); }
     .section .wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 40px; padding-block: 44px 52px; }
@@ -149,6 +151,7 @@
         <span class="eyebrow">{{ text.eyebrow }}</span>
         <h1>{{ text.title }}</h1>
         <p class="lede">{{ text.lede }}</p>
+        <p class="context">{{ text.intro }}</p>
       </div>
     </section>
 
