@@ -24,6 +24,7 @@ Jakub writes [Epsilon Aligned](https://epsilonaligned.substack.com/) on Substack
 - [Career advice](https://jknowak.pl/career-advice/): a free 1:1 conversation to think through your career and leave with concrete next steps.
 - [Open problems in corrigibility](https://jknowak.pl/corrigibility/): a map of open research problems in AI corrigibility.
 - [Grazing Light](https://jknowak.pl/led-grazing/): an interactive explainer on LED wall grazing.
+- [8 AI predictions for 2027](https://jknowak.pl/ai-2027/): eight yes/no forecasts about AI in 2027, frozen on 1 January 2027 (also in [Polish](https://jknowak.pl/ai-2027/pl/)).
 
 ## Elsewhere
 
