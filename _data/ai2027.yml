@@ -1,0 +1,140 @@
+# Frozen on 1 January 2027. Do not change the numbers: later updates go on Fatebook.
+# avg = mean of four forecasts (Jakub, GPT-6.1 Sol, Claude Opus 5.6, GPT-6.3 Astra), in percent.
+questions:
+  - id: millennium
+    avg: 84.9
+    deadline: 2027-12-31
+    fatebook: https://fatebook.io/q/will-ai-crack-another-millennium--cmyd6asm40009hi928wmtew4f
+    en:
+      q: Will AI crack another Millennium Problem?
+      criteria: The Clay Institute moves the Hodge conjecture, P vs NP or Yang-Mills from "Unsolved" to "Active" or "Solved" in 2027, because of a proof or counterexample that its authors say was produced mainly by AI. The prize doesn't need to be awarded.
+      source: claymath.org and the announcement by the proof's authors
+    pl:
+      q: Czy AI rozwiąże kolejny problem milenijny?
+      criteria: W 2027 roku Instytut Claya zmieni status hipotezy Hodge'a, problemu P vs NP albo problemu Yanga-Millsa z „Unsolved” na „Active” lub „Solved”, a powodem będzie dowód lub kontrprzykład, o którym autorzy mówią, że powstał głównie dzięki AI. Nagroda nie musi zostać przyznana.
+      source: claymath.org i ogłoszenie autorów dowodu
+  - id: china-open-weights
+    avg: 81.1
+    deadline: 2027-12-31
+    fatebook: https://fatebook.io/q/will-chinese-limits-on-the-open-release--cmyd6atd9000fhi92g56fxj7g
+    en:
+      q: Will Chinese limits on the open release of frontier AI models take effect?
+      criteria: A final Chinese government rule takes effect in 2027 that bans the open release of model weights above a capability or size threshold, or requires a licence or approval for it. Automatic licences count. Drafts don't, and neither does the temporary registration duty in place since 16 October 2026. Void if the final rule took effect before 2027.
+      source: Chinese commerce ministry (MOFCOM), Reuters
+    pl:
+      q: Czy wejdą w życie chińskie ograniczenia otwartego udostępniania najmocniejszych modeli AI?
+      criteria: W 2027 roku zacznie obowiązywać ostateczny przepis chińskiego rządu, który zakazuje otwartego udostępniania wag modeli powyżej pewnego progu możliwości lub rozmiaru albo wymaga na to licencji lub zgody. Licencje przyznawane automatycznie się liczą. Projekty przepisów się nie liczą, podobnie jak tymczasowy obowiązek rejestracji, który działa od 16 października 2026. Pytanie jest nieważne, jeśli ostateczny przepis wszedł w życie przed 2027 rokiem.
+      source: chińskie ministerstwo handlu (MOFCOM), Reuters
+  - id: remote-labor-index
+    avg: 67.5
+    deadline: 2027-12-31
+    fatebook: https://fatebook.io/q/will-an-ai-agent-complete-85-or-more-of--cmyd6au2w002h95kcj5wlhqg1
+    en:
+      q: Will an AI agent complete 85% or more of the real freelance projects in the Remote Labor Index?
+      criteria: The official leaderboard shows an automation rate of 85.0% or higher for any AI agent at any point in 2027. Lab claims that aren't on the leaderboard, human-AI teams and partial project sets don't count. Void if 85% hasn't been reached and either no new results are added after 30 June 2027, or the projects or scoring change so much that scores can't be compared with 2026 (if the organisers publish a conversion, I use it). The best score at the start of the year was 52.9%.
+      source: remotelabor.ai and the Scale AI leaderboard
+    pl:
+      q: Czy agent AI wykona co najmniej 85% prawdziwych zleceń dla freelancerów z Remote Labor Index?
+      criteria: W dowolnym momencie 2027 roku oficjalny ranking pokaże dla któregoś agenta AI wynik 85,0% lub wyższy. Nie liczą się wyniki podawane przez firmy poza rankingiem, zespoły człowiek plus AI ani testy na części zleceń. Pytanie jest nieważne, jeśli nikt nie osiągnie 85%, a po 30 czerwca 2027 nie pojawią się nowe wyniki albo zlecenia lub sposób oceny zmienią się tak, że nie da się ich porównać z 2026 rokiem (jeśli organizatorzy podadzą przelicznik, korzystam z niego). Najlepszy wynik na początku roku to 52,9%.
+      source: remotelabor.ai i ranking Scale AI
+  - id: eci-200
+    avg: 64.8
+    deadline: 2027-12-31
+    fatebook: https://fatebook.io/q/will-the-top-score-on-the-epoch--cmyd6auxg002n95kcguhyutro
+    en:
+      q: Will the top score on the Epoch Capabilities Index reach 200?
+      criteria: Epoch's published data show a score of 200.0 or more for any model at any point in 2027. Labs' own versions of the index don't count. If Epoch rescales the index, I use its conversion, and if there isn't one the question is void. The top score at the start of the year was 177.7.
+      source: epoch.ai
+    pl:
+      q: Czy najlepszy wynik w Epoch Capabilities Index dojdzie do 200?
+      criteria: W dowolnym momencie 2027 roku dane Epoch pokażą dla któregoś modelu wynik 200,0 lub wyższy. Własne wersje indeksu liczone przez firmy AI się nie liczą. Jeśli Epoch zmieni skalę, korzystam z ich przelicznika, a jeśli go nie będzie, pytanie jest nieważne. Najlepszy wynik na początku roku to 177,7.
+      source: epoch.ai
+  - id: geneva-summit
+    avg: 43.8
+    deadline: 2027-06-30
+    fatebook: https://fatebook.io/q/will-the-geneva-ai-summit-s-outcome--cmyd6avry002t95kcrjaf4xj9
+    en:
+      q: Will the Geneva AI Summit's outcome document back independent testing of frontier models before release?
+      criteria: The summit's official outcome document, backed by at least 20 states and published by 30 June 2027, supports testing of frontier models before release by someone independent of the developer. It doesn't need to be a commitment, so "encourages" is enough. General talk about testing or safety doesn't count if it leaves out either independence or timing before release. NO if the summit is held but there's no such document by then. Void if the summit isn't held by 30 June 2027.
+      source: official summit site, Swiss government, Reuters
+    pl:
+      q: Czy dokument końcowy szczytu AI w Genewie poprze niezależne testy najmocniejszych modeli przed premierą?
+      criteria: Oficjalny dokument końcowy, poparty przez co najmniej 20 państw i opublikowany do 30 czerwca 2027, popiera testowanie najmocniejszych modeli przed premierą przez kogoś niezależnego od twórcy. Nie musi to być zobowiązanie, wystarczy „zachęca”. Ogólne zdania o testach czy bezpieczeństwie się nie liczą, jeśli brakuje w nich niezależności albo tego, że testy mają się odbyć przed premierą. Odpowiedź brzmi NIE, jeśli szczyt się odbędzie, ale takiego dokumentu do tego dnia nie będzie. Pytanie jest nieważne, jeśli szczyt nie odbędzie się do 30 czerwca 2027.
+      source: oficjalna strona szczytu, rząd Szwajcarii, Reuters
+  - id: global-pause
+    avg: 41.8
+    deadline: 2027-12-31
+    fatebook: https://fatebook.io/q/will-the-leader-of-a-country-with-at--cmyd6awn1002z95kcsfonq1k2
+    en:
+      q: Will the leader of a country with at least 11 million people call for a global AI pause?
+      criteria: A sitting head of state or government of a country with at least 11 million people publicly calls in 2027 for a global or international pause, halt or moratorium on developing or training frontier AI. Calls that depend on other countries joining count. Calls only for guardrails, testing, a slowdown, or the power to pause when needed don't. Neither do pauses limited to military or other specific uses.
+      source: official statement or speech, Reuters, AP, AFP
+    pl:
+      q: Czy przywódca kraju, w którym mieszka co najmniej 11 milionów ludzi, wezwie do globalnej pauzy w rozwoju AI?
+      criteria: W 2027 roku urzędująca głowa państwa lub szef rządu kraju, w którym mieszka co najmniej 11 milionów ludzi, publicznie wezwie do globalnej lub międzynarodowej pauzy, wstrzymania albo moratorium na rozwój lub trenowanie najmocniejszych modeli AI. Liczą się też wezwania pod warunkiem, że dołączą inne kraje. Nie liczą się wezwania tylko do zabezpieczeń, testów, spowolnienia albo prawa do zatrzymania prac w razie potrzeby. Nie liczą się też pauzy ograniczone do zastosowań wojskowych czy innych konkretnych zastosowań.
+      source: oficjalne oświadczenie lub przemówienie, Reuters, AP, AFP
+  - id: eu-model-gap
+    avg: 25.8
+    deadline: 2027-12-31
+    fatebook: https://fatebook.io/q/will-the-best-eu-developed-model-be--cmyd6axh9003595kcdo480qvb
+    en:
+      q: Will the best EU-developed model be within 15 points of the global leader on the Epoch Capabilities Index at the end of 2027?
+      criteria: On 31 December 2027, the top score in Epoch's published data minus the top score of a model from a developer based in the EU is 15.0 or less. Jointly developed models count. If Epoch rescales the index, I use its conversion, and if there isn't one the question is void. The gap at the start of the year was 17.6.
+      source: epoch.ai
+    pl:
+      q: Czy pod koniec 2027 roku najlepszy model z UE będzie najwyżej 15 punktów za światowym liderem w Epoch Capabilities Index?
+      criteria: 31 grudnia 2027 różnica między najlepszym wynikiem w danych Epoch a najlepszym wynikiem modelu firmy z siedzibą w UE wyniesie 15,0 lub mniej. Modele tworzone wspólnie z firmami spoza UE się liczą. Jeśli Epoch zmieni skalę, korzystam z ich przelicznika, a jeśli go nie będzie, pytanie jest nieważne. Różnica na początku roku to 17,6.
+      source: epoch.ai
+  - id: stock-crash
+    avg: 12.1
+    deadline: 2027-12-31
+    fatebook: https://fatebook.io/q/will-at-least-two-of-nvidia-anthropic---cmyd6biyr003b95kcoivkzqpu
+    en:
+      q: Will at least two of Nvidia, Anthropic, Microsoft and Alphabet crash 40% or more from their 31 December 2026 price?
+      criteria: The same two companies (or more) each close at or below their price on the same 20 trading days in a row, all in 2027. The prices, adjusted for splits, are Nvidia $80.91, Anthropic $86.82, Microsoft $274.39 and Alphabet (GOOGL) $168.52.
+      source: Nasdaq closing prices
+    pl:
+      q: Czy co najmniej dwie spółki z czwórki Nvidia, Anthropic, Microsoft i Alphabet stracą 40% lub więcej względem kursu z 31 grudnia 2026?
+      criteria: Te same dwie spółki (lub więcej) przez 20 kolejnych sesji, w tych samych dniach 2027 roku, zamkną się na poziomie poniższych cen lub niżej. Ceny, po uwzględnieniu splitów, to Nvidia 80,91 USD, Anthropic 86,82 USD, Microsoft 274,39 USD i Alphabet (GOOGL) 168,52 USD.
+      source: kursy zamknięcia z Nasdaq
+text:
+  en:
+    title: 8 AI predictions for 2027
+    page_title: 8 AI predictions for 2027 | Jakub K. Nowak
+    description: Eight yes/no questions about AI in 2027, each with a probability averaged from me and three AI models. Frozen on 1 January 2027.
+    eyebrow: Frozen on 1 January 2027
+    lede: Eight yes/no questions about AI in 2027, with a probability on each. I answered first, then I asked three AI models, and then I averaged all four.
+    switch_label: Polski
+    list_heading: The predictions
+    avg_label: Average
+    criteria_label: What counts as a YES
+    source_label: "Source:"
+    deadline_label: "Deadline:"
+    fatebook_label: Predict on Fatebook
+    how_heading: How to read this
+    how:
+      - Each number is the average of four forecasts - mine, GPT-6.1 Sol, Claude Opus 5.6 and GPT-6.3 Astra. Each one counts the same, so I'm a quarter of it.
+      - I wrote my numbers down before I saw theirs. The models researched each question on 1 January 2027, they mostly worked from the same sources and they saw prediction market prices, so don't treat them as three independent opinions.
+      - This page stays as it was on 1 January. When I change my mind I'll update the forecast on Fatebook. You'll see it there once you've made your own prediction.
+    rules_heading: Rules for all eight
+    rules: The event has to happen between 1 January 2027 and the end of the deadline day, Warsaw time. If the named source says nothing, two independent outlets are enough (Reuters, AP, AFP, PAP, Bloomberg or FT). If the source disappears or changes its method so much that the number can't be compared, the question is void.
+  pl:
+    title: 8 prognoz o AI na 2027 rok
+    page_title: 8 prognoz o AI na 2027 rok | Jakub K. Nowak
+    description: Osiem pytań tak/nie o AI w 2027 roku, każde ze średnią prognoz - mojej i trzech modeli AI. Stan na 1 stycznia 2027.
+    eyebrow: Stan na 1 stycznia 2027
+    lede: Osiem pytań tak/nie o AI w 2027 roku, każde z prawdopodobieństwem. Najpierw odpowiedziałem sam, potem zapytałem trzy modele AI, a na koniec policzyłem średnią z całej czwórki.
+    switch_label: English
+    list_heading: Prognozy
+    avg_label: Średnia
+    criteria_label: Kiedy odpowiedź brzmi TAK
+    source_label: "Źródło:"
+    deadline_label: "Termin:"
+    fatebook_label: Dodaj swoją prognozę na Fatebooku
+    how_heading: Jak to czytać
+    how:
+      - Każda liczba to średnia z czterech prognoz - mojej, GPT-6.1 Sol, Claude Opus 5.6 i GPT-6.3 Astra. Każda waży tyle samo, więc moja to jedna czwarta wyniku.
+      - Swoje liczby zapisałem, zanim zobaczyłem odpowiedzi modeli. Modele sprawdzały każde pytanie 1 stycznia 2027, korzystały w większości z tych samych źródeł i widziały ceny z rynków predykcyjnych, więc nie traktuj ich jak trzech niezależnych opinii.
+      - Ta strona zostaje taka, jaka była 1 stycznia. Kiedy zmienię zdanie, zaktualizuję prognozę na Fatebooku. Zobaczysz ją tam, kiedy dodasz swoją.
+    rules_heading: Zasady dla wszystkich pytań
+    rules: Zdarzenie musi nastąpić między 1 stycznia 2027 a końcem dnia podanego jako termin, czasu warszawskiego. Jeśli wskazane źródło milczy, wystarczą dwie niezależne redakcje (Reuters, AP, AFP, PAP, Bloomberg lub FT). Jeśli źródło zniknie albo tak zmieni metodę, że wyniku nie da się porównać, pytanie jest nieważne.
