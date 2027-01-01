@@ -112,13 +112,15 @@ text:
     criteria_label: What counts as a YES
     source_label: "Source:"
     deadline_label: "Deadline:"
-    fatebook_label: Predict on Fatebook
+    fatebook_label: Predict or check updates on Fatebook
     how_heading: How to read this
     how:
-      - Each number is the average of four forecasts - mine, GPT-6.1 Sol, Claude Opus 5.6 and GPT-6.3 Astra. Each one counts the same, so I'm a quarter of it.
       - >-
-        I wrote my numbers down before I saw theirs. One exception: I made the freelance question easier after seeing the models' answers to a harder version. The models researched each question on 1 January 2027, they mostly worked from the same sources and they saw prediction market prices, so don't treat them as three independent opinions.
-      - This page stays as it was on 1 January. When I change my mind I'll update the forecast on Fatebook. You'll see it there once you've made your own prediction.
+        I answered first, then I asked three AI models (GPT-6.1 Sol, Claude Opus 5.6 and GPT-6.3 Astra) to research each question and take their shots, and then included their input in my probability estimate.
+      - >-
+        The models mostly read the same sources and saw prediction market prices, so I don't treat them as three independent opinions, but the Forecasting Research Institute projected that LLM-based forecasting models would reach Superforecaster parity around late 2026.
+      - >-
+        The numbers from 1 January stay frozen here, with the full resolution criteria for each question. When I change my mind I'll update the forecasts on Fatebook. You can predict there too, and you'll see my current number once you've made your own.
     rules_heading: Rules for all eight
     rules: The event has to happen between 1 January 2027 and the end of the deadline day, Warsaw time. If the named source says nothing, two independent outlets are enough (Reuters, AP, AFP, PAP, Bloomberg or FT). If the source disappears or changes its method so much that the number can't be compared, the question is void.
   pl:
@@ -135,12 +137,14 @@ text:
     criteria_label: Kiedy odpowiedź brzmi TAK
     source_label: "Źródło:"
     deadline_label: "Termin:"
-    fatebook_label: Dodaj swoją prognozę na Fatebooku
+    fatebook_label: Dodaj prognozę lub sprawdź aktualizacje na Fatebooku
     how_heading: Jak to czytać
     how:
-      - Każda liczba to średnia z czterech prognoz - mojej, GPT-6.1 Sol, Claude Opus 5.6 i GPT-6.3 Astra. Każda waży tyle samo, więc moja to jedna czwarta wyniku.
       - >-
-        Swoje liczby zapisałem, zanim zobaczyłem odpowiedzi modeli. Jeden wyjątek: pytanie o zlecenia dla freelancerów ułatwiłem po tym, jak zobaczyłem odpowiedzi modeli na trudniejszą wersję. Modele sprawdzały każde pytanie 1 stycznia 2027, korzystały w większości z tych samych źródeł i widziały ceny z rynków predykcyjnych, więc nie traktuj ich jak trzech niezależnych opinii.
-      - Ta strona zostaje taka, jaka była 1 stycznia. Kiedy zmienię zdanie, zaktualizuję prognozę na Fatebooku. Zobaczysz ją tam, kiedy dodasz swoją.
+        Najpierw odpowiedziałem sam, potem poprosiłem trzy modele AI (GPT-6.1 Sol, Claude Opus 5.6 i GPT-6.3 Astra), żeby zbadały każde pytanie i podały swoje prognozy, a na koniec uwzględniłem je w moim prawdopodobieństwie.
+      - >-
+        Modele czytały w większości te same źródła i widziały ceny z rynków predykcyjnych, więc nie traktuję ich jak trzech niezależnych opinii, ale Forecasting Research Institute przewidywał, że modele prognostyczne oparte na LLM-ach dorównają superprognostom mniej więcej pod koniec 2026 roku.
+      - >-
+        Liczby z 1 stycznia zostają tu zamrożone, razem z pełnymi kryteriami dla każdego pytania. Kiedy zmienię zdanie, zaktualizuję prognozy na Fatebooku. Ty też możesz tam prognozować, a moją aktualną liczbę zobaczysz, kiedy dodasz swoją.
     rules_heading: Zasady dla wszystkich pytań
     rules: Zdarzenie musi nastąpić między 1 stycznia 2027 a końcem dnia podanego jako termin, czasu warszawskiego. Jeśli wskazane źródło milczy, wystarczą dwie niezależne redakcje (Reuters, AP, AFP, PAP, Bloomberg lub FT). Jeśli źródło zniknie albo tak zmieni metodę, że wyniku nie da się porównać, pytanie jest nieważne.
